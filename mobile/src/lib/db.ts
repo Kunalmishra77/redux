@@ -6,7 +6,7 @@ import * as SQLite from 'expo-sqlite'
 
 export const db = SQLite.openDatabaseSync('redux-surveyor.db')
 
-const SCHEMA_VERSION = 1
+const SCHEMA_VERSION = 2
 
 const V1 = `
 PRAGMA journal_mode = WAL;
@@ -140,6 +140,12 @@ CREATE TABLE IF NOT EXISTS outbox (
 CREATE INDEX IF NOT EXISTS outbox_status_idx ON outbox (status, seq);
 `
 
+// CR-002 (BR-S12): the office's decision on a submitted survey
+const V2 = `
+ALTER TABLE surveys ADD COLUMN approval_status TEXT;
+ALTER TABLE surveys ADD COLUMN approval_note TEXT;
+`
+
 let ready: Promise<void> | null = null
 
 /** Idempotent, versioned migration. Runs on every launch; an app update keeps the outbox. */
@@ -148,6 +154,8 @@ export function initDb(): Promise<void> {
     const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version')
     const current = row?.user_version ?? 0
     if (current < 1) await db.execAsync(V1)
+    // columns and version together: a launch interrupted half way must be able to run it again
+    if (current < 2) await db.execAsync(`BEGIN;${V2}PRAGMA user_version = 2;COMMIT;`)
     if (current < SCHEMA_VERSION) await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`)
   })()
   return ready

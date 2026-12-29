@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PageHeader, Panel } from '@/components/patterns'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
-import { SettingField } from './setting-field'
+import { SettingField, SettingSwitch } from './setting-field'
 
 export const metadata: Metadata = { title: 'Settings' }
 
@@ -14,6 +14,7 @@ const GROUPS: { title: string; keys: { key: string; label: string; unit?: string
     { key: 'quote_validity_days', label: 'A sent quotation stays approvable for', unit: 'days' },
   ] },
   { title: 'Field', keys: [
+    { key: 'survey_approval_required', label: 'Approve a survey before its quotation is issued' },
     { key: 'geofence_radius_m', label: 'Flag a check-in further than', unit: 'metres' },
     { key: 'gps_accuracy_flag_m', label: 'Flag GPS accuracy worse than', unit: 'metres' },
     { key: 'survey_visit_cost_inr', label: 'Cost of one free survey visit (for reports)', unit: '₹' },
@@ -43,6 +44,7 @@ export default async function SettingsPage() {
             <div className="space-y-4">
               {g.keys.map((k) => {
                 const s = all.find((x) => x.key === k.key)
+                if (s && typeof s.value === 'boolean') return <SettingSwitch key={k.key} settingKey={k.key} label={k.label} on={s.value} hint={s.description} />
                 return s ? <SettingField key={k.key} settingKey={k.key} label={k.label} unit={k.unit} value={String(s.value ?? '')} hint={s.description} /> : null
               })}
             </div>

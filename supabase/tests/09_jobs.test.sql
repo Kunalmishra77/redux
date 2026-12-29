@@ -56,6 +56,8 @@ from (values ('50000000-0000-0000-0000-000000000001'::uuid, 'restore_finish'),
              ('50000000-0000-0000-0000-000000000002'::uuid, 'repair_function'),
              ('50000000-0000-0000-0000-000000000003'::uuid, 'replace_eurobrass')) v(f, r);
 
+update public.surveys set approval_status = 'approved' where id = '32000000-0000-0000-0000-000000000001';   -- BR-S12
+
 create temp table t (k text primary key, v uuid) on commit drop;
 create temp table codes (k text primary key, id uuid, code text) on commit drop;
 grant all on t, codes to authenticated;

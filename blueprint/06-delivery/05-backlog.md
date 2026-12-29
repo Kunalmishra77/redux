@@ -391,3 +391,5 @@ Offers, cadences, audiences, consent gate, WhatsApp + email sending, reactivatio
 ## E27 · Lifecycle reporting · CR phase 10 · **D33**
 Tier, assessment, demo, referral, repeat, campaign and product reports; exports.
 
+## E28 · Decision pending & survey approval · CR-002 phase 1 · **D34, D35**
+Pipeline label with quote age and expiry; Super Admin approval before a quotation is issued (BR-S12).

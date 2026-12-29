@@ -28,6 +28,8 @@ export type LocalSurvey = {
   checkin_accuracy_m: number | null
   submit_queued_at: string | null
   submitted_at: string | null
+  approval_status: 'pending' | 'approved' | 'sent_back' | null
+  approval_note: string | null
   synced_at: string | null
   fittings: number
   units: number

@@ -7,6 +7,7 @@ import { formatWhen, IconCircle, Money, Panel, StatusPill } from '@/components/p
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { photoUrls } from '@/lib/data/photos'
+import { ApprovalControls } from './approval-controls'
 import { CreateQuoteButton } from './create-quote-button'
 import { AskForInfo, PriceFitting, ReviewerSelect } from './review-controls'
 import { nowMs } from '@/lib/services/clock'
@@ -31,11 +32,12 @@ export default async function SurveyDetailPage({ params }: PageProps<'/staff/sur
   const { id } = await params
   const supabase = await createClient()
   const { data: s } = await supabase.from('surveys')
-    .select('id, status, scheduled_at, slot_end_at, submitted_at, surveyor_id, mode, reviewer_id, review_status, review_due_at, info_request, property:properties(name, address, lat, lng), surveyor:profiles!surveys_surveyor_id_fkey(full_name), lead:leads(id, name, phone)')
+    .select('id, status, scheduled_at, slot_end_at, submitted_at, surveyor_id, mode, reviewer_id, review_status, review_due_at, info_request, approval_status, approval_note, approval_at, property:properties(name, address, lat, lng), surveyor:profiles!surveys_surveyor_id_fkey(full_name), lead:leads(id, name, phone)')
     .eq('id', id).maybeSingle()
   if (!s) notFound()
   const survey = s as unknown as { id: string; status: string; scheduled_at: string; slot_end_at: string; submitted_at: string | null; surveyor_id: string | null
     mode: string; reviewer_id: string | null; review_status: string | null; review_due_at: string | null; info_request: string | null
+    approval_status: string | null; approval_note: string | null; approval_at: string | null
     property: { name: string; address: string; lat: number | null; lng: number | null } | null; surveyor: { full_name: string } | null; lead: { id: string; name: string | null; phone: string } | null }
 
   const [{ data: checkins }, { data: fits }, { data: quotes }] = await Promise.all([
@@ -55,11 +57,15 @@ export default async function SurveyDetailPage({ params }: PageProps<'/staff/sur
   const isSelf = survey.mode !== 'onsite'
   const canQuote = survey.status === 'submitted' && (user.role === 'super_admin' || survey.surveyor_id === user.id || survey.reviewer_id === user.id)
   // BR-S10: the reviewer prices a submitted self-assessment until it is quoted
-  const canPrice = isSelf && survey.status === 'submitted' && survey.review_status !== 'priced' && (user.role === 'super_admin' || survey.reviewer_id === user.id)
-  const canAsk = isSelf && survey.status === 'submitted' && survey.review_status !== 'priced' && (user.role !== 'surveyor' || canPrice)
-  const [{ data: finishes }, { data: reviewers }] = isSelf ? await Promise.all([
+  const canReview = isSelf && survey.status === 'submitted' && survey.review_status !== 'priced' && (user.role === 'super_admin' || survey.reviewer_id === user.id)
+  // BR-S12: an on-site recommendation can be corrected here until its quotation is sent; the change needs approval again
+  const quoteSent = !!quotes?.some((q) => !['draft', 'pending_approval'].includes(q.status))
+  const canCorrect = !isSelf && !quoteSent && ['in_progress', 'submitted'].includes(survey.status) && (user.role === 'super_admin' || survey.surveyor_id === user.id)
+  const canPrice = canReview || canCorrect
+  const canAsk = isSelf && survey.status === 'submitted' && survey.review_status !== 'priced' && (user.role !== 'surveyor' || canReview)
+  const [{ data: finishes }, { data: reviewers }] = isSelf || canPrice ? await Promise.all([
     supabase.from('finishes').select('id, name').eq('is_active', true).order('name'),
-    user.role === 'super_admin' ? supabase.from('user_roles').select('user_id').eq('role', 'surveyor') : Promise.resolve({ data: [] as { user_id: string }[] }),
+    isSelf && user.role === 'super_admin' ? supabase.from('user_roles').select('user_id').eq('role', 'surveyor') : Promise.resolve({ data: [] as { user_id: string }[] }),
   ]) : [{ data: [] as { id: string; name: string }[] }, { data: [] as { user_id: string }[] }]
   const { data: reviewerProfiles } = reviewers?.length ? await supabase.from('profiles').select('id, full_name').in('id', reviewers.map((r) => r.user_id)).eq('is_active', true) : { data: [] }
   const overdue = isSelf && survey.review_status === 'awaiting' && !!survey.review_due_at && new Date(survey.review_due_at).getTime() < nowMs()
@@ -78,6 +84,18 @@ export default async function SurveyDetailPage({ params }: PageProps<'/staff/sur
           <Button variant="secondary" asChild><Link href={`/staff/quotes/${liveQuote.id}`}><FileText aria-hidden /> {liveQuote.quote_no} v{liveQuote.version}</Link></Button>
         ) : canQuote ? <CreateQuoteButton surveyId={id} /> : null}
       </div>
+
+      {!isSelf && survey.approval_status && (
+        <section aria-label="Approval" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-white px-5 py-4 shadow-card">
+          <div className="space-y-1 text-sm">
+            <StatusPill tone={survey.approval_status === 'approved' ? 'positive' : 'waiting'}>{survey.approval_status === 'approved' ? 'Approved' : survey.approval_status === 'pending' ? 'Waiting for approval' : 'Sent back to the surveyor'}</StatusPill>
+            {survey.approval_status === 'pending' && <p className="text-muted-ink">Check the photos, recommendations and prices. A quotation can be prepared, but not issued, until the survey is approved.</p>}
+            {survey.approval_status === 'sent_back' && <p className="text-ink">To change: {survey.approval_note}</p>}
+            {survey.approval_at && <p className="text-xs text-muted-ink">{formatWhen(survey.approval_at)}</p>}
+          </div>
+          {user.role === 'super_admin' && survey.approval_status === 'pending' && <ApprovalControls surveyId={id} canSendBack={!quoteSent} />}
+        </section>
+      )}
 
       <div className="mb-6 grid gap-4 md:grid-cols-3">
         {isSelf ? (

@@ -117,9 +117,17 @@ await sp.getByRole('button', { name: /Create quot/i }).click()
 await sp.waitForURL(/\/staff\/quotes\/[0-9a-f-]{36}$/, { timeout: 60000 })
 const quoteId = sp.url().split('/').pop()
 await sp.waitForLoadState('networkidle')
+// BR-S12: not issued until the Super Admin approves the survey
+await sp.getByRole('button', { name: /Issue & send/ }).click()
+await sp.getByText('The survey behind this quote is waiting for approval.').waitFor({ timeout: 60000 })
+const ap = await staffLogin('Vikram Sethi')
+await ap.goto(B + `/staff/surveys/${surveyId}`, { waitUntil: 'networkidle' })
+await ap.getByRole('button', { name: 'Approve survey' }).click()
+await ap.getByText('Approved', { exact: true }).first().waitFor({ timeout: 60000 })
+await sp.reload({ waitUntil: 'networkidle' })
 await sp.getByRole('button', { name: /Issue & send/ }).click()
 await sp.getByText('Sent', { exact: true }).first().waitFor({ timeout: 60000 })
-log('5 quotation created and issued ✓')
+log('5 quotation created, held until the survey was approved, then issued ✓')
 
 // 5 ── Customer approves by OTP
 async function portalLogin() {
@@ -146,7 +154,6 @@ await cp.getByText('Approved', { exact: true }).first().waitFor({ timeout: 60000
 log('6 customer approved by OTP ✓')
 
 // 6 ── Job: stages → handover
-const ap = await staffLogin('Vikram Sethi')
 const vik = await as('vikram@redux.demo')
 const { data: job } = await vik.from('jobs').select('id, job_no').eq('quotation_id', quoteId).single()
 must(job, 'job opened')

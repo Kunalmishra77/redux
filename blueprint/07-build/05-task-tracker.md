@@ -375,6 +375,9 @@ blueprint that silently stops matching the code is worse than no blueprint.
 | 2026-10-19 | Customer dismantles and refits (D-g); job-stage labels "Dismantled & collected" / "Returned for refit"; stage keys unchanged | REDUX decision | migration 003300, components/patterns |
 | 2026-10-19 | All contact points temporarily use the Eurobrass office line and info@eurobrass.in, including WhatsApp | REDUX: its own number and mail come later (A19) | lib/constants/site.ts |
 | 2026-10-19 | /how-we-restore shows Eurobrass's technology photos (eurobrass.in) as process stages | Temporary until REDUX's generated images (A18) | catalog/process/* |
+| 2026-12-29 | **CR-002 M1 supersedes D-g**: dismantling and installation becomes an optional add-on (Full service) from CR-002 phase 3; until then the customer's team still dismantles | Client meeting; user's choice of an optional add-on | CR-002 §2 |
+| 2026-12-29 | "Decision pending" is the existing `quoted` stage renamed, not a new stage; the reports funnel says "Quote sent" | A lead becomes `quoted` only when its quote is sent; the funnel counts everyone who reached it | E28, CR-002 §3 |
+| 2026-12-29 | Survey approval gates **issuing** a quote, not preparing it; a changed recommendation or price needs approval again and approving rebuilds unsent drafts | What is issued is exactly what was approved | BR-S12, migration 003400 |
 
 ### Open review items (27 Sep 2026) — each fixed in the migration for its section
 
@@ -700,4 +703,11 @@ Append one line per working session. This is how the next session (or the next p
             were CMYK and rendered inverted since 19 Oct — re-converted to RGB (stage-<n>-rgb.jpg). Labels:
             gallery and case studies say *illustrative*. Open: A16 (3 code mismatches), A17, A18 (real
             photos), A19, GSTIN.
+2026-12-29  CR-002 raised from the client meeting and approved; PHASE 1 (E28, D34–D35) built: migration
+            003400 (approval state on surveys, decide_survey, gate in freeze_quote_for_issue, draft
+            rebuild, TN23/TN24, setting survey_approval_required), pgTAP 29 (29), decisionState() with
+            unit tests, "To approve" queue and approval panel, recommendation fixes on on-site surveys
+            until the quote is sent, pipeline "Decision pending" with quote age, surveyor app shows
+            approved / sent back with the note (local schema v2, outbox kept). Test 08 no longer counts
+            the demo data's own expired quotes.
 ```

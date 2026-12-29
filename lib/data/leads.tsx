@@ -51,7 +51,7 @@ export async function loadLeadTimeline(leadId: string): Promise<TimelineItem[]> 
     supabase.from('whatsapp_conversations').select('id, whatsapp_messages(id, direction, body, occurred_at, template_code)').eq('lead_id', leadId),
   ])
   const items: TimelineItem[] = []
-  const LABEL: Record<string, string> = { new: 'New', contacted: 'Contacted', survey_booked: 'Survey booked', surveyed: 'Surveyed', quoted: 'Quoted', won: 'Won', lost: 'Lost' }
+  const LABEL: Record<string, string> = { new: 'New', contacted: 'Contacted', survey_booked: 'Survey booked', surveyed: 'Surveyed', quoted: 'Decision pending', won: 'Won', lost: 'Lost' }
   const statusIcon = (s: string): LucideIcon => (s === 'won' ? Trophy : s === 'lost' ? Flag : s === 'new' ? Sparkles : CalendarCheck)
 
   for (const h of hist.data ?? []) {

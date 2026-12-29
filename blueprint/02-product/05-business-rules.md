@@ -129,6 +129,7 @@ Thresholds, lists and amounts below are **seeds** for admin-editable tables or `
 | BR-S9 | The **assessment mode** comes from the policy matrix (tier × distance band): on-site only inside the service area (seed: Delhi NCR, 150 km of the Delhi hub); elsewhere self-assessment. A care executive may override with a reason | A-tier lead in Pune → self-assessment; executive overrides to on-site with a reason → logged |
 | BR-S10 | A **self-assessment** is a survey in `self` mode: the customer writes fittings and **all four photo slots** for their own open self-survey only; submission locks it; a staff reviewer prices it | Customer edits after submit → rejected; another account's survey → denied |
 | BR-S11 | Self-assessment **turnaround SLA** (seed: 24 h) runs from submission to report + quotation; breaches alert the team | Submit, wait 24 h unreviewed → alert raised |
+| BR-S12 | *(CR-002)* An on-site survey must be **approved by the Super Admin** before a quotation from it can be issued. Approval covers photos, recommendations and prices: changing a recommendation or price afterwards needs approval again, and approving rebuilds unsent drafts. Switch: `survey_approval_required` | Issue while pending → rejected. Change a price after approval → pending again |
 
 ### Demos
 

@@ -51,7 +51,7 @@ export async function decideDiscountAction(approvalId: string, approve: boolean,
 export async function issueQuoteAction(quoteId: string): Promise<Result<null>> {
   const supabase = await createClient()
   const frozen = await supabase.rpc('freeze_quote_for_issue', { p_quote: quoteId })
-  if (frozen.error) return fail(frozen.error.code)
+  if (frozen.error) return fail(frozen.error.code, frozen.error.message.includes('BR-S12') ? 'The survey behind this quote is waiting for approval.' : undefined)
   const { data: q } = await supabase.from('quotations').select('quote_no, version, total, valid_until, terms_version, lead_id, customer_id').eq('id', quoteId).single()
   const sha = createHash('sha256').update(JSON.stringify(q)).digest('hex')
   const sent = await supabase.rpc('mark_quote_sent', { p_quote: quoteId, p_pdf_path: `quotes/${quoteId}.pdf`, p_pdf_sha256: sha })

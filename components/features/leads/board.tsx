@@ -9,12 +9,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { markLostAction, moveLeadAction } from '@/lib/actions/leads'
+import type { DecisionState } from '@/lib/services/decision'
 import { SourceBadge } from './bits'
 
-export type BoardCard = { id: string; title: string; line: string; source: string; status: string }
+export type BoardCard = { id: string; title: string; line: string; source: string; status: string; decision?: DecisionState }
 const COLUMNS = [
   { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'survey_booked', label: 'Survey booked' },
-  { key: 'surveyed', label: 'Surveyed' }, { key: 'quoted', label: 'Quoted' }, { key: 'won', label: 'Won' },
+  { key: 'surveyed', label: 'Surveyed' }, { key: 'quoted', label: 'Decision pending' }, { key: 'won', label: 'Won' },
 ]
 
 // B8 — cards deliberately minimal (name, one line, source). Drag to move; Lost asks for the reason.
@@ -43,6 +44,7 @@ export function PipelineBoard({ cards, lostCount, reasons }: { cards: BoardCard[
       <div className="relative grid grid-cols-[repeat(6,minmax(13.5rem,1fr))] gap-3 overflow-x-auto pb-2">
         {COLUMNS.map((col) => {
           const list = cards.filter((c) => c.status === col.key)
+          const live = list.filter((c) => c.decision?.kind === 'live').length
           return (
             <section key={col.key} aria-label={`${col.label} — ${list.length}`}
               onDragOver={(e) => { e.preventDefault(); setOver(col.key) }} onDragLeave={() => setOver(null)}
@@ -54,12 +56,14 @@ export function PipelineBoard({ cards, lostCount, reasons }: { cards: BoardCard[
                 <h2 className="text-sm font-semibold text-ink">{col.label}</h2>
                 <span className="num rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-muted-ink ring-1 ring-line">{list.length}</span>
               </header>
+              {col.key === 'quoted' && list.length > 0 && <p className="mb-2 px-1 text-xs text-muted-ink"><span className="num">{live}</span> with a live quote</p>}
               <ul className="space-y-2">
                 {list.map((c) => (
                   <li key={c.id} draggable onDragStart={() => setDragging(c.id)} onDragEnd={() => setDragging(null)}
                     className={cn('cursor-grab rounded-md border border-line bg-white p-3 shadow-card active:cursor-grabbing', dragging === c.id && 'opacity-50', pending && 'pointer-events-none')}>
                     <Link href={`/staff/leads/${c.id}`} className="block truncate text-sm font-semibold text-ink hover:text-redux-blue">{c.title}</Link>
                     <p className="truncate text-xs text-muted-ink">{c.line}</p>
+                    {c.decision && <DecisionLine d={c.decision} />}
                     <div className="mt-2 flex items-center justify-between">
                       <SourceBadge code={c.source} />
                       <label className="sr-only" htmlFor={`mv-${c.id}`}>Move {c.title}</label>
@@ -106,4 +110,13 @@ export function PipelineBoard({ cards, lostCount, reasons }: { cards: BoardCard[
       </Dialog>
     </>
   )
+}
+
+// D34 — how long the customer has had the quote, or why there is nothing to decide on right now
+function DecisionLine({ d }: { d: NonNullable<DecisionState> }) {
+  if (d.kind === 'expired') return <p className="mt-1.5 text-xs font-medium text-danger">Quote expired</p>
+  if (d.kind === 'revising') return <p className="mt-1.5 text-xs font-medium text-muted-ink">Being revised</p>
+  const sent = d.daysSinceSent === 0 ? 'Sent today' : `Sent ${d.daysSinceSent} ${d.daysSinceSent === 1 ? 'day' : 'days'} ago`
+  const left = d.daysLeft === 0 ? 'last day' : `${d.daysLeft} left`
+  return <p className={cn('num mt-1.5 text-xs font-medium', d.daysLeft <= 3 ? 'text-warning' : 'text-muted-ink')}>{sent} · {left}</p>
 }

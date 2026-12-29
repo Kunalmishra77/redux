@@ -2319,13 +2319,13 @@ isOneToOne: false
                   ]
                 },"surveys": {
                   Row: {
-                    "booked_by": string | null,"cancel_reason": string | null,"created_at": string,"id": string,"info_request": string | null,"lead_id": string | null,"mode": string,"property_id": string,"review_due_at": string | null,"review_status": string | null,"reviewer_id": string | null,"scheduled_at": string,"sla_alerted_at": string | null,"slot_end_at": string,"status": Database["public"]['Enums']["survey_status"],"submitted_at": string | null,"surveyor_id": string | null,"updated_at": string
+                    "approval_at": string | null,"approval_by": string | null,"approval_note": string | null,"approval_status": string | null,"booked_by": string | null,"cancel_reason": string | null,"created_at": string,"id": string,"info_request": string | null,"lead_id": string | null,"mode": string,"property_id": string,"review_due_at": string | null,"review_status": string | null,"reviewer_id": string | null,"scheduled_at": string,"sla_alerted_at": string | null,"slot_end_at": string,"status": Database["public"]['Enums']["survey_status"],"submitted_at": string | null,"surveyor_id": string | null,"updated_at": string
                   }
                   Insert: {
-                    "booked_by"?: string | null,"cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"info_request"?: string | null,"lead_id"?: string | null,"mode"?: string,"property_id": string,"review_due_at"?: string | null,"review_status"?: string | null,"reviewer_id"?: string | null,"scheduled_at": string,"sla_alerted_at"?: string | null,"slot_end_at": string,"status"?: Database["public"]['Enums']["survey_status"],"submitted_at"?: string | null,"surveyor_id"?: string | null,"updated_at"?: string
+                    "approval_at"?: string | null,"approval_by"?: string | null,"approval_note"?: string | null,"approval_status"?: string | null,"booked_by"?: string | null,"cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"info_request"?: string | null,"lead_id"?: string | null,"mode"?: string,"property_id": string,"review_due_at"?: string | null,"review_status"?: string | null,"reviewer_id"?: string | null,"scheduled_at": string,"sla_alerted_at"?: string | null,"slot_end_at": string,"status"?: Database["public"]['Enums']["survey_status"],"submitted_at"?: string | null,"surveyor_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "booked_by"?: string | null,"cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"info_request"?: string | null,"lead_id"?: string | null,"mode"?: string,"property_id"?: string,"review_due_at"?: string | null,"review_status"?: string | null,"reviewer_id"?: string | null,"scheduled_at"?: string,"sla_alerted_at"?: string | null,"slot_end_at"?: string,"status"?: Database["public"]['Enums']["survey_status"],"submitted_at"?: string | null,"surveyor_id"?: string | null,"updated_at"?: string
+                    "approval_at"?: string | null,"approval_by"?: string | null,"approval_note"?: string | null,"approval_status"?: string | null,"booked_by"?: string | null,"cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"info_request"?: string | null,"lead_id"?: string | null,"mode"?: string,"property_id"?: string,"review_due_at"?: string | null,"review_status"?: string | null,"reviewer_id"?: string | null,"scheduled_at"?: string,"sla_alerted_at"?: string | null,"slot_end_at"?: string,"status"?: Database["public"]['Enums']["survey_status"],"submitted_at"?: string | null,"surveyor_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -2852,6 +2852,9 @@ isOneToOne: false
                            },
 "decide_discount":
 { Args: { "p_approval": string,"p_approve": boolean,"p_note"?: string }; Returns: undefined
+                           },
+"decide_survey":
+{ Args: { "p_approve": boolean,"p_note"?: string,"p_survey": string }; Returns: undefined
                            },
 "distance_m":
 { Args: { "lat1": number,"lat2": number,"lng1": number,"lng2": number }; Returns: number

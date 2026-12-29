@@ -181,6 +181,11 @@ export async function seedFlows(db: pg.Client, ids: Ids) {
     await q(`select public.submit_survey($1)`, [surveyId])
     if (l.stage === 'surveyed') continue
 
+    // BR-S12: approved by the Super Admin before the quotation is issued
+    await asUser('admin', 'super_admin')
+    await q(`select public.decide_survey($1, true)`, [surveyId])
+    await asUser(surveyor, 'surveyor')
+
     // The quotation
     const quoteId = (await q(`select public.create_quote_from_survey($1) as id`, [surveyId]))[0].id
     if (l.stage === 'discount') {

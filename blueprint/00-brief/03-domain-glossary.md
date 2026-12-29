@@ -83,6 +83,8 @@ Permission detail: `../02-product/01-roles-permissions.md`.
 | **Score / Tier** | Points from the scoring rules → **A** (high value), **B** (medium), **C** (low). Decides assessment mode and demo offer | `leads.score`, `leads.tier`, `lead_scores` |
 | **Self-assessment** | The customer photographs their fittings (all four slots) through the website; a REDUX reviewer prices them. A survey in `self` mode | `surveys.mode = 'self'` |
 | **Reviewer** | The staff member who prices a self-assessment | `surveys.reviewer_id` |
+| **Decision pending** | *(CR-002)* A quotation has been sent and the customer has not decided. Not *Blocked*, which is a unit waiting on civil work | `leads.status = 'quoted'` |
+| **Survey approval** | *(CR-002)* The Super Admin's check of a submitted on-site survey before its quotation is issued | `surveys.approval_status` |
 | **Referral** | One account introducing another. Separate from the lead's source | `referrals` |
 | **Reward** | What a referrer earns — credit or an **extra fit** (a free fitting) — kept in a ledger | `rewards` |
 | **Offer** | A time-boxed commercial benefit used in outreach | `offers` |

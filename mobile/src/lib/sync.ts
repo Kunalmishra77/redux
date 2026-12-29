@@ -186,7 +186,7 @@ async function processRow(row: OutboxRow): Promise<void> {
         }
       }
       await db.runAsync(
-        `UPDATE surveys SET status = 'submitted', submitted_at = ?, submit_queued_at = NULL WHERE id = ?`,
+        `UPDATE surveys SET status = 'submitted', submitted_at = ?, submit_queued_at = NULL, approval_status = NULL, approval_note = NULL WHERE id = ?`,
         new Date().toISOString(), p.survey_id,
       )
       return

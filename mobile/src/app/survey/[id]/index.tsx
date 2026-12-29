@@ -37,7 +37,12 @@ export default function SurveyDetail() {
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 140 + insets.bottom }}>
         <PropertyCard s={s} />
         {status === 'submitted' ? (
-          <Notice tone="success" icon="checkmark-circle" title="Survey submitted" body="The office can now build the quotation. This visit is read-only." />
+          <Notice tone="success" icon="checkmark-circle" title={s.approval_status === 'approved' ? 'Survey approved' : 'Survey submitted'}
+            body={s.approval_status === 'approved' ? 'The office can issue the quotation. This visit is read-only.' : 'The office checks it before the quotation goes out. This visit is read-only.'} />
+        ) : null}
+        {status === 'in_progress' && s.approval_status === 'sent_back' ? (
+          <Notice tone="warning" icon="arrow-undo" title="Sent back by the office"
+            body={`${s.approval_note ?? 'Something needs to change.'}\n\nAdd missing fittings here, then submit again. To change a recommendation, open this survey on the REDUX staff website.`} />
         ) : null}
         {!checkedIn ? <CheckInCard s={s} /> : <CheckedInStrip s={s} />}
         {checkedIn ? <Units s={s} /> : null}
@@ -336,7 +341,7 @@ function BottomBar({ s }: { s: LocalSurvey }) {
               loading={busy}
               style={{ flex: 1.2 }}
               onPress={() =>
-                Alert.alert('Submit this survey?', 'The office will build the quotation from it. You cannot add fittings afterwards.', [
+                Alert.alert('Submit this survey?', 'The office will build the quotation from it. You cannot add fittings afterwards unless the office sends it back.', [
                   { text: 'Not yet', style: 'cancel' },
                   {
                     text: 'Submit',

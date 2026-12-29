@@ -55,7 +55,7 @@ export const LEAD_STATUS: Record<string, { label: string; tone: PillTone }> = {
   contacted: { label: 'Contacted', tone: 'progress' },
   survey_booked: { label: 'Survey booked', tone: 'waiting' },
   surveyed: { label: 'Surveyed', tone: 'progress' },
-  quoted: { label: 'Quoted', tone: 'waiting' },
+  quoted: { label: 'Decision pending', tone: 'waiting' },
   won: { label: 'Won', tone: 'positive' },
   lost: { label: 'Lost', tone: 'failed' },
 }

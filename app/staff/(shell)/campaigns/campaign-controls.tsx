@@ -35,7 +35,7 @@ type Opt = { id: string; name: string }
 type Tpl = { code: string; channel: string; body: string; variables: string[] }
 type Offer = { id: string; code: string; title: string; discount_pct: number; valid_until: string }
 
-const LEAD_STATUSES = [['lost', 'Lost'], ['contacted', 'Contacted'], ['new', 'New'], ['surveyed', 'Assessed'], ['quoted', 'Quoted'], ['won', 'Won']] as const
+const LEAD_STATUSES = [['lost', 'Lost'], ['contacted', 'Contacted'], ['new', 'New'], ['surveyed', 'Assessed'], ['quoted', 'Decision pending'], ['won', 'Won']] as const
 
 export function CampaignBuilder({ templates, offers, lostReasons, segments, cities }: { templates: Tpl[]; offers: Offer[]; lostReasons: Opt[]; segments: { code: string; name: string }[]; cities: Opt[] }) {
   const [name, setName] = useState('')

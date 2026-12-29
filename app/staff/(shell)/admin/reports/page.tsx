@@ -16,7 +16,7 @@ const FUNNEL = [
   { key: 'contacted', label: 'Contacted' },
   { key: 'survey_booked', label: 'Free survey booked' },
   { key: 'surveyed', label: 'Surveyed' },
-  { key: 'quoted', label: 'Quoted' },
+  { key: 'quoted', label: 'Quote sent' },
   { key: 'won', label: 'Won' },
 ] as const
 const RANK: Record<string, number> = { new: 0, contacted: 1, survey_booked: 2, surveyed: 3, quoted: 4, won: 5, lost: -1 }

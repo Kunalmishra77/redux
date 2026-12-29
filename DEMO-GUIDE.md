@@ -89,7 +89,10 @@ between them live.
 3. *Discount rule:* type **10%** with a reason → it goes to Vikram for approval (above 5%). Switch to
    **Vikram → Admin → Discount approvals** → Approve. (Or skip: keep 0%.)
 4. **Preview** — the A4 quotation exactly as the PDF will look. **Print / save PDF** works.
-5. **Issue & send** — validity and terms are frozen, the document is fingerprinted.
+5. **Vikram → Surveys → To approve** → open the visit → check photos, recommendations and prices →
+   **Approve survey**. Until then the quotation can be prepared but not issued.
+6. **Issue & send** — validity and terms are frozen, the document is fingerprinted. The lead moves to
+   **Decision pending** on the pipeline, with the days since sending and the days left.
 6. **Outbox**: the "Your quotation is ready" WhatsApp with a **View & approve quotation** button.
 
 ### Act 5 — The customer approves (4 min) · *Customer portal (phone size)*

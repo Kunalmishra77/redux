@@ -15,7 +15,7 @@ const STATUS: Record<string, { label: string; tone: PillTone }> = {
 
 type Row = {
   id: string; scheduled_at: string; slot_end_at: string; status: string; submitted_at: string | null
-  mode: string; review_status: string | null; review_due_at: string | null
+  mode: string; review_status: string | null; review_due_at: string | null; approval_status: string | null
   property: { name: string; address: string; city: { name: string } | null } | null
   surveyor: { full_name: string } | null; lead: { id: string; name: string | null } | null
   fittings: { count: number }[]
@@ -26,16 +26,18 @@ export default async function SurveysPage() {
   const user = await requireRole(['super_admin', 'cc_exec', 'surveyor'])
   const supabase = await createClient()
   const { data } = await supabase.from('surveys')
-    .select('id, scheduled_at, slot_end_at, status, submitted_at, mode, review_status, review_due_at, property:properties(name, address, city:cities(name)), surveyor:profiles!surveys_surveyor_id_fkey(full_name), lead:leads(id, name), fittings(count)')
+    .select('id, scheduled_at, slot_end_at, status, submitted_at, mode, review_status, review_due_at, approval_status, property:properties(name, address, city:cities(name)), surveyor:profiles!surveys_surveyor_id_fkey(full_name), lead:leads(id, name), fittings(count)')
     .order('scheduled_at', { ascending: false })
   const all = (data ?? []) as unknown as Row[]
   const rows = all.filter((r) => r.mode === 'onsite')
   // BR-S11: self-assessments, the ones waiting on us first (oldest due date first)
   const selfs = all.filter((r) => r.mode !== 'onsite' && r.status !== 'cancelled')
     .sort((a, b) => (a.review_status === 'awaiting' ? 0 : 1) - (b.review_status === 'awaiting' ? 0 : 1) || (a.review_due_at ?? a.scheduled_at).localeCompare(b.review_due_at ?? b.scheduled_at))
+  // BR-S12: submitted visits waiting for the Super Admin, longest-waiting first — listed once, at the top
+  const toApprove = rows.filter((r) => r.approval_status === 'pending').sort((a, b) => (a.submitted_at ?? '').localeCompare(b.submitted_at ?? ''))
   const now = new Date(nowMs()).toISOString()
-  const upcoming = rows.filter((r) => r.scheduled_at >= now && r.status !== 'cancelled').reverse()
-  const past = rows.filter((r) => r.scheduled_at < now || r.status === 'cancelled')
+  const upcoming = rows.filter((r) => r.scheduled_at >= now && r.status !== 'cancelled' && r.approval_status !== 'pending').reverse()
+  const past = rows.filter((r) => (r.scheduled_at < now || r.status === 'cancelled') && r.approval_status !== 'pending')
 
   const table = (list: Row[]) => (
     <div className="relative overflow-x-auto rounded-lg border border-line bg-white shadow-card">
@@ -53,7 +55,8 @@ export default async function SurveysPage() {
               </td>
               <td className="px-4 py-3 text-muted-ink">{s.surveyor?.full_name ?? '—'}</td>
               <td className="num px-4 py-3 text-muted-ink">{s.fittings[0]?.count || '—'}</td>
-              <td className="px-4 py-3"><StatusPill tone={STATUS[s.status]!.tone}>{STATUS[s.status]!.label}</StatusPill></td>
+              <td className="px-4 py-3"><StatusPill tone={STATUS[s.status]!.tone}>{STATUS[s.status]!.label}</StatusPill>
+                {s.approval_status === 'pending' ? <p className="mt-1 text-xs text-muted-ink">Waiting for approval</p> : s.approval_status === 'sent_back' ? <p className="mt-1 text-xs font-medium text-warning">Sent back</p> : null}</td>
             </tr>
           ))}
         </tbody>
@@ -92,6 +95,7 @@ export default async function SurveysPage() {
         <EmptyState icon={CalendarDays} title="No surveys yet" body="Surveys appear here as soon as a care executive books one from a lead." />
       ) : (
         <div className="space-y-8">
+          {toApprove.length > 0 && <section><h2 className="eyebrow mb-2 text-redux-blue">To approve · <span className="num">{toApprove.length}</span></h2>{table(toApprove)}</section>}
           <section><h2 className="eyebrow mb-2 text-redux-blue">Upcoming · <span className="num">{upcoming.length}</span></h2>
             {upcoming.length ? table(upcoming) : <p className="text-sm text-muted-ink">Nothing booked ahead.</p>}</section>
           <section><h2 className="eyebrow mb-2 text-muted-ink">Done · <span className="num">{past.length}</span></h2>{table(past)}</section>

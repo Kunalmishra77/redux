@@ -24,7 +24,7 @@ export async function pullAll(): Promise<void> {
     supabase
       .from('surveys')
       .select(
-        `id, status, scheduled_at, slot_end_at, submitted_at, surveyor_id,
+        `id, status, scheduled_at, slot_end_at, submitted_at, surveyor_id, approval_status, approval_note,
          property:properties(id, name, address, lat, lng, unit_label,
            customer:customers(name, type),
            units:property_units(id, label, floor)),
@@ -95,18 +95,18 @@ export async function pullAll(): Promise<void> {
       const status = String(s.status)
       await tx.runAsync(
         `INSERT INTO surveys (id, surveyor_id, status, scheduled_at, slot_end_at, property_id, property_name, address, lat, lng, unit_label,
-           customer_name, customer_type, contact_name, contact_phone, submitted_at, synced_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           customer_name, customer_type, contact_name, contact_phone, submitted_at, approval_status, approval_note, synced_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET status = excluded.status, scheduled_at = excluded.scheduled_at, slot_end_at = excluded.slot_end_at,
            property_id = excluded.property_id, property_name = excluded.property_name, address = excluded.address,
            lat = excluded.lat, lng = excluded.lng, unit_label = excluded.unit_label, customer_name = excluded.customer_name,
            customer_type = excluded.customer_type, contact_name = excluded.contact_name, contact_phone = excluded.contact_phone,
-           submitted_at = excluded.submitted_at, synced_at = excluded.synced_at,
+           submitted_at = excluded.submitted_at, approval_status = excluded.approval_status, approval_note = excluded.approval_note, synced_at = excluded.synced_at,
            submit_queued_at = CASE WHEN excluded.status = 'submitted' THEN NULL ELSE surveys.submit_queued_at END`,
         str(s.id), str(s.surveyor_id), status, str(s.scheduled_at), str(s.slot_end_at), str(p.id), str(p.name), str(p.address),
         p.lat === null || p.lat === undefined ? null : Number(p.lat), p.lng === null || p.lng === undefined ? null : Number(p.lng),
         p.unit_label === 'Bathroom' ? 'Bathroom' : 'Room', str(c?.name), str(c?.type), str(lead?.name), str(lead?.phone),
-        str(s.submitted_at), now,
+        str(s.submitted_at), str(s.approval_status), str(s.approval_note), now,
       )
       for (const u of (p.units as Row[] | null) ?? []) {
         await tx.runAsync(

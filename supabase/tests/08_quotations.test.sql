@@ -62,6 +62,8 @@ insert into public.assessments (fitting_id, recommended, rate_card_id, price_rec
   ('50000000-0000-0000-0000-000000000001', 'restore_finish', '42000000-0000-0000-0000-000000000001', 1500, 6000, 9000),
   ('50000000-0000-0000-0000-000000000003', 'restore_finish', '42000000-0000-0000-0000-000000000001', 1500, 6000, 9000);
 
+select public.expire_quotes();   -- whatever is already overdue on this database, so the sweep below counts only ours
+
 create temp table t (k text primary key, v uuid) on commit drop;
 grant all on t to authenticated;
 
@@ -121,6 +123,7 @@ select is((select status::text || ':' || discount_pct from public.quotations whe
 -- ── Issue: terms snapshot (BR-Q3), validity (BR-Q1), PDF hash ──────────────
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b1","user_role":"surveyor"}';
 reset role;
+update public.surveys set approval_status = 'approved' where id in ('32000000-0000-0000-0000-000000000001', '32000000-0000-0000-0000-000000000002');   -- BR-S12
 update public.settings set value = 'null' where key = 'warranty_terms';
 set local role authenticated;
 select throws_ok($$ select public.freeze_quote_for_issue((select v from t where k = 'q')) $$,

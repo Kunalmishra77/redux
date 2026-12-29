@@ -28,3 +28,23 @@ export function SettingField({ settingKey, label, unit, value, hint }: { setting
     </div>
   )
 }
+
+export function SettingSwitch({ settingKey, label, on, hint }: { settingKey: string; label: string; on: boolean; hint: string | null }) {
+  const router = useRouter()
+  const [pending, start] = useTransition()
+  return (
+    <div>
+      <label className="flex items-center gap-2 text-sm font-medium text-ink">
+        <input type="checkbox" className="size-4 accent-redux-blue" checked={on} disabled={pending} onChange={(e) => {
+          const next = e.target.checked
+          start(async () => {
+            const r = await setSettingAction(settingKey, next)
+            if (r.ok) { toast.success('Saved'); router.refresh() } else toast.error(r.message)
+          })
+        }} />
+        {label}
+      </label>
+      {hint && <p className="mt-1 text-xs text-faint">{hint.replace(/^(BR|D)[0-9]*-[A-Z0-9-]+:\s*/, '')}</p>}
+    </div>
+  )
+}
