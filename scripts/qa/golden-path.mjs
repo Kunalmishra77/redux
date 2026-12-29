@@ -17,6 +17,10 @@ const must = (cond, msg) => { if (!cond) throw new Error('ASSERT: ' + msg) }
 const as = async (email) => { const c = createClient(URL_, ANON, { auth: { persistSession: false } }); const { error } = await c.auth.signInWithPassword({ email, password: PW }); if (error) throw error; return c }
 mkdirSync('gp', { recursive: true })
 
+// Refuse a number that is already in use, before anything is written
+const priya = await as('priya@redux.demo')
+{ const { data, error } = await priya.from('leads').select('id').eq('phone', PHONE); must(!error && !data.length, `${PHONE} already has a lead — pass a new GP_PHONE`) }
+
 const browser = await chromium.launch()
 const ctx = () => browser.newContext({ viewport: { width: 1440, height: 900 } })
 
@@ -39,7 +43,6 @@ const ctx = () => browser.newContext({ viewport: { width: 1440, height: 900 } })
 }
 
 // 2 ── Care executive: call, book the free survey
-const priya = await as('priya@redux.demo')
 const { data: lead } = await priya.from('leads').select('id, status, source:lead_sources(code), sla_due_at').eq('phone', PHONE).neq('status', 'lost').maybeSingle()
 must(lead, 'lead exists for ' + PHONE)
 must(lead.source?.code === 'website', 'source is website')

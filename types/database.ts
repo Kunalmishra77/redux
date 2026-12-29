@@ -9,6 +9,7 @@ export type Database = {
                   Row: {
                     "actor_id": string,"body": string | null,"created_at": string,"customer_id": string,"id": string,"kind": string,"lead_id": string | null,"occurred_at": string,"title": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "actor_id"?: string,"body"?: string | null,"created_at"?: string,"customer_id": string,"id"?: string,"kind": string,"lead_id"?: string | null,"occurred_at"?: string,"title": string
                   }
@@ -40,6 +41,7 @@ isOneToOne: false
                   Row: {
                     "demo_offer": string,"distance_band": string,"followup_days": number,"mode": string,"note": string | null,"owner_role": string,"tier": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "demo_offer"?: string,"distance_band": string,"followup_days"?: number,"mode": string,"note"?: string | null,"owner_role"?: string,"tier": string,"updated_at"?: string
                   }
@@ -53,6 +55,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string,"created_by": string | null,"finish_id": string | null,"fitting_id": string,"id": string,"is_manual_override": boolean,"override_reason": string | null,"part_unavailable_note": string | null,"price_market_replacement": number,"price_recommended": number,"price_replace_eurobrass": number,"rate_card_id": string,"recommended": Database["public"]['Enums']["treatment"],"surveyor_note": string | null,"updated_at": string,"you_save": number | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string,"created_by"?: string | null,"finish_id"?: string | null,"fitting_id": string,"id"?: string,"is_manual_override"?: boolean,"override_reason"?: string | null,"part_unavailable_note"?: string | null,"price_market_replacement": number,"price_recommended": number,"price_replace_eurobrass": number,"rate_card_id": string,"recommended": Database["public"]['Enums']["treatment"],"surveyor_note"?: string | null,"updated_at"?: string,"you_save"?: never
                   }
@@ -96,6 +99,7 @@ isOneToOne: false
                   Row: {
                     "last_user_id": string | null,"scope": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "last_user_id"?: string | null,"scope": string,"updated_at"?: string
                   }
@@ -115,6 +119,7 @@ isOneToOne: false
                   Row: {
                     "action": string,"actor_id": string | null,"actor_role": Database["public"]['Enums']["app_role"] | null,"after": Json | null,"before": Json | null,"entity_id": string | null,"entity_type": string,"id": number,"ip_address": unknown,"occurred_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "action": string,"actor_id"?: string | null,"actor_role"?: Database["public"]['Enums']["app_role"] | null,"after"?: Json | null,"before"?: Json | null,"entity_id"?: string | null,"entity_type": string,"id"?: number,"ip_address"?: unknown,"occurred_at"?: string
                   }
@@ -128,6 +133,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"is_active": boolean,"name": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"is_active"?: boolean,"name": string
                   }
@@ -141,6 +147,7 @@ isOneToOne: false
                   Row: {
                     "cadence_id": string,"lead_id": string,"started_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "cadence_id": string,"lead_id": string,"started_at"?: string
                   }
@@ -166,6 +173,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"marks_contacted": boolean,"name": string,"requires_note": boolean,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"marks_contacted"?: boolean,"name": string,"requires_note"?: boolean,"sort_order"?: number
                   }
@@ -179,6 +187,7 @@ isOneToOne: false
                   Row: {
                     "agent_id": string,"created_at": string,"customer_id": string | null,"direction": string,"duration_sec": number | null,"ended_at": string | null,"id": string,"lead_id": string | null,"outcome_id": string | null,"outcome_note": string | null,"provider_call_id": string | null,"recording_consent": boolean,"recording_deleted_at": string | null,"recording_expires_at": string | null,"recording_hold_until": string | null,"recording_path": string | null,"started_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "agent_id": string,"created_at"?: string,"customer_id"?: string | null,"direction": string,"duration_sec"?: never,"ended_at"?: string | null,"id"?: string,"lead_id"?: string | null,"outcome_id"?: string | null,"outcome_note"?: string | null,"provider_call_id"?: string | null,"recording_consent"?: boolean,"recording_deleted_at"?: string | null,"recording_expires_at"?: string | null,"recording_hold_until"?: string | null,"recording_path"?: string | null,"started_at": string
                   }
@@ -222,6 +231,7 @@ isOneToOne: false
                   Row: {
                     "ended_on": string | null,"external_id": string | null,"id": string,"name": string,"source_id": string,"spend_to_date": number | null,"started_on": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "ended_on"?: string | null,"external_id"?: string | null,"id"?: string,"name": string,"source_id": string,"spend_to_date"?: number | null,"started_on"?: string | null
                   }
@@ -241,6 +251,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string,"ctwa_clid": string | null,"currency": string,"event_name": string,"id": string,"lead_id": string,"response": Json | null,"sent_at": string | null,"status": string,"value": number | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string,"ctwa_clid"?: string | null,"currency"?: string,"event_name": string,"id"?: string,"lead_id": string,"response"?: Json | null,"sent_at"?: string | null,"status"?: string,"value"?: number | null
                   }
@@ -260,6 +271,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"is_active": boolean,"lat": number | null,"lng": number | null,"name": string,"state_code": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"is_active"?: boolean,"lat"?: number | null,"lng"?: number | null,"name": string,"state_code": string
                   }
@@ -273,6 +285,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"name": string,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"name": string,"sort_order"?: number
                   }
@@ -286,6 +299,7 @@ isOneToOne: false
                   Row: {
                     "call_id": string | null,"customer_id": string | null,"granted": boolean,"granted_at": string,"id": string,"ip_address": unknown,"lead_id": string | null,"method": string,"notice_id": string,"notice_version": string,"purpose": Database["public"]['Enums']["consent_purpose"],"recorded_by": string | null,"subject_email": string | null,"subject_phone": string | null,"user_agent": string | null,"withdrawn_at": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "call_id"?: string | null,"customer_id"?: string | null,"granted": boolean,"granted_at"?: string,"id"?: string,"ip_address"?: unknown,"lead_id"?: string | null,"method": string,"notice_id": string,"notice_version": string,"purpose": Database["public"]['Enums']["consent_purpose"],"recorded_by"?: string | null,"subject_email"?: string | null,"subject_phone"?: string | null,"user_agent"?: string | null,"withdrawn_at"?: string | null
                   }
@@ -329,6 +343,7 @@ isOneToOne: false
                   Row: {
                     "amount": number,"cgst": number,"created_at": string,"created_by": string | null,"credit_no": string,"id": string,"igst": number,"invoice_id": string,"issue_date": string,"pdf_path": string | null,"reason": string,"series_id": string,"sgst": number,"taxable_value": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "amount": number,"cgst"?: number,"created_at"?: string,"created_by"?: string | null,"credit_no": string,"id"?: string,"igst"?: number,"invoice_id": string,"issue_date": string,"pdf_path"?: string | null,"reason": string,"series_id": string,"sgst"?: number,"taxable_value": number
                   }
@@ -354,6 +369,7 @@ isOneToOne: false
                   Row: {
                     "customer_id": string,"email": string | null,"id": string,"invited_by": string | null,"is_active": boolean,"is_admin": boolean,"is_primary": boolean,"name": string,"notify_prefs": NonNullable<Json>,"phone": string,"role_code": string | null,"role_title": string | null,"user_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "customer_id": string,"email"?: string | null,"id"?: string,"invited_by"?: string | null,"is_active"?: boolean,"is_admin"?: boolean,"is_primary"?: boolean,"name": string,"notify_prefs"?: NonNullable<Json>,"phone": string,"role_code"?: string | null,"role_title"?: string | null,"user_id"?: string | null
                   }
@@ -379,6 +395,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string,"id": string,"name": string,"notes": string | null,"segment_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string,"id"?: string,"name": string,"notes"?: string | null,"segment_id"?: string | null
                   }
@@ -398,6 +415,7 @@ isOneToOne: false
                   Row: {
                     "account_owner_id": string | null,"billing_address": string | null,"billing_city_id": string | null,"billing_state_code": string | null,"converted_at": string | null,"created_at": string,"current_requirements": string | null,"future_requirements": string | null,"group_id": string | null,"gstin": string | null,"id": string,"is_prospect": boolean,"kind": string,"lead_id": string | null,"legal_name": string | null,"name": string,"next_action": string | null,"next_action_at": string | null,"segment_id": string | null,"size_units": number | null,"tier": string | null,"type": string,"updated_at": string,"verified_at": string | null,"verified_by": string | null,"website": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "account_owner_id"?: string | null,"billing_address"?: string | null,"billing_city_id"?: string | null,"billing_state_code"?: string | null,"converted_at"?: string | null,"created_at"?: string,"current_requirements"?: string | null,"future_requirements"?: string | null,"group_id"?: string | null,"gstin"?: string | null,"id"?: string,"is_prospect"?: boolean,"kind"?: string,"lead_id"?: string | null,"legal_name"?: string | null,"name": string,"next_action"?: string | null,"next_action_at"?: string | null,"segment_id"?: string | null,"size_units"?: number | null,"tier"?: string | null,"type": string,"updated_at"?: string,"verified_at"?: string | null,"verified_by"?: string | null,"website"?: string | null
                   }
@@ -441,6 +459,7 @@ isOneToOne: false
                   Row: {
                     "demo_id": string,"finish_id": string | null,"fitting_id": string,"id": string,"work_type_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "demo_id": string,"finish_id"?: string | null,"fitting_id": string,"id"?: string,"work_type_id": string
                   }
@@ -484,6 +503,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"cost_cap": number | null,"description": string | null,"eligible_tiers": (string)[],"id": string,"is_active": boolean,"max_fittings": number,"max_units": number,"name": string,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"cost_cap"?: number | null,"description"?: string | null,"eligible_tiers"?: (string)[],"id"?: string,"is_active"?: boolean,"max_fittings"?: number,"max_units"?: number,"name": string,"sort_order"?: number
                   }
@@ -497,6 +517,7 @@ isOneToOne: false
                   Row: {
                     "closed_note": string | null,"converted_at": string | null,"converted_quote_id": string | null,"created_at": string,"customer_id": string,"customer_rating": number | null,"decided_at": string | null,"decided_by": string | null,"decision_note": string | null,"demo_no": string,"demo_type_id": string,"exception_reason": string | null,"feedback": string | null,"feedback_at": string | null,"id": string,"internal_cost": number | null,"job_id": string | null,"lead_id": string | null,"note": string | null,"property_id": string,"requested_by": string | null,"result": string | null,"scheduled_for": string | null,"status": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "closed_note"?: string | null,"converted_at"?: string | null,"converted_quote_id"?: string | null,"created_at"?: string,"customer_id": string,"customer_rating"?: number | null,"decided_at"?: string | null,"decided_by"?: string | null,"decision_note"?: string | null,"demo_no": string,"demo_type_id": string,"exception_reason"?: string | null,"feedback"?: string | null,"feedback_at"?: string | null,"id"?: string,"internal_cost"?: number | null,"job_id"?: string | null,"lead_id"?: string | null,"note"?: string | null,"property_id": string,"requested_by"?: string | null,"result"?: string | null,"scheduled_for"?: string | null,"status"?: string,"updated_at"?: string
                   }
@@ -570,6 +591,7 @@ isOneToOne: false
                   Row: {
                     "decided_at": string | null,"decided_by": string | null,"decision": string | null,"decision_note": string | null,"id": string,"quotation_id": string,"reason": string,"requested_at": string,"requested_by": string,"requested_pct": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "decided_at"?: string | null,"decided_by"?: string | null,"decision"?: string | null,"decision_note"?: string | null,"id"?: string,"quotation_id": string,"reason": string,"requested_at"?: string,"requested_by": string,"requested_pct": number
                   }
@@ -601,6 +623,7 @@ isOneToOne: false
                   Row: {
                     "completed_at": string | null,"created_at": string,"customer_id": string | null,"details": string | null,"due_at": string,"handled_by": string | null,"id": string,"requested_by": string | null,"response": string | null,"retained_explanation": Json | null,"status": Database["public"]['Enums']["dsr_status"],"subject_phone": string | null,"type": Database["public"]['Enums']["dsr_type"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "completed_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"details"?: string | null,"due_at": string,"handled_by"?: string | null,"id"?: string,"requested_by"?: string | null,"response"?: string | null,"retained_explanation"?: Json | null,"status"?: Database["public"]['Enums']["dsr_status"],"subject_phone"?: string | null,"type": Database["public"]['Enums']["dsr_type"]
                   }
@@ -626,6 +649,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"hex": string | null,"id": string,"is_active": boolean,"name": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"hex"?: string | null,"id"?: string,"is_active"?: boolean,"name": string
                   }
@@ -639,6 +663,7 @@ isOneToOne: false
                   Row: {
                     "condition_flag_id": string,"fitting_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "condition_flag_id": string,"fitting_id": string
                   }
@@ -670,6 +695,7 @@ isOneToOne: false
                   Row: {
                     "accuracy_m": number | null,"bytes": number | null,"captured_at": string,"device_id": string | null,"fitting_id": string,"height": number | null,"id": string,"lat": number | null,"lng": number | null,"marketing_use_consented": boolean,"sha256": string,"slot": string,"storage_path": string,"uploaded_at": string,"width": number | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "accuracy_m"?: number | null,"bytes"?: number | null,"captured_at": string,"device_id"?: string | null,"fitting_id": string,"height"?: number | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"marketing_use_consented"?: boolean,"sha256": string,"slot": string,"storage_path": string,"uploaded_at"?: string,"width"?: number | null
                   }
@@ -695,6 +721,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"name": string,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"name": string,"sort_order"?: number
                   }
@@ -708,6 +735,7 @@ isOneToOne: false
                   Row: {
                     "brand_id": string | null,"captured_at": string,"created_at": string,"current_finish_id": string | null,"fitting_type_id": string,"id": string,"idem_key": string,"model": string | null,"notes": string | null,"product_id": string | null,"property_unit_id": string | null,"survey_id": string,"unit_label": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "brand_id"?: string | null,"captured_at": string,"created_at"?: string,"current_finish_id"?: string | null,"fitting_type_id": string,"id"?: string,"idem_key": string,"model"?: string | null,"notes"?: string | null,"product_id"?: string | null,"property_unit_id"?: string | null,"survey_id": string,"unit_label"?: string | null
                   }
@@ -757,6 +785,7 @@ isOneToOne: false
                   Row: {
                     "assigned_to": string,"cadence_id": string | null,"completed_at": string | null,"created_at": string,"due_at": string,"id": string,"lead_id": string,"note": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "assigned_to": string,"cadence_id"?: string | null,"completed_at"?: string | null,"created_at"?: string,"due_at": string,"id"?: string,"lead_id": string,"note"?: string | null
                   }
@@ -788,6 +817,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"is_active": boolean,"name": string,"on_status": Database["public"]['Enums']["lead_status"],"sort_order": number,"steps": NonNullable<Json>,"tier": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"is_active"?: boolean,"name": string,"on_status": Database["public"]['Enums']["lead_status"],"sort_order"?: number,"steps": NonNullable<Json>,"tier"?: string | null
                   }
@@ -801,6 +831,7 @@ isOneToOne: false
                   Row: {
                     "captured_at": string,"fitting_id": string | null,"handover_id": string,"id": string,"sha256": string,"storage_path": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "captured_at"?: string,"fitting_id"?: string | null,"handover_id": string,"id"?: string,"sha256": string,"storage_path": string
                   }
@@ -832,6 +863,7 @@ isOneToOne: false
                   Row: {
                     "completed_at": string,"customer_name": string,"finish_check": boolean,"id": string,"job_unit_id": string,"leak_check": boolean,"notes": string | null,"operation_check": boolean,"signature_path": string | null,"surveyor_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "completed_at"?: string,"customer_name": string,"finish_check": boolean,"id"?: string,"job_unit_id": string,"leak_check": boolean,"notes"?: string | null,"operation_check": boolean,"signature_path"?: string | null,"surveyor_id"?: string | null
                   }
@@ -863,6 +895,7 @@ isOneToOne: false
                   Row: {
                     "board_notified_at": string | null,"closed_at": string | null,"created_at": string,"created_by": string | null,"description": string,"detailed_report_at": string | null,"discovered_at": string,"extent": string | null,"id": string,"likely_impact": string | null,"mitigation": string | null,"nature": string | null,"principals_notified_at": string | null,"report_due_at": string,"title": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "board_notified_at"?: string | null,"closed_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description": string,"detailed_report_at"?: string | null,"discovered_at": string,"extent"?: string | null,"id"?: string,"likely_impact"?: string | null,"mitigation"?: string | null,"nature"?: string | null,"principals_notified_at"?: string | null,"report_due_at": string,"title": string
                   }
@@ -876,6 +909,7 @@ isOneToOne: false
                   Row: {
                     "config": NonNullable<Json>,"display_name": string | null,"external_id": string | null,"id": string,"is_active": boolean,"last_event_at": string | null,"provider": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "config"?: NonNullable<Json>,"display_name"?: string | null,"external_id"?: string | null,"id"?: string,"is_active"?: boolean,"last_event_at"?: string | null,"provider": string
                   }
@@ -889,6 +923,7 @@ isOneToOne: false
                   Row: {
                     "cgst": number,"description": string,"gst_rate": number,"hsn_sac": string | null,"id": string,"igst": number,"invoice_id": string,"line_total": number,"qty": number,"sgst": number,"sort_order": number,"taxable_value": number,"unit_price": number,"uom": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "cgst"?: number,"description": string,"gst_rate": number,"hsn_sac"?: string | null,"id"?: string,"igst"?: number,"invoice_id": string,"line_total": number,"qty"?: number,"sgst"?: number,"sort_order"?: number,"taxable_value": number,"unit_price": number,"uom"?: string
                   }
@@ -908,6 +943,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"fy_end": string,"fy_start": string,"id": string,"next_number": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"fy_end": string,"fy_start": string,"id"?: string,"next_number"?: number
                   }
@@ -921,6 +957,7 @@ isOneToOne: false
                   Row: {
                     "amount_paid": number,"cancelled_at": string | null,"cgst": number,"created_at": string,"created_by": string | null,"customer_id": string,"discount_amount": number,"due_date": string | null,"id": string,"igst": number,"invoice_no": string | null,"issue_date": string | null,"job_id": string | null,"payment_link_url": string | null,"payment_route": string | null,"pdf_path": string | null,"pdf_sha256": string | null,"place_of_supply_state_code": string,"quotation_id": string | null,"recipient_address": string,"recipient_gstin": string | null,"recipient_name": string,"reverse_charge": boolean,"series_id": string | null,"sgst": number,"status": Database["public"]['Enums']["invoice_status"],"subtotal": number,"supplier_address": string | null,"supplier_gstin": string | null,"supplier_name": string | null,"supplier_state_code": string | null,"supply_date": string | null,"taxable_value": number,"total": number,"updated_at": string,"virtual_account_details": Json | null,"virtual_account_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "amount_paid"?: number,"cancelled_at"?: string | null,"cgst"?: number,"created_at"?: string,"created_by"?: string | null,"customer_id": string,"discount_amount"?: number,"due_date"?: string | null,"id"?: string,"igst"?: number,"invoice_no"?: string | null,"issue_date"?: string | null,"job_id"?: string | null,"payment_link_url"?: string | null,"payment_route"?: string | null,"pdf_path"?: string | null,"pdf_sha256"?: string | null,"place_of_supply_state_code": string,"quotation_id"?: string | null,"recipient_address": string,"recipient_gstin"?: string | null,"recipient_name": string,"reverse_charge"?: boolean,"series_id"?: string | null,"sgst"?: number,"status"?: Database["public"]['Enums']["invoice_status"],"subtotal"?: number,"supplier_address"?: string | null,"supplier_gstin"?: string | null,"supplier_name"?: string | null,"supplier_state_code"?: string | null,"supply_date"?: string | null,"taxable_value"?: number,"total"?: number,"updated_at"?: string,"virtual_account_details"?: Json | null,"virtual_account_id"?: string | null
                   }
@@ -970,6 +1007,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"job_id": string,"name": string,"planned_from": string | null,"planned_to": string | null,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"job_id": string,"name": string,"planned_from"?: string | null,"planned_to"?: string | null,"sort_order"?: number
                   }
@@ -995,6 +1033,7 @@ isOneToOne: false
                   Row: {
                     "actor_id": string | null,"backward_reason": string | null,"from_stage": Database["public"]['Enums']["job_stage"] | null,"id": string,"is_backward": boolean,"job_id": string,"job_unit_id": string | null,"note": string | null,"occurred_at": string,"to_stage": Database["public"]['Enums']["job_stage"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "actor_id"?: string | null,"backward_reason"?: string | null,"from_stage"?: Database["public"]['Enums']["job_stage"] | null,"id"?: string,"is_backward"?: boolean,"job_id": string,"job_unit_id"?: string | null,"note"?: string | null,"occurred_at"?: string,"to_stage": Database["public"]['Enums']["job_stage"]
                   }
@@ -1032,6 +1071,7 @@ isOneToOne: false
                   Row: {
                     "back_in_service_at": string | null,"batch_id": string | null,"current_stage": Database["public"]['Enums']["job_stage"],"downtime_from": string | null,"downtime_to": string | null,"id": string,"job_id": string,"planned_downtime_hours": number | null,"property_unit_id": string,"status": Database["public"]['Enums']["unit_status"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "back_in_service_at"?: string | null,"batch_id"?: string | null,"current_stage"?: Database["public"]['Enums']["job_stage"],"downtime_from"?: string | null,"downtime_to"?: string | null,"id"?: string,"job_id": string,"planned_downtime_hours"?: number | null,"property_unit_id": string,"status"?: Database["public"]['Enums']["unit_status"]
                   }
@@ -1069,6 +1109,7 @@ isOneToOne: false
                   Row: {
                     "actual_end": string | null,"actual_start": string | null,"created_at": string,"current_stage": Database["public"]['Enums']["job_stage"],"customer_id": string,"id": string,"is_pilot": boolean,"job_no": string,"kind": string,"parent_job_id": string | null,"planned_end": string | null,"planned_start": string | null,"property_id": string,"quotation_id": string | null,"status": Database["public"]['Enums']["job_status"],"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "actual_end"?: string | null,"actual_start"?: string | null,"created_at"?: string,"current_stage"?: Database["public"]['Enums']["job_stage"],"customer_id": string,"id"?: string,"is_pilot"?: boolean,"job_no": string,"kind"?: string,"parent_job_id"?: string | null,"planned_end"?: string | null,"planned_start"?: string | null,"property_id": string,"quotation_id"?: string | null,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string
                   }
@@ -1118,6 +1159,7 @@ isOneToOne: true
                   Row: {
                     "field_name": string,"form_id": string,"id": string,"maps_to": string,"provider": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "field_name": string,"form_id": string,"id"?: string,"maps_to": string,"provider": string
                   }
@@ -1131,6 +1173,7 @@ isOneToOne: true
                   Row: {
                     "author_id": string | null,"body": string,"created_at": string,"id": string,"lead_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "author_id"?: string | null,"body": string,"created_at"?: string,"id"?: string,"lead_id": string
                   }
@@ -1156,6 +1199,7 @@ isOneToOne: false
                   Row: {
                     "breakdown": NonNullable<Json>,"computed_tier": string,"created_at": string,"distance_band": string,"id": string,"inputs": NonNullable<Json>,"lead_id": string,"override_reason": string | null,"rules_version": number,"score": number,"scored_by": string | null,"tier": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "breakdown": NonNullable<Json>,"computed_tier": string,"created_at"?: string,"distance_band": string,"id"?: string,"inputs": NonNullable<Json>,"lead_id": string,"override_reason"?: string | null,"rules_version": number,"score": number,"scored_by"?: string | null,"tier": string
                   }
@@ -1181,6 +1225,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"name": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"name": string
                   }
@@ -1194,6 +1239,7 @@ isOneToOne: false
                   Row: {
                     "actor_id": string | null,"changed_at": string,"from_status": Database["public"]['Enums']["lead_status"] | null,"id": string,"lead_id": string,"note": string | null,"to_status": Database["public"]['Enums']["lead_status"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "actor_id"?: string | null,"changed_at"?: string,"from_status"?: Database["public"]['Enums']["lead_status"] | null,"id"?: string,"lead_id": string,"note"?: string | null,"to_status": Database["public"]['Enums']["lead_status"]
                   }
@@ -1213,6 +1259,7 @@ isOneToOne: false
                   Row: {
                     "campaign_id": string | null,"id": string,"lead_id": string,"occurred_at": string,"payload": Json | null,"source_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "campaign_id"?: string | null,"id"?: string,"lead_id": string,"occurred_at"?: string,"payload"?: Json | null,"source_id": string
                   }
@@ -1244,6 +1291,7 @@ isOneToOne: false
                   Row: {
                     "assessment_decided_at": string | null,"assessment_mode": string | null,"assessment_override_reason": string | null,"assigned_at": string | null,"assigned_to": string | null,"business_name": string | null,"campaign_id": string | null,"city_id": string | null,"created_at": string,"ctwa_clid": string | null,"customer_id": string | null,"customer_type": string | null,"demo_offer": string | null,"distance_band": string | null,"distance_km": number | null,"email": string | null,"enquirer_role": string | null,"estimated_units": number | null,"estimated_value": number | null,"firm_gstin": string | null,"google_lead_id": string | null,"id": string,"lost_note": string | null,"lost_reason_id": string | null,"meta_ad_id": string | null,"meta_form_id": string | null,"meta_leadgen_id": string | null,"name": string | null,"phone": string,"pincode": string | null,"previous_lead_id": string | null,"property_name": string | null,"raw_payload": Json | null,"score": number | null,"scored_at": string | null,"segment_id": string | null,"sla_due_at": string | null,"source_id": string,"status": Database["public"]['Enums']["lead_status"],"tier": string | null,"tier_override": string | null,"tier_override_reason": string | null,"unit_count": number | null,"updated_at": string,"utm": Json | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "assessment_decided_at"?: string | null,"assessment_mode"?: string | null,"assessment_override_reason"?: string | null,"assigned_at"?: string | null,"assigned_to"?: string | null,"business_name"?: string | null,"campaign_id"?: string | null,"city_id"?: string | null,"created_at"?: string,"ctwa_clid"?: string | null,"customer_id"?: string | null,"customer_type"?: string | null,"demo_offer"?: string | null,"distance_band"?: string | null,"distance_km"?: number | null,"email"?: string | null,"enquirer_role"?: string | null,"estimated_units"?: number | null,"estimated_value"?: number | null,"firm_gstin"?: string | null,"google_lead_id"?: string | null,"id"?: string,"lost_note"?: string | null,"lost_reason_id"?: string | null,"meta_ad_id"?: string | null,"meta_form_id"?: string | null,"meta_leadgen_id"?: string | null,"name"?: string | null,"phone": string,"pincode"?: string | null,"previous_lead_id"?: string | null,"property_name"?: string | null,"raw_payload"?: Json | null,"score"?: number | null,"scored_at"?: string | null,"segment_id"?: string | null,"sla_due_at"?: string | null,"source_id": string,"status"?: Database["public"]['Enums']["lead_status"],"tier"?: string | null,"tier_override"?: string | null,"tier_override_reason"?: string | null,"unit_count"?: number | null,"updated_at"?: string,"utm"?: Json | null
                   }
@@ -1311,6 +1359,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"name": string,"requires_note": boolean,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"name": string,"requires_note"?: boolean,"sort_order"?: number
                   }
@@ -1324,6 +1373,7 @@ isOneToOne: false
                   Row: {
                     "finish_id": string | null,"fitting_type_id": string,"id": string,"price": number,"rate_card_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "finish_id"?: string | null,"fitting_type_id": string,"id"?: string,"price": number,"rate_card_id": string
                   }
@@ -1355,6 +1405,7 @@ isOneToOne: false
                   Row: {
                     "approved_at": string | null,"body": string,"category": Database["public"]['Enums']["msg_category"],"channel": Database["public"]['Enums']["msg_channel"],"code": string,"dlt_template_id": string | null,"id": string,"is_active": boolean,"language": string,"provider_template_name": string | null,"variables": NonNullable<Json>
                   }
+                  ComputedFields: never
                   Insert: {
                     "approved_at"?: string | null,"body": string,"category": Database["public"]['Enums']["msg_category"],"channel": Database["public"]['Enums']["msg_channel"],"code": string,"dlt_template_id"?: string | null,"id"?: string,"is_active"?: boolean,"language"?: string,"provider_template_name"?: string | null,"variables"?: NonNullable<Json>
                   }
@@ -1368,6 +1419,7 @@ isOneToOne: false
                   Row: {
                     "attempts": number,"body": string | null,"category": Database["public"]['Enums']["msg_category"] | null,"channel": Database["public"]['Enums']["msg_channel"],"cost_inr": number | null,"customer_id": string | null,"dedup_key": string | null,"delivered_at": string | null,"entity_id": string | null,"entity_type": string | null,"error": string | null,"id": string,"lead_id": string | null,"provider_message_id": string | null,"queued_at": string,"rule_code": string | null,"send_after": string,"sent_at": string | null,"status": Database["public"]['Enums']["msg_status"],"template_code": string | null,"to_address": string,"variables": NonNullable<Json>
                   }
+                  ComputedFields: never
                   Insert: {
                     "attempts"?: number,"body"?: string | null,"category"?: Database["public"]['Enums']["msg_category"] | null,"channel": Database["public"]['Enums']["msg_channel"],"cost_inr"?: number | null,"customer_id"?: string | null,"dedup_key"?: string | null,"delivered_at"?: string | null,"entity_id"?: string | null,"entity_type"?: string | null,"error"?: string | null,"id"?: string,"lead_id"?: string | null,"provider_message_id"?: string | null,"queued_at"?: string,"rule_code"?: string | null,"send_after"?: string,"sent_at"?: string | null,"status"?: Database["public"]['Enums']["msg_status"],"template_code"?: string | null,"to_address": string,"variables"?: NonNullable<Json>
                   }
@@ -1399,6 +1451,7 @@ isOneToOne: false
                   Row: {
                     "audience": string,"category": Database["public"]['Enums']["msg_category"] | null,"channel": Database["public"]['Enums']["msg_channel"],"code": string,"id": string,"is_active": boolean,"quiet_hours": boolean,"template_code": string | null,"trigger_event": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "audience": string,"category"?: Database["public"]['Enums']["msg_category"] | null,"channel": Database["public"]['Enums']["msg_channel"],"code": string,"id"?: string,"is_active"?: boolean,"quiet_hours"?: boolean,"template_code"?: string | null,"trigger_event": string
                   }
@@ -1412,6 +1465,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"created_at": string,"created_by": string | null,"description": string | null,"discount_pct": number,"eligible_segments": (string)[] | null,"eligible_tiers": (string)[],"id": string,"is_active": boolean,"max_redemptions": number | null,"title": string,"valid_from": string,"valid_until": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"discount_pct": number,"eligible_segments"?: (string)[] | null,"eligible_tiers"?: (string)[],"id"?: string,"is_active"?: boolean,"max_redemptions"?: number | null,"title": string,"valid_from"?: string,"valid_until": string
                   }
@@ -1431,6 +1485,7 @@ isOneToOne: false
                   Row: {
                     "audience": NonNullable<Json>,"channel": Database["public"]['Enums']["msg_channel"],"created_at": string,"created_by": string | null,"id": string,"launched_at": string | null,"name": string,"offer_id": string | null,"scheduled_at": string | null,"status": string,"template_code": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "audience"?: NonNullable<Json>,"channel": Database["public"]['Enums']["msg_channel"],"created_at"?: string,"created_by"?: string | null,"id"?: string,"launched_at"?: string | null,"name": string,"offer_id"?: string | null,"scheduled_at"?: string | null,"status"?: string,"template_code": string,"updated_at"?: string
                   }
@@ -1462,6 +1517,7 @@ isOneToOne: false
                   Row: {
                     "address": string,"campaign_id": string,"created_at": string,"customer_id": string | null,"id": string,"lead_id": string | null,"message_id": string | null,"name": string | null,"reactivated_lead_id": string | null,"replied_at": string | null,"skip_reason": string | null,"status": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "address": string,"campaign_id": string,"created_at"?: string,"customer_id"?: string | null,"id"?: string,"lead_id"?: string | null,"message_id"?: string | null,"name"?: string | null,"reactivated_lead_id"?: string | null,"replied_at"?: string | null,"skip_reason"?: string | null,"status": string
                   }
@@ -1511,6 +1567,7 @@ isOneToOne: false
                   Row: {
                     "amount": number,"captured_at": string | null,"created_at": string,"id": string,"invoice_id": string,"method": string | null,"provider": string,"provider_payment_id": string,"raw_payload": Json | null,"status": Database["public"]['Enums']["payment_status"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "amount": number,"captured_at"?: string | null,"created_at"?: string,"id"?: string,"invoice_id": string,"method"?: string | null,"provider"?: string,"provider_payment_id": string,"raw_payload"?: Json | null,"status": Database["public"]['Enums']["payment_status"]
                   }
@@ -1530,6 +1587,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"district": string,"lat": number,"lng": number,"state": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"district": string,"lat": number,"lng": number,"state": string
                   }
@@ -1543,6 +1601,7 @@ isOneToOne: false
                   Row: {
                     "body": string,"created_at": string,"effective_from": string,"id": string,"is_active": boolean,"language": string,"version": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "body": string,"created_at"?: string,"effective_from": string,"id"?: string,"is_active"?: boolean,"language"?: string,"version": string
                   }
@@ -1556,6 +1615,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"is_active": boolean,"name": string,"parent_id": string | null,"slug": string,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"is_active"?: boolean,"name": string,"parent_id"?: string | null,"slug": string,"sort_order"?: number
                   }
@@ -1575,6 +1635,7 @@ isOneToOne: false
                   Row: {
                     "alt": string,"id": string,"kind": string,"path": string,"product_id": string,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "alt": string,"id"?: string,"kind"?: string,"path": string,"product_id": string,"sort_order"?: number
                   }
@@ -1594,6 +1655,7 @@ isOneToOne: false
                   Row: {
                     "applications": string | null,"benefits": (string)[],"brand_id": string | null,"category_id": string | null,"created_at": string,"description": string | null,"finish_ids": (string)[],"fitting_type_id": string | null,"id": string,"is_published": boolean,"name": string,"restore_info": string | null,"sku": string,"slug": string,"sort_order": number,"specs": NonNullable<Json>,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "applications"?: string | null,"benefits"?: (string)[],"brand_id"?: string | null,"category_id"?: string | null,"created_at"?: string,"description"?: string | null,"finish_ids"?: (string)[],"fitting_type_id"?: string | null,"id"?: string,"is_published"?: boolean,"name": string,"restore_info"?: string | null,"sku": string,"slug": string,"sort_order"?: number,"specs"?: NonNullable<Json>,"updated_at"?: string
                   }
@@ -1625,6 +1687,7 @@ isOneToOne: false
                   Row: {
                     "avatar_url": string | null,"city_id": string | null,"created_at": string,"email": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"recording_consent_at": string | null,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "avatar_url"?: string | null,"city_id"?: string | null,"created_at"?: string,"email"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"recording_consent_at"?: string | null,"updated_at"?: string
                   }
@@ -1644,6 +1707,7 @@ isOneToOne: false
                   Row: {
                     "address": string,"city_id": string | null,"created_at": string,"customer_id": string,"id": string,"lat": number | null,"lng": number | null,"name": string,"unit_label": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "address": string,"city_id"?: string | null,"created_at"?: string,"customer_id": string,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name": string,"unit_label"?: string,"updated_at"?: string
                   }
@@ -1675,6 +1739,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string,"floor": string | null,"id": string,"label": string,"notes": string | null,"property_id": string,"wing": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string,"floor"?: string | null,"id"?: string,"label": string,"notes"?: string | null,"property_id": string,"wing"?: string | null
                   }
@@ -1694,6 +1759,7 @@ isOneToOne: false
                   Row: {
                     "assessment_id": string | null,"cgst": number,"description": string,"finish_id": string | null,"fitting_id": string | null,"gst_rate": number,"hsn_sac": string | null,"id": string,"igst": number,"line_total": number,"market_price": number,"price_replace_eurobrass": number | null,"product_id": string | null,"qty": number,"quotation_id": string,"sgst": number,"sort_order": number,"taxable_value": number,"unit_label": string | null,"unit_price": number,"work_type_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "assessment_id"?: string | null,"cgst"?: number,"description": string,"finish_id"?: string | null,"fitting_id"?: string | null,"gst_rate": number,"hsn_sac"?: string | null,"id"?: string,"igst"?: number,"line_total": number,"market_price"?: number,"price_replace_eurobrass"?: number | null,"product_id"?: string | null,"qty"?: number,"quotation_id": string,"sgst"?: number,"sort_order"?: number,"taxable_value"?: number,"unit_label"?: string | null,"unit_price": number,"work_type_id"?: string | null
                   }
@@ -1749,6 +1815,7 @@ isOneToOne: false
                   Row: {
                     "cgst": number,"created_at": string,"created_by": string | null,"customer_id": string,"discount_amount": number,"discount_pct": number,"id": string,"igst": number,"issued_at": string | null,"lead_id": string | null,"market_total": number,"offer_discount_pct": number | null,"offer_id": string | null,"pdf_path": string | null,"pdf_sha256": string | null,"place_of_supply_state_code": string | null,"property_id": string,"quote_no": string,"rate_card_id": string,"referral_discount_pct": number | null,"referral_id": string | null,"sgst": number,"status": Database["public"]['Enums']["quote_status"],"subtotal": number,"supersedes_id": string | null,"supplier_state_code": string | null,"survey_id": string,"taxable_value": number,"terms_text": string | null,"terms_version": string | null,"total": number,"updated_at": string,"valid_until": string | null,"version": number,"warranty_finish_days": number | null,"warranty_mechanical_days": number | null,"you_save": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "cgst"?: number,"created_at"?: string,"created_by"?: string | null,"customer_id": string,"discount_amount"?: number,"discount_pct"?: number,"id"?: string,"igst"?: number,"issued_at"?: string | null,"lead_id"?: string | null,"market_total"?: number,"offer_discount_pct"?: number | null,"offer_id"?: string | null,"pdf_path"?: string | null,"pdf_sha256"?: string | null,"place_of_supply_state_code"?: string | null,"property_id": string,"quote_no": string,"rate_card_id": string,"referral_discount_pct"?: number | null,"referral_id"?: string | null,"sgst"?: number,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"supersedes_id"?: string | null,"supplier_state_code"?: string | null,"survey_id": string,"taxable_value"?: number,"terms_text"?: string | null,"terms_version"?: string | null,"total"?: number,"updated_at"?: string,"valid_until"?: string | null,"version"?: number,"warranty_finish_days"?: number | null,"warranty_mechanical_days"?: number | null,"you_save"?: number
                   }
@@ -1822,6 +1889,7 @@ isOneToOne: false
                   Row: {
                     "approver_name": string,"approver_phone": string,"attempt_count": number,"created_at": string,"delivery_channel": Database["public"]['Enums']["msg_channel"],"dlt_template_id": string | null,"failed_attempts": number,"gateway_message_id": string | null,"geolocation": Json | null,"id": string,"ip_address": unknown,"otp_delivered_at": string | null,"otp_generated_at": string,"otp_hash": string,"otp_verified_at": string,"pdf_sha256": string,"quotation_id": string,"quotation_version": number,"terms_text": string,"user_agent": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "approver_name": string,"approver_phone": string,"attempt_count"?: number,"created_at"?: string,"delivery_channel": Database["public"]['Enums']["msg_channel"],"dlt_template_id"?: string | null,"failed_attempts"?: number,"gateway_message_id"?: string | null,"geolocation"?: Json | null,"id"?: string,"ip_address"?: unknown,"otp_delivered_at"?: string | null,"otp_generated_at": string,"otp_hash": string,"otp_verified_at": string,"pdf_sha256": string,"quotation_id": string,"quotation_version": number,"terms_text": string,"user_agent"?: string | null
                   }
@@ -1841,6 +1909,7 @@ isOneToOne: false
                   Row: {
                     "attempts": number,"channel": Database["public"]['Enums']["msg_channel"],"delivered_at": string | null,"dlt_template_id": string | null,"expires_at": string,"failed_attempts": number,"gateway_message_id": string | null,"generated_at": string,"id": string,"locked_at": string | null,"otp_hash": string,"phone": string,"quotation_id": string,"verified_at": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "attempts"?: number,"channel": Database["public"]['Enums']["msg_channel"],"delivered_at"?: string | null,"dlt_template_id"?: string | null,"expires_at": string,"failed_attempts"?: number,"gateway_message_id"?: string | null,"generated_at"?: string,"id"?: string,"locked_at"?: string | null,"otp_hash": string,"phone": string,"quotation_id": string,"verified_at"?: string | null
                   }
@@ -1860,6 +1929,7 @@ isOneToOne: false
                   Row: {
                     "finish_id": string | null,"fitting_type_id": string,"gst_rate": number,"hsn_sac": string | null,"id": string,"price": number,"rate_card_id": string,"work_type_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "finish_id"?: string | null,"fitting_type_id": string,"gst_rate"?: number,"hsn_sac"?: string | null,"id"?: string,"price": number,"rate_card_id": string,"work_type_id": string
                   }
@@ -1897,6 +1967,7 @@ isOneToOne: false
                   Row: {
                     "activated_at": string | null,"created_at": string,"created_by": string | null,"effective_from": string,"id": string,"is_active": boolean,"notes": string | null,"version": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "activated_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"effective_from": string,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"version": number
                   }
@@ -1916,6 +1987,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"created_at": string,"customer_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"created_at"?: string,"customer_id": string
                   }
@@ -1941,6 +2013,7 @@ isOneToOne: true
                   Row: {
                     "channel": string,"converted_at": string | null,"created_at": string,"created_by": string | null,"first_order_value": number | null,"first_quote_id": string | null,"id": string,"referred_customer_id": string | null,"referred_lead_id": string | null,"referrer_customer_id": string,"rejected_reason": string | null,"status": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "channel": string,"converted_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"first_order_value"?: number | null,"first_quote_id"?: string | null,"id"?: string,"referred_customer_id"?: string | null,"referred_lead_id"?: string | null,"referrer_customer_id": string,"rejected_reason"?: string | null,"status"?: string,"updated_at"?: string
                   }
@@ -1996,6 +2069,7 @@ isOneToOne: false
                   Row: {
                     "amount": number | null,"id": string,"invoice_id": string | null,"note": string | null,"payment_id": string | null,"quotation_id": string | null,"redeemed_at": string,"redeemed_by": string | null,"reward_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "amount"?: number | null,"id"?: string,"invoice_id"?: string | null,"note"?: string | null,"payment_id"?: string | null,"quotation_id"?: string | null,"redeemed_at"?: string,"redeemed_by"?: string | null,"reward_id": string
                   }
@@ -2045,6 +2119,7 @@ isOneToOne: true
                   Row: {
                     "amount": number | null,"customer_id": string,"description": string,"expires_at": string,"id": string,"issued_at": string,"kind": string,"milestone": number | null,"referral_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "amount"?: number | null,"customer_id": string,"description": string,"expires_at": string,"id"?: string,"issued_at"?: string,"kind": string,"milestone"?: number | null,"referral_id"?: string | null
                   }
@@ -2076,6 +2151,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"permission": string,"role": Database["public"]['Enums']["app_role"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"permission": string,"role": Database["public"]['Enums']["app_role"]
                   }
@@ -2089,6 +2165,7 @@ isOneToOne: false
                   Row: {
                     "factor": string,"id": string,"is_active": boolean,"label": string,"operator": string,"points": number,"sort_order": number,"updated_at": string,"value": NonNullable<Json>
                   }
+                  ComputedFields: never
                   Insert: {
                     "factor": string,"id"?: string,"is_active"?: boolean,"label": string,"operator": string,"points": number,"sort_order"?: number,"updated_at"?: string,"value"?: NonNullable<Json>
                   }
@@ -2102,6 +2179,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"is_b2c": boolean,"name": string,"sort_order": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"is_b2c"?: boolean,"name": string,"sort_order"?: number
                   }
@@ -2115,6 +2193,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"is_active": boolean,"lat": number,"lng": number,"name": string,"near_km": number
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"is_active"?: boolean,"lat": number,"lng": number,"name": string,"near_km": number
                   }
@@ -2128,6 +2207,7 @@ isOneToOne: false
                   Row: {
                     "ack_due_at": string,"acknowledged_at": string | null,"assigned_to": string | null,"body": string | null,"created_at": string,"customer_id": string,"id": string,"job_unit_id": string | null,"property_id": string | null,"raised_by": string | null,"request_no": string,"resolution_note": string | null,"resolve_due_at": string,"resolved_at": string | null,"status": string,"subject": string,"updated_at": string,"warranty_id": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "ack_due_at": string,"acknowledged_at"?: string | null,"assigned_to"?: string | null,"body"?: string | null,"created_at"?: string,"customer_id": string,"id"?: string,"job_unit_id"?: string | null,"property_id"?: string | null,"raised_by"?: string | null,"request_no": string,"resolution_note"?: string | null,"resolve_due_at": string,"resolved_at"?: string | null,"status"?: string,"subject": string,"updated_at"?: string,"warranty_id"?: string | null
                   }
@@ -2183,6 +2263,7 @@ isOneToOne: false
                   Row: {
                     "description": string | null,"key": string,"updated_at": string,"updated_by": string | null,"value": NonNullable<Json>
                   }
+                  ComputedFields: never
                   Insert: {
                     "description"?: string | null,"key": string,"updated_at"?: string,"updated_by"?: string | null,"value": NonNullable<Json>
                   }
@@ -2202,6 +2283,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"item_id": string,"min_level": number,"notified_at": string | null,"quantity": number,"raised_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"item_id": string,"min_level": number,"notified_at"?: string | null,"quantity": number,"raised_at"?: string
                   }
@@ -2227,6 +2309,7 @@ isOneToOne: false
                   Row: {
                     "below_min_since": string | null,"category": string | null,"created_at": string,"id": string,"is_active": boolean,"last_alert_at": string | null,"min_level": number,"name": string,"product_id": string | null,"quantity": number,"sku": string,"uom": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "below_min_since"?: string | null,"category"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"last_alert_at"?: string | null,"min_level"?: number,"name": string,"product_id"?: string | null,"quantity"?: number,"sku": string,"uom"?: string,"updated_at"?: string
                   }
@@ -2246,6 +2329,7 @@ isOneToOne: false
                   Row: {
                     "actor_id": string,"id": string,"item_id": string,"job_id": string | null,"occurred_at": string,"quantity": number,"reason": string | null,"type": Database["public"]['Enums']["stock_move_type"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "actor_id": string,"id"?: string,"item_id": string,"job_id"?: string | null,"occurred_at"?: string,"quantity": number,"reason"?: string | null,"type": Database["public"]['Enums']["stock_move_type"]
                   }
@@ -2283,6 +2367,7 @@ isOneToOne: false
                   Row: {
                     "bucket": string,"deleted_at": string | null,"entity_id": string | null,"entity_type": string | null,"id": string,"path": string,"queued_at": string,"reason": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "bucket": string,"deleted_at"?: string | null,"entity_id"?: string | null,"entity_type"?: string | null,"id"?: string,"path": string,"queued_at"?: string,"reason": string
                   }
@@ -2296,6 +2381,7 @@ isOneToOne: false
                   Row: {
                     "accuracy_m": number | null,"checked_in_at": string,"device_id": string | null,"distance_m": number | null,"flag_reason": string | null,"flagged": boolean,"geofence_ok": boolean | null,"id": string,"idem_key": string,"is_mocked": boolean,"lat": number,"lng": number,"received_at": string,"survey_id": string,"surveyor_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "accuracy_m"?: number | null,"checked_in_at": string,"device_id"?: string | null,"distance_m"?: number | null,"flag_reason"?: string | null,"flagged"?: boolean,"geofence_ok"?: boolean | null,"id"?: string,"idem_key": string,"is_mocked"?: boolean,"lat": number,"lng": number,"received_at"?: string,"survey_id": string,"surveyor_id": string
                   }
@@ -2321,6 +2407,7 @@ isOneToOne: false
                   Row: {
                     "approval_at": string | null,"approval_by": string | null,"approval_note": string | null,"approval_status": string | null,"booked_by": string | null,"cancel_reason": string | null,"created_at": string,"id": string,"info_request": string | null,"lead_id": string | null,"mode": string,"property_id": string,"review_due_at": string | null,"review_status": string | null,"reviewer_id": string | null,"scheduled_at": string,"sla_alerted_at": string | null,"slot_end_at": string,"status": Database["public"]['Enums']["survey_status"],"submitted_at": string | null,"surveyor_id": string | null,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "approval_at"?: string | null,"approval_by"?: string | null,"approval_note"?: string | null,"approval_status"?: string | null,"booked_by"?: string | null,"cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"info_request"?: string | null,"lead_id"?: string | null,"mode"?: string,"property_id": string,"review_due_at"?: string | null,"review_status"?: string | null,"reviewer_id"?: string | null,"scheduled_at": string,"sla_alerted_at"?: string | null,"slot_end_at": string,"status"?: Database["public"]['Enums']["survey_status"],"submitted_at"?: string | null,"surveyor_id"?: string | null,"updated_at"?: string
                   }
@@ -2329,6 +2416,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "surveys_approval_by_fkey"
+      columns: ["approval_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "surveys_booked_by_fkey"
       columns: ["booked_by"]
 isOneToOne: false
@@ -2364,6 +2457,7 @@ isOneToOne: false
                   Row: {
                     "body": string | null,"created_at": string,"dedup_key": string | null,"entity_id": string | null,"entity_type": string | null,"id": string,"read_at": string | null,"rule_code": string,"title": string,"user_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "body"?: string | null,"created_at"?: string,"dedup_key"?: string | null,"entity_id"?: string | null,"entity_type"?: string | null,"id"?: string,"read_at"?: string | null,"rule_code": string,"title": string,"user_id": string
                   }
@@ -2377,6 +2471,7 @@ isOneToOne: false
                   Row: {
                     "blocked_from": string,"blocked_to": string | null,"created_by": string | null,"id": string,"job_unit_id": string,"note": string | null,"reason": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "blocked_from"?: string,"blocked_to"?: string | null,"created_by"?: string | null,"id"?: string,"job_unit_id": string,"note"?: string | null,"reason": string
                   }
@@ -2402,6 +2497,7 @@ isOneToOne: false
                   Row: {
                     "id": string,"role": Database["public"]['Enums']["app_role"],"user_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "id"?: string,"role": Database["public"]['Enums']["app_role"],"user_id": string
                   }
@@ -2415,6 +2511,7 @@ isOneToOne: false
                   Row: {
                     "card_no": string,"created_at": string,"fitting_id": string,"id": string,"job_id": string,"job_unit_id": string,"kind": string,"terms_text": string,"valid_from": string,"valid_until": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "card_no": string,"created_at"?: string,"fitting_id": string,"id"?: string,"job_id": string,"job_unit_id": string,"kind": string,"terms_text": string,"valid_from": string,"valid_until": string
                   }
@@ -2464,6 +2561,7 @@ isOneToOne: false
                   Row: {
                     "event_type": string | null,"external_id": string,"id": string,"last_error": string | null,"payload": NonNullable<Json>,"processed_at": string | null,"received_at": string,"retry_count": number,"signature_ok": boolean,"source": Database["public"]['Enums']["webhook_source"],"status": Database["public"]['Enums']["webhook_status"]
                   }
+                  ComputedFields: never
                   Insert: {
                     "event_type"?: string | null,"external_id": string,"id"?: string,"last_error"?: string | null,"payload": NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"retry_count"?: number,"signature_ok": boolean,"source": Database["public"]['Enums']["webhook_source"],"status"?: Database["public"]['Enums']["webhook_status"]
                   }
@@ -2477,6 +2575,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string,"ctwa_clid": string | null,"customer_id": string | null,"id": string,"last_message_at": string | null,"lead_id": string | null,"profile_name": string | null,"referral_source_id": string | null,"referral_source_type": string | null,"wa_id": string,"window_expires_at": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string,"ctwa_clid"?: string | null,"customer_id"?: string | null,"id"?: string,"last_message_at"?: string | null,"lead_id"?: string | null,"profile_name"?: string | null,"referral_source_id"?: string | null,"referral_source_type"?: string | null,"wa_id": string,"window_expires_at"?: string | null
                   }
@@ -2508,6 +2607,7 @@ isOneToOne: false
                   Row: {
                     "body": string | null,"conversation_id": string,"direction": string,"id": string,"kind": string,"media": Json | null,"occurred_at": string,"sent_by": string | null,"status": string | null,"template_code": string | null,"wamid": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "body"?: string | null,"conversation_id": string,"direction": string,"id"?: string,"kind"?: string,"media"?: Json | null,"occurred_at"?: string,"sent_by"?: string | null,"status"?: string | null,"template_code"?: string | null,"wamid"?: string | null
                   }
@@ -2527,6 +2627,7 @@ isOneToOne: false
                   Row: {
                     "code": string,"id": string,"is_active": boolean,"name": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "code": string,"id"?: string,"is_active"?: boolean,"name": string
                   }
@@ -2541,8 +2642,9 @@ isOneToOne: false
           Views: {
             "v_account_summary": {
                   Row: {
-                    "approved_value": number | null,"assessments_done": number | null,"customer_id": string | null,"discount_total": number | null,"first_enquiry_at": string | null,"first_source": string | null,"fittings_ordered": number | null,"jobs_done": number | null,"jobs_total": number | null,"last_work_on": string | null,"lifetime_billed": number | null,"lifetime_paid": number | null,"open_proposal_value": number | null,"open_service_requests": number | null,"rooms_restored": number | null
+                    "approved_value": number,"assessments_done": number | null,"customer_id": string,"discount_total": number,"first_enquiry_at": string | null,"first_source": string | null,"fittings_ordered": number | null,"jobs_done": number | null,"jobs_total": number | null,"last_work_on": string | null,"lifetime_billed": number,"lifetime_paid": number,"open_proposal_value": number,"open_service_requests": number | null,"rooms_restored": number | null
                   }
+                  ComputedFields: never
                   Insert: {
                            "approved_value"?: never,"assessments_done"?: never,"customer_id"?: string | null,"discount_total"?: never,"first_enquiry_at"?: never,"first_source"?: never,"fittings_ordered"?: never,"jobs_done"?: never,"jobs_total"?: never,"last_work_on"?: never,"lifetime_billed"?: never,"lifetime_paid"?: never,"open_proposal_value"?: never,"open_service_requests"?: never,"rooms_restored"?: never
                          }
@@ -2556,13 +2658,15 @@ isOneToOne: false
                   Row: {
                     "actor_id": string | null,"customer_id": string | null,"detail": string | null,"entity_id": string | null,"entity_type": string | null,"kind": string | null,"lead_id": string | null,"occurred_at": string | null,"title": string | null
                   }
+                  ComputedFields: never
                   Relationships: [
                     
                   ]
                 },"v_delayed_units": {
                   Row: {
-                    "effective_downtime_hours": number | null,"job_id": string | null,"job_unit_id": string | null,"planned_downtime_hours": number | null
+                    "effective_downtime_hours": number | null,"job_id": string,"job_unit_id": string,"planned_downtime_hours": number | null
                   }
+                  ComputedFields: never
                   Insert: {
                            "effective_downtime_hours"?: never,"job_id"?: string | null,"job_unit_id"?: string | null,"planned_downtime_hours"?: number | null
                          }
@@ -2586,8 +2690,9 @@ isOneToOne: false
                   ]
                 },"v_incomplete_fittings": {
                   Row: {
-                    "fitting_id": string | null,"slots_filled": number | null,"survey_id": string | null
+                    "fitting_id": string,"slots_filled": number,"survey_id": string
                   }
+                  ComputedFields: never
                   Relationships: [
                     {
       foreignKeyName: "fittings_survey_id_fkey"
@@ -2599,8 +2704,9 @@ isOneToOne: false
                   ]
                 },"v_invoices_due": {
                   Row: {
-                    "customer_id": string | null,"days_since_supply": number | null,"job_id": string | null,"job_no": string | null,"supply_date": string | null
+                    "customer_id": string,"days_since_supply": number | null,"job_id": string,"job_no": string,"supply_date": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                            "customer_id"?: string | null,"days_since_supply"?: never,"job_id"?: string | null,"job_no"?: string | null,"supply_date"?: string | null
                          }
@@ -2624,8 +2730,9 @@ isOneToOne: false
                   ]
                 },"v_low_stock": {
                   Row: {
-                    "below_min_since": string | null,"category": string | null,"id": string | null,"min_level": number | null,"name": string | null,"quantity": number | null,"sku": string | null,"uom": string | null
+                    "below_min_since": string | null,"category": string | null,"id": string,"min_level": number,"name": string,"quantity": number,"sku": string,"uom": string
                   }
+                  ComputedFields: never
                   Insert: {
                            "below_min_since"?: string | null,"category"?: string | null,"id"?: string | null,"min_level"?: number | null,"name"?: string | null,"quantity"?: number | null,"sku"?: string | null,"uom"?: string | null
                          }
@@ -2637,8 +2744,9 @@ isOneToOne: false
                   ]
                 },"v_marketing_photos": {
                   Row: {
-                    "customer_id": string | null,"fitting_id": string | null,"id": string | null,"slot": string | null,"storage_path": string | null
+                    "customer_id": string,"fitting_id": string,"id": string,"slot": string,"storage_path": string
                   }
+                  ComputedFields: never
                   Relationships: [
                     {
       foreignKeyName: "fitting_photos_fitting_id_fkey"
@@ -2668,8 +2776,9 @@ isOneToOne: false
                   ]
                 },"v_rewards": {
                   Row: {
-                    "amount": number | null,"customer_id": string | null,"description": string | null,"expires_at": string | null,"id": string | null,"invoice_id": string | null,"issued_at": string | null,"kind": string | null,"milestone": number | null,"quotation_id": string | null,"redeemed_at": string | null,"referral_id": string | null,"status": string | null
+                    "amount": number | null,"customer_id": string,"description": string,"expires_at": string,"id": string,"invoice_id": string | null,"issued_at": string,"kind": string,"milestone": number | null,"quotation_id": string | null,"redeemed_at": string | null,"referral_id": string | null,"status": string | null
                   }
+                  ComputedFields: never
                   Relationships: [
                     {
       foreignKeyName: "reward_redemptions_invoice_id_fkey"
@@ -2705,8 +2814,9 @@ isOneToOne: false
                   ]
                 },"v_service_requests_overdue": {
                   Row: {
-                    "ack_due_at": string | null,"ack_overdue": boolean | null,"customer_id": string | null,"id": string | null,"request_no": string | null,"resolve_due_at": string | null,"resolve_overdue": boolean | null,"status": string | null
+                    "ack_due_at": string,"ack_overdue": boolean | null,"customer_id": string,"id": string,"request_no": string,"resolve_due_at": string,"resolve_overdue": boolean | null,"status": string
                   }
+                  ComputedFields: never
                   Insert: {
                            "ack_due_at"?: string | null,"ack_overdue"?: never,"customer_id"?: string | null,"id"?: string | null,"request_no"?: string | null,"resolve_due_at"?: string | null,"resolve_overdue"?: never,"status"?: string | null
                          }
@@ -2739,7 +2849,11 @@ isOneToOne: false
                            },
 "_my_open_self_survey":
 { Args: { "p_survey": string }; Returns: {
-              "booked_by": string | null,
+              "approval_at": string | null,
+"approval_by": string | null,
+"approval_note": string | null,
+"approval_status": string | null,
+"booked_by": string | null,
 "cancel_reason": string | null,
 "created_at": string,
 "id": string,
@@ -2876,6 +2990,9 @@ isOneToOne: false
                            },
 "expire_quotes":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"fill_quote_lines":
+{ Args: { "p_quote": string }; Returns: undefined
                            },
 "freeze_quote_for_issue":
 { Args: { "p_quote": string }; Returns: Json
@@ -3139,6 +3256,9 @@ isOneToOne: false
 "submit_survey":
 { Args: { "p_survey_id": string }; Returns: undefined
                            },
+"survey_approval_required":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "sweep_job_delays":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -3297,4 +3417,3 @@ export const Constants = {
           }
         }
 } as const
-

@@ -70,7 +70,7 @@ export async function simulatePaymentAction(invoiceId: string, amount: number): 
     },
   })
   if (error) return fail(error)
-  revalidatePath('/portal', 'layout')
-  revalidatePath('/staff/admin/invoices', 'layout')
+  // No revalidatePath: it would re-render the page and close the receipt. PayButton refreshes when it
+  // is dismissed; both portals render per request, so nothing else is stale.
   return { ok: true, data: null }
 }

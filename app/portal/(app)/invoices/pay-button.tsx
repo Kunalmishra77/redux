@@ -19,19 +19,21 @@ export function PayButton({ invoiceId, due, route }: { invoiceId: string; due: n
   const bank = route === 'virtual_account'
   const pay = () => start(async () => {
     const r = await simulatePaymentAction(invoiceId, Math.round(due * 100) / 100)
-    if (r.ok) { setPaid(true); router.refresh() } else toast.error(r.message)
+    if (r.ok) setPaid(true); else toast.error(r.message)
   })
+  // A paid invoice no longer renders this button, so refreshing any earlier takes the receipt away
+  const onOpenChange = (next: boolean) => { setOpen(next); if (!next && paid) router.refresh() }
   return (
     <>
       <Button onClick={() => { setPaid(false); setOpen(true) }}>{bank ? 'Bank details' : 'Pay now'}</Button>
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent>
           {paid ? (
             <div className="py-4 text-center">
               <CheckCircle2 className="mx-auto size-14 text-success" aria-hidden />
               <DialogTitle className="mt-3 text-xl">Payment received</DialogTitle>
               <DialogDescription className="mt-1">Thank you. Your receipt is on WhatsApp and the invoice is updated.</DialogDescription>
-              <Button className="mt-5" onClick={() => setOpen(false)}>Done</Button>
+              <Button className="mt-5" onClick={() => onOpenChange(false)}>Done</Button>
             </div>
           ) : (
             <>
