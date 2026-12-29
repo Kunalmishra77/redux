@@ -36,4 +36,4 @@
 - [x] **3. CRM** — tag on list, queue, board and lead page; filter; split on the reports overview; the enquiry's message on the timeline.
 - [x] **4. Pages** — `/new-installations`, `/hospitals`, `/institutions`, menus, sitemap.
 - [x] **5. Blog** — editor under Admin, `/blog`, `/blog/{slug}`, sitemap, article structured data.
-- [ ] **6. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.
+- [x] **6. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.

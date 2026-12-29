@@ -755,6 +755,6 @@ Append one line per working session. This is how the next session (or the next p
             cover, saved as a draft (404 to the public), then published.
             Found and fixed: publishing refreshed the article but not the /blog list (the refresh missed the
             (marketing) route group) or the sitemap (a build-time file until the next deploy; now built per
-            request). Proven on a local production build; the demo needs a deploy to get the fix.
+            request). Deployed (a19b92f); on the demo the list and sitemap follow at once.
             Local builds need the DNS helper: node scripts/dev/with-dns.mjs next build.
 ```
