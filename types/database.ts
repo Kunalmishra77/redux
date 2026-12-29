@@ -129,6 +129,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"blog_posts": {
+                  Row: {
+                    "body": string,"claims_confirmed_at": string | null,"claims_confirmed_by": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"created_by": string | null,"excerpt": string,"id": string,"meta_description": string | null,"meta_title": string | null,"published_at": string | null,"slug": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"claims_confirmed_at"?: string | null,"claims_confirmed_by"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"excerpt"?: string,"id"?: string,"meta_description"?: string | null,"meta_title"?: string | null,"published_at"?: string | null,"slug": string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: string,"claims_confirmed_at"?: string | null,"claims_confirmed_by"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"excerpt"?: string,"id"?: string,"meta_description"?: string | null,"meta_title"?: string | null,"published_at"?: string | null,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_posts_claims_confirmed_by_fkey"
+      columns: ["claims_confirmed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "blog_posts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"brands": {
                   Row: {
                     "id": string,"is_active": boolean,"name": string
@@ -1411,28 +1437,16 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"blog_posts": {
-                  Row: {
-                    "body": string,"claims_confirmed_at": string | null,"claims_confirmed_by": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"created_by": string | null,"excerpt": string,"id": string,"meta_description": string | null,"meta_title": string | null,"published_at": string | null,"slug": string,"status": string,"title": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "body"?: string,"claims_confirmed_at"?: string | null,"claims_confirmed_by"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"excerpt"?: string,"id"?: string,"meta_description"?: string | null,"meta_title"?: string | null,"published_at"?: string | null,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
-                  }
-                  Update: {
-                    "body"?: string,"claims_confirmed_at"?: string | null,"claims_confirmed_by"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"excerpt"?: string,"id"?: string,"meta_description"?: string | null,"meta_title"?: string | null,"published_at"?: string | null,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
-                  }
-                  Relationships: []
                 },"lead_touches": {
                   Row: {
                     "campaign_id": string | null,"id": string,"lead_id": string,"new_installation": boolean,"occurred_at": string,"payload": Json | null,"source_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "campaign_id"?: string | null,"id"?: string,"lead_id": string,"occurred_at"?: string,"payload"?: Json | null,"source_id": string
+                    "campaign_id"?: string | null,"id"?: string,"lead_id": string,"new_installation"?: never,"occurred_at"?: string,"payload"?: Json | null,"source_id": string
                   }
                   Update: {
-                    "campaign_id"?: string | null,"id"?: string,"lead_id"?: string,"occurred_at"?: string,"payload"?: Json | null,"source_id"?: string
+                    "campaign_id"?: string | null,"id"?: string,"lead_id"?: string,"new_installation"?: never,"occurred_at"?: string,"payload"?: Json | null,"source_id"?: string
                   }
                   Relationships: [
                     {
@@ -1457,9 +1471,9 @@ isOneToOne: false
                   ]
                 },"leads": {
                   Row: {
-                    "assessment_decided_at": string | null,"assessment_mode": string | null,"assessment_override_reason": string | null,"assigned_at": string | null,"assigned_to": string | null,"business_name": string | null,"campaign_id": string | null,"city_id": string | null,"created_at": string,"ctwa_clid": string | null,"customer_id": string | null,"customer_type": string | null,"demo_offer": string | null,"distance_band": string | null,"distance_km": number | null,"email": string | null,"enquirer_role": string | null,"estimated_units": number | null,"estimated_value": number | null,"firm_gstin": string | null,"google_lead_id": string | null,"id": string,"lost_note": string | null,"lost_reason_id": string | null,"meta_ad_id": string | null,"meta_form_id": string | null,"meta_leadgen_id": string | null,"name": string | null,"phone": string,"pincode": string | null,"previous_lead_id": string | null,"property_name": string | null,"raw_payload": Json | null,"score": number | null,"scored_at": string | null,"segment_id": string | null,"sla_due_at": string | null,"source_id": string,"status": Database["public"]['Enums']["lead_status"],"tier": string | null,"tier_override": string | null,"tier_override_reason": string | null,"unit_count": number | null,"updated_at": string,"utm": Json | null
+                    "assessment_decided_at": string | null,"assessment_mode": string | null,"assessment_override_reason": string | null,"assigned_at": string | null,"assigned_to": string | null,"business_name": string | null,"campaign_id": string | null,"city_id": string | null,"created_at": string,"ctwa_clid": string | null,"customer_id": string | null,"customer_type": string | null,"demo_offer": string | null,"distance_band": string | null,"distance_km": number | null,"email": string | null,"enquirer_role": string | null,"estimated_units": number | null,"estimated_value": number | null,"firm_gstin": string | null,"google_lead_id": string | null,"id": string,"lost_note": string | null,"lost_reason_id": string | null,"meta_ad_id": string | null,"meta_form_id": string | null,"meta_leadgen_id": string | null,"name": string | null,"phone": string,"pincode": string | null,"previous_lead_id": string | null,"property_name": string | null,"raw_payload": Json | null,"score": number | null,"scored_at": string | null,"segment_id": string | null,"sla_due_at": string | null,"source_id": string,"status": Database["public"]['Enums']["lead_status"],"tier": string | null,"tier_override": string | null,"tier_override_reason": string | null,"unit_count": number | null,"updated_at": string,"utm": Json | null,"interest": string | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "interest"
                   Insert: {
                     "assessment_decided_at"?: string | null,"assessment_mode"?: string | null,"assessment_override_reason"?: string | null,"assigned_at"?: string | null,"assigned_to"?: string | null,"business_name"?: string | null,"campaign_id"?: string | null,"city_id"?: string | null,"created_at"?: string,"ctwa_clid"?: string | null,"customer_id"?: string | null,"customer_type"?: string | null,"demo_offer"?: string | null,"distance_band"?: string | null,"distance_km"?: number | null,"email"?: string | null,"enquirer_role"?: string | null,"estimated_units"?: number | null,"estimated_value"?: number | null,"firm_gstin"?: string | null,"google_lead_id"?: string | null,"id"?: string,"lost_note"?: string | null,"lost_reason_id"?: string | null,"meta_ad_id"?: string | null,"meta_form_id"?: string | null,"meta_leadgen_id"?: string | null,"name"?: string | null,"phone": string,"pincode"?: string | null,"previous_lead_id"?: string | null,"property_name"?: string | null,"raw_payload"?: Json | null,"score"?: number | null,"scored_at"?: string | null,"segment_id"?: string | null,"sla_due_at"?: string | null,"source_id": string,"status"?: Database["public"]['Enums']["lead_status"],"tier"?: string | null,"tier_override"?: string | null,"tier_override_reason"?: string | null,"unit_count"?: number | null,"updated_at"?: string,"utm"?: Json | null
                   }
@@ -3169,6 +3183,9 @@ isOneToOne: false
 "decide_survey":
 { Args: { "p_approve": boolean,"p_note"?: string,"p_survey": string }; Returns: undefined
                            },
+"delete_blog_post":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "distance_m":
 { Args: { "lat1": number,"lat2": number,"lng1": number,"lng2": number }; Returns: number
                            },
@@ -3225,6 +3242,9 @@ isOneToOne: false
                            },
 "install_schedules":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"interest":
+{ Args: { "l": Omit<Database["public"]['Tables']["leads"]['Row'], Database["public"]['Tables']["leads"]['ComputedFields']> }; Returns: string
                            },
 "invite_contact":
 { Args: { "p_admin"?: boolean,"p_customer": string,"p_name": string,"p_phone": string,"p_role"?: string }; Returns: string
@@ -3449,14 +3469,11 @@ isOneToOne: false
 "save_assignment":
 { Args: { "p": Json }; Returns: string
                            },
-"save_contractor":
-{ Args: { "p": Json }; Returns: string
-                           },
 "save_blog_post":
 { Args: { "p": Json }; Returns: string
                            },
-"delete_blog_post":
-{ Args: { "p_id": string }; Returns: undefined
+"save_contractor":
+{ Args: { "p": Json }; Returns: string
                            },
 "save_payout":
 { Args: { "p_agreed": number,"p_id": string,"p_paid_on"?: string,"p_reference"?: string }; Returns: undefined
