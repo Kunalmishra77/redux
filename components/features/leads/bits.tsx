@@ -2,6 +2,7 @@
 
 import { useNow } from '@/lib/hooks/use-now'
 import { cn } from 'cn'
+import type { Interest } from '@/lib/constants/leads'
 import { SOURCES } from '@/lib/constants/sources'
 
 
@@ -12,6 +13,16 @@ export function SourceBadge({ code, className }: { code: string; className?: str
     <span className={cn('inline-flex items-center gap-1.5 text-xs font-medium text-muted-ink', className)}>
       <span className={cn('size-2 rounded-full', s.dot)} aria-hidden />
       {s.label}
+    </span>
+  )
+}
+
+/** BR-L9: nothing for an ordinary restoration lead. */
+export function InterestTag({ interest }: { interest: Interest }) {
+  if (interest === 'restoration') return null
+  return (
+    <span className="inline-flex items-center rounded-sm bg-pale px-1.5 py-0.5 text-[11px] font-semibold text-redux-blue">
+      {interest === 'both' ? 'Also asked about new installation' : 'New installation'}
     </span>
   )
 }

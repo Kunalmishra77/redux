@@ -1411,9 +1411,21 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"blog_posts": {
+                  Row: {
+                    "body": string,"claims_confirmed_at": string | null,"claims_confirmed_by": string | null,"cover_alt": string | null,"cover_path": string | null,"created_at": string,"created_by": string | null,"excerpt": string,"id": string,"meta_description": string | null,"meta_title": string | null,"published_at": string | null,"slug": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"claims_confirmed_at"?: string | null,"claims_confirmed_by"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"excerpt"?: string,"id"?: string,"meta_description"?: string | null,"meta_title"?: string | null,"published_at"?: string | null,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: string,"claims_confirmed_at"?: string | null,"claims_confirmed_by"?: string | null,"cover_alt"?: string | null,"cover_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"excerpt"?: string,"id"?: string,"meta_description"?: string | null,"meta_title"?: string | null,"published_at"?: string | null,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: []
                 },"lead_touches": {
                   Row: {
-                    "campaign_id": string | null,"id": string,"lead_id": string,"occurred_at": string,"payload": Json | null,"source_id": string
+                    "campaign_id": string | null,"id": string,"lead_id": string,"new_installation": boolean,"occurred_at": string,"payload": Json | null,"source_id": string
                   }
                   ComputedFields: never
                   Insert: {
@@ -3439,6 +3451,12 @@ isOneToOne: false
                            },
 "save_contractor":
 { Args: { "p": Json }; Returns: string
+                           },
+"save_blog_post":
+{ Args: { "p": Json }; Returns: string
+                           },
+"delete_blog_post":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "save_payout":
 { Args: { "p_agreed": number,"p_id": string,"p_paid_on"?: string,"p_reference"?: string }; Returns: undefined

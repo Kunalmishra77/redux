@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { LucideIcon } from 'lucide-react'
 import {
   Gauge,
+  Newspaper,
   Package,
   BadgePercent, Banknote, BarChart3, Bell, Boxes, FileClock, IndianRupee, ListTree, MapPinned, PlugZap, Receipt,
   ShieldCheck, SlidersHorizontal, Users, Wrench,
@@ -39,6 +40,7 @@ export default async function AdminHub() {
       { href: '/staff/admin/assignment', title: 'Cities & assignment', body: 'Who gets new leads, city by city', icon: MapPinned },
       { href: '/staff/admin/areas', title: 'Full service & contractors', body: 'Cities with dismantling and installation, and who does it', icon: Wrench },
       { href: '/staff/admin/catalog', title: 'Catalog', body: 'Products on the website and in self-assessments; import from a spreadsheet', icon: Package },
+      { href: '/staff/admin/blog', title: 'Blog', body: 'Articles on the website: write, publish, take down', icon: Newspaper },
       { href: '/staff/admin/scoring', title: 'Lead scoring', body: 'A/B/C rules, service area, who gets which assessment', icon: Gauge },
     ] },
     { title: 'Configuration', tiles: [

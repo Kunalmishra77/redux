@@ -48,10 +48,15 @@ export const SERVICE_NAV: NavItem[] = [
   { href: '/services/water-efficiency', label: 'Improve efficiency', description: 'Compatible water-saving components' },
 ]
 
+export const SECTOR_NAV: NavItem[] = [
+  { href: '/hotels', label: 'For hotels', description: 'Floor by floor, around your occupancy' },
+  { href: '/hospitals', label: 'For hospitals', description: 'A few washrooms at a time' },
+  { href: '/institutions', label: 'For institutions', description: 'Schools, universities and hostels' },
+  { href: '/homes', label: 'For homes', description: 'One bathroom or the whole house', b2c: true },
+]
+
+// CR-002 Q3: "Products" is not here — REDUX is a service company. It stays in the footer.
 export const MAIN_NAV: NavItem[] = [
-  { href: '/hotels', label: 'For hotels' },
-  { href: '/homes', label: 'For homes', b2c: true },
-  { href: '/products', label: 'Products' },
   { href: '/work', label: 'Our work' },
   { href: '/process', label: 'Process' },
   { href: '/why-redux', label: 'Why REDUX' },
@@ -63,6 +68,8 @@ export const FOOTER_NAV: { title: string; items: NavItem[] }[] = [
     title: 'Who we work with',
     items: [
       { href: '/hotels', label: 'Hotels' },
+      { href: '/hospitals', label: 'Hospitals' },
+      { href: '/institutions', label: 'Schools & institutions' },
       { href: '/homes', label: 'Homes', b2c: true },
       { href: '/dealers', label: 'Dealers' },
       { href: '/register', label: 'Create a business account' },
@@ -78,9 +85,11 @@ export const FOOTER_NAV: { title: string; items: NavItem[] }[] = [
       { href: '/assessment', label: 'How the assessment works' },
       { href: '/demo-programme', label: 'Free demo programme' },
       { href: '/referral-programme', label: 'Referral programme' },
-      { href: '/products', label: 'Products' },
       { href: '/work', label: 'Before & after' },
+      { href: '/blog', label: 'Blog' },
       { href: '/contact', label: 'Contact' },
+      { href: '/products', label: 'Products' },
+      { href: '/new-installations', label: 'New installations' }, // M5: footer only, last
     ],
   },
 ]
@@ -99,6 +108,10 @@ const PAGE_NAMES: [prefix: string, name: string][] = [
   ['/services/water-efficiency', 'Improve efficiency'],
   ['/hotels', 'For hotels'],
   ['/homes', 'For homes'],
+  ['/hospitals', 'For hospitals'],
+  ['/institutions', 'For institutions'],
+  ['/new-installations', 'New installations'],
+  ['/blog', 'Blog'],
   ['/dealers', 'For dealers'],
   ['/dealer-enquiry', 'Dealer enquiry'],
   ['/why-redux', 'Why REDUX'],
@@ -120,6 +133,7 @@ export function pageNameFor(pathname: string): string {
 }
 
 export function whatsappHref(pathname: string): string {
+  if (pathname === '/new-installations') return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Hello REDUX, I\'m on your website (New installations page) and need new bathroom fittings.')}`
   const text = `Hello REDUX, I'm on your website (${pageNameFor(pathname)} page) and would like to ask about a free assessment.`
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`
 }

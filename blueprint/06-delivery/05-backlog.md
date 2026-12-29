@@ -402,3 +402,8 @@ contractor records (BR-F1, F2, F3, F5). Assignments, job gates and payouts are p
 ## E30 · Contractor visits & payouts · CR-002 phase 3 · **D36 (second half)**
 Dismantling and installation visits per room, job rules (BR-F4), payouts and margin for the Super Admin
 (BR-F5), overdue alert (TN26), customer and website wording by package.
+
+## E31 · New installations, sector pages & blog · CR-002 phase 4 · **D37**
+New installations page (footer only) with its own tag on the enquiry (BR-L9), pages and forms for hospitals
+and institutions that set the segment, "Asking for" in the CRM and reports, blog with a Super Admin editor
+(BR-W1, W2), Products out of the main menu.

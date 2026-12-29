@@ -105,6 +105,26 @@ describe('enquiry → lead intake + consent (E2-S09/S10)', () => {
     expect(lead.unit_count).toBeUndefined()
   })
 
+  it('carries a hospital or an institution as an "other" customer with its segment (D37)', () => {
+    const e = enquirySchema.parse({ ...base, kind: 'business', propertyName: 'City Hospital', units: '60', segment: 'hospital' })
+    const lead = toLeadIntake(e, { formPage: '/hospitals' })
+    expect(leadIntakeSchema.safeParse(lead).success).toBe(true)
+    expect(lead).toMatchObject({ source: 'website', customer_type: 'other', property_name: 'City Hospital', unit_count: 60 })
+    expect(lead.raw_payload).toMatchObject({ segment: 'hospital' })
+    expect(lead.raw_payload).not.toHaveProperty('interest')
+    expect(enquirySchema.safeParse({ ...base, kind: 'business' }).error?.issues.map((i) => i.path[0])).toContain('propertyName')
+    expect(enquirySchema.safeParse({ ...base, kind: 'business', propertyName: 'X', segment: 'bank' }).success).toBe(false)
+    // a segment on any other kind of enquiry is dropped
+    expect(toLeadIntake(enquirySchema.parse({ ...base, segment: 'hospital' })).raw_payload).not.toHaveProperty('segment')
+  })
+
+  it('tags an enquiry for new fittings, whoever asks (BR-L9)', () => {
+    const e = enquirySchema.parse({ ...base, interest: 'new_installation' })
+    expect(toLeadIntake(e).raw_payload).toMatchObject({ interest: 'new_installation' })
+    expect(toLeadIntake(enquirySchema.parse({ ...base, interest: '' })).raw_payload).not.toHaveProperty('interest')
+    expect(enquirySchema.safeParse({ ...base, interest: 'anything' }).success).toBe(false)
+  })
+
   it('records service + marketing as separate purposes against the notice shown (BR-P1/P2)', () => {
     const e = enquirySchema.parse(base)
     const c = toConsent(e, { ip: '203.0.113.9', userAgent: 'x' })

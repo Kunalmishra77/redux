@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { normalisePhone } from '@/lib/services/phone'
 
-// A13 / A14 — the public enquiry form (home · hotel · dealer). One schema, shared by the browser
+// A13 / A14 — the public enquiry form (home · hotel · dealer, and other businesses — CR-002 D37). One schema, shared by the browser
 // (inline validation on blur) and the Server Action (the check that counts). Messages are the
 // microcopy in blueprint/05-content/01-website-copy.md.
 
-export const ENQUIRER_KINDS = ['home', 'hotel', 'dealer'] as const
+export const ENQUIRER_KINDS = ['home', 'hotel', 'business', 'dealer'] as const
 export type EnquirerKind = (typeof ENQUIRER_KINDS)[number]
 
 export const HOTEL_ROLES = [
@@ -18,6 +18,13 @@ export const HOTEL_ROLES = [
 ] as const
 
 export const CONTACT_TIMES = ['Any time', 'Morning (10–1)', 'Afternoon (1–4)', 'Evening (4–6:30)'] as const
+
+/** CR-002 D37: the sector pages. Codes from the segments master. */
+export const FORM_SEGMENTS = ['hospital', 'institution'] as const
+export type FormSegment = (typeof FORM_SEGMENTS)[number]
+
+/** Kinds that are a property with rooms: they give its name and size. */
+export const isProperty = (kind: EnquirerKind) => kind === 'hotel' || kind === 'business'
 
 export const OTHER_CITY = 'other'
 
@@ -59,7 +66,7 @@ export const enquirySchema = z
         if (!v) return undefined
         const n = Number(v)
         if (!Number.isInteger(n) || n < 1 || n > 5000) {
-          ctx.addIssue({ code: 'custom', message: 'Enter a number of rooms between 1 and 5,000.' })
+          ctx.addIssue({ code: 'custom', message: 'Enter a number between 1 and 5,000.' })
           return z.NEVER
         }
         return n
@@ -81,6 +88,9 @@ export const enquirySchema = z
         return v
       }),
     message: optional(1000),
+    segment: z.enum(FORM_SEGMENTS).optional().or(z.literal('').transform(() => undefined)),
+    // BR-L9: only /new-installations sends this
+    interest: z.literal('new_installation').optional().or(z.literal('').transform(() => undefined)),
     // D1-06: required; marketing is optional and unticked by default (DPDP)
     consentService: z.literal(true, { error: 'Please agree to be contacted about your enquiry.' }),
     consentMarketing: z.boolean(),
@@ -90,8 +100,8 @@ export const enquirySchema = z
     if (v.city === OTHER_CITY && !v.cityOther) {
       ctx.addIssue({ code: 'custom', path: ['cityOther'], message: 'Enter your city.' })
     }
-    if (v.kind === 'hotel' && !v.propertyName) {
-      ctx.addIssue({ code: 'custom', path: ['propertyName'], message: 'Enter the property name.' })
+    if (isProperty(v.kind) && !v.propertyName) {
+      ctx.addIssue({ code: 'custom', path: ['propertyName'], message: v.kind === 'hotel' ? 'Enter the property name.' : 'Enter the name of your organisation.' })
     }
     if (v.kind === 'dealer' && !v.firmName) {
       ctx.addIssue({ code: 'custom', path: ['firmName'], message: 'Enter your firm name.' })
@@ -120,6 +130,8 @@ export function enquiryFromFormData(fd: FormData): EnquiryInput {
     firmName: s('firmName'),
     gstin: s('gstin'),
     message: s('message'),
+    segment: s('segment') as EnquiryInput['segment'],
+    interest: s('interest') as EnquiryInput['interest'],
     consentService: (s('consentService') === 'on') as true,
     consentMarketing: s('consentMarketing') === 'on',
     noticeVersion: s('noticeVersion') ?? '',

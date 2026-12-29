@@ -4,7 +4,8 @@ import { ScrollIntoViewOnChange } from '@/components/patterns/scroll-into-view'
 import { Inbox, MapPin, Users } from 'lucide-react'
 import { cn } from 'cn'
 import { EmptyState, LEAD_STATUS, PageHeader, StatusPill, Timeline } from '@/components/patterns'
-import { SourceBadge, SlaTimer } from '@/components/features/leads/bits'
+import { InterestTag, SourceBadge, SlaTimer } from '@/components/features/leads/bits'
+import { whoAsks } from '@/lib/constants/leads'
 import { SOURCES } from '@/lib/constants/sources'
 import { LeadWorkPane } from '@/components/features/leads/work-pane'
 import { requireRole } from '@/lib/auth/session'
@@ -82,9 +83,10 @@ export default async function MyLeadsPage({ searchParams }: PageProps<'/staff/le
                       <SlaTimer due={l.status === 'new' ? l.sla_due_at : nextFollowUp.get(l.id) ?? null} />
                     </div>
                     <p className="mt-0.5 truncate text-xs text-muted-ink">
-                      {[l.customer_type === 'hotel' ? 'Hotel' : l.customer_type === 'home' ? 'Home' : l.customer_type === 'dealer' ? 'Dealer' : null,
+                      {[whoAsks(l),
                         l.unit_count ? `${l.unit_count} ${l.customer_type === 'hotel' ? 'rooms' : 'baths'}` : null, l.city?.name].filter(Boolean).join(' · ')}
                     </p>
+                    <InterestTag interest={l.interest} />
                     <div className="mt-2 flex items-center justify-between">
                       <SourceBadge code={l.source?.code ?? ''} />
                       {st && <StatusPill tone={st.tone}>{st.label}</StatusPill>}
@@ -103,6 +105,7 @@ export default async function MyLeadsPage({ searchParams }: PageProps<'/staff/le
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <h2 className="text-xl font-semibold text-ink">{selected.property_name ?? selected.name}</h2>
+                      <InterestTag interest={selected.interest} />
                       <p className="mt-1 text-sm text-muted-ink">
                         {selected.name}{selected.enquirer_role ? ` · ${selected.enquirer_role}` : ''} · <span className="num">{selected.phone}</span>
                       </p>

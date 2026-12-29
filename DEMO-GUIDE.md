@@ -221,7 +221,12 @@ live demo on 12 Oct 2026.
 - **Follow-up cadences**: the tasks each tier's lead gives its executive (see Priya → Follow-ups).
 
 ### Act H2 — The website and catalog (3 min) · *Website tab*
-- Header: **Products** → the Eurobrass 2025 range (469 products) shown in steps: pick a type tile or a
+- Header → **Who we work with**: **For hospitals** and **For institutions** → a page per sector; its form files the lead under
+  that segment (Priya → Leads).
+- Footer → **New installations**: opens by saying REDUX is a service company. An enquiry from it is
+  tagged "New installation" on the lead; filter the lead list by **Asking for**.
+- Footer → **Blog**; Vikram → **Admin → Blog** writes, previews, publishes and takes down articles.
+- Footer: **Products** → the Eurobrass 2025 range (469 products) shown in steps: pick a type tile or a
   series cover, or search a code ("PU 102") → 24 per page with type/series chips → a product: code,
   series, Version A/B where one code has two designs, finishes (nickel + chrome included, PVD extra)
   → **Assess this fitting**.

@@ -10,9 +10,10 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { markLostAction, moveLeadAction } from '@/lib/actions/leads'
 import type { DecisionState } from '@/lib/services/decision'
-import { SourceBadge } from './bits'
+import type { Interest } from '@/lib/constants/leads'
+import { InterestTag, SourceBadge } from './bits'
 
-export type BoardCard = { id: string; title: string; line: string; source: string; status: string; decision?: DecisionState }
+export type BoardCard = { id: string; title: string; line: string; source: string; status: string; interest: Interest; decision?: DecisionState }
 const COLUMNS = [
   { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'survey_booked', label: 'Survey booked' },
   { key: 'surveyed', label: 'Surveyed' }, { key: 'quoted', label: 'Decision pending' }, { key: 'won', label: 'Won' },
@@ -63,6 +64,7 @@ export function PipelineBoard({ cards, lostCount, reasons }: { cards: BoardCard[
                     className={cn('cursor-grab rounded-md border border-line bg-white p-3 shadow-card active:cursor-grabbing', dragging === c.id && 'opacity-50', pending && 'pointer-events-none')}>
                     <Link href={`/staff/leads/${c.id}`} className="block truncate text-sm font-semibold text-ink hover:text-redux-blue">{c.title}</Link>
                     <p className="truncate text-xs text-muted-ink">{c.line}</p>
+                    <InterestTag interest={c.interest} />
                     {c.decision && <DecisionLine d={c.decision} />}
                     <div className="mt-2 flex items-center justify-between">
                       <SourceBadge code={c.source} />

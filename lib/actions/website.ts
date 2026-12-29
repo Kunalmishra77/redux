@@ -24,10 +24,11 @@ export async function submitEnquiryAction(
   attribution: Attribution = {},
   honeypot = '',
 ): Promise<EnquiryState> {
-  // E2-S15: a filled honeypot is a bot. Answer exactly as for a real enquiry so it learns nothing.
-  if (honeypot.trim() !== '') redirect('/thank-you')
-
   const parsed = enquirySchema.safeParse(input)
+  const thanks = parsed.data?.interest === 'new_installation' ? '/thank-you/new-installation' : '/thank-you'
+  // E2-S15: a filled honeypot is a bot. Answer exactly as for a real enquiry so it learns nothing.
+  if (honeypot.trim() !== '') redirect(thanks)
+
   if (!parsed.success) {
     return {
       ok: false,
@@ -78,5 +79,5 @@ export async function submitEnquiryAction(
     }
   }
 
-  redirect('/thank-you')
+  redirect(thanks)
 }

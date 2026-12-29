@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { Enquiry } from '@/lib/validators/enquiry'
-import { OTHER_CITY } from '@/lib/validators/enquiry'
+import { isProperty, OTHER_CITY } from '@/lib/validators/enquiry'
 import type { Consent, LeadIntake } from '@/lib/validators/leads'
 
 // D1 · E2-S09/S10: a website enquiry becomes a lead intake + a consent record. Pure functions —
@@ -22,7 +22,7 @@ const clip = (v: unknown, max = 200) => (typeof v === 'string' && v.trim() ? v.t
 
 /**
  * BR-L2: the source is first-touch for the lead and every touch keeps its own. The tab the person
- * chose sets it (screen spec A1 §9): a dealer enquiry is source `dealer`; home and hotel are
+ * chose sets it (screen spec A1 §9): a dealer enquiry is source `dealer`; everyone else is
  * `website`. BR-L3: UTM/click ids are captured here, once, and the database makes them immutable.
  */
 export function sourceFor(kind: Enquiry['kind']): 'website' | 'dealer' {
@@ -46,14 +46,18 @@ export function sanitiseUtm(params: Record<string, unknown> | undefined): Record
  */
 export function toLeadIntake(e: Enquiry, attribution: Attribution = {}): LeadIntake {
   const knownCity = e.city !== OTHER_CITY ? e.city : undefined
-  const isHotel = e.kind === 'hotel'
+  const property = isProperty(e.kind)
   const isDealer = e.kind === 'dealer'
 
   const payload: Record<string, string | number | boolean> = { form: 'website_enquiry', kind: e.kind }
   if (e.message) payload.message = e.message
   if (!knownCity && e.cityOther) payload.city_other = e.cityOther
-  if (isHotel && e.contactTime) payload.preferred_contact_time = e.contactTime
+  if (property && e.contactTime) payload.preferred_contact_time = e.contactTime
   if (isDealer && e.firmName) payload.firm_name = e.firmName
+  // The database takes the lead's segment from here (leads_form_segment)
+  if (e.kind === 'business' && e.segment) payload.segment = e.segment
+  // BR-L9: the tag belongs to this enquiry, so it also works when the number already has an open lead
+  if (e.interest) payload.interest = e.interest
   const formPage = clip(attribution.formPage, 300)
   const landingPage = clip(attribution.landingPage, 300)
   const referrer = clip(attribution.referrer, 300)
@@ -67,12 +71,12 @@ export function toLeadIntake(e: Enquiry, attribution: Attribution = {}): LeadInt
     source: sourceFor(e.kind),
     phone: e.phone,
     name: e.name,
-    customer_type: e.kind,
+    customer_type: e.kind === 'business' ? 'other' : e.kind,
     city_id: knownCity,
-    // A dealer's firm is the organisation the CRM calls back; a hotel's is the property
-    property_name: isHotel ? e.propertyName : isDealer ? e.firmName : undefined,
-    unit_count: isHotel ? e.units : undefined,
-    enquirer_role: isHotel ? e.role : undefined,
+    // A dealer's firm is the organisation the CRM calls back; anyone else's is the property
+    property_name: property ? e.propertyName : isDealer ? e.firmName : undefined,
+    unit_count: property ? e.units : undefined,
+    enquirer_role: property ? e.role : undefined,
     firm_gstin: isDealer ? e.gstin : undefined,
     utm: sanitiseUtm(attribution.params),
     raw_payload: payload,

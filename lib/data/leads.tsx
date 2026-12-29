@@ -5,18 +5,19 @@ import { CalendarCheck, FileText, Flag, MessageCircle, Phone, PhoneMissed, Spark
 import { createClient } from '@/lib/supabase/server'
 import type { WorkLead, Option } from '@/components/features/leads/work-pane'
 import type { TimelineItem } from '@/components/patterns'
+import type { Interest } from '@/lib/constants/leads'
 
 // Server-side loaders for the lead screens. Every query runs as the signed-in user, so RLS decides
 // what each person sees (ADR-004); the explicit filters are still here (rule 4).
 
 export const LEAD_COLUMNS =
   'id, name, phone, status, property_name, unit_count, customer_type, enquirer_role, created_at, sla_due_at, city_id, ' +
-  'assigned_to, source:lead_sources(code), city:cities(name), owner:profiles!leads_assigned_to_fkey(full_name)'
+  'assigned_to, interest, segment:segments(code, name), source:lead_sources(code), city:cities(name), owner:profiles!leads_assigned_to_fkey(full_name)'
 
 export type LeadRow = {
   id: string; name: string | null; phone: string; status: string; property_name: string | null; unit_count: number | null
   customer_type: string | null; enquirer_role: string | null; created_at: string; sla_due_at: string | null; city_id: string | null
-  assigned_to: string | null; source: { code: string } | null; city: { name: string } | null; owner: { full_name: string } | null
+  assigned_to: string | null; interest: Interest; segment: { code: string; name: string } | null; source: { code: string } | null; city: { name: string } | null; owner: { full_name: string } | null
 }
 
 export async function loadPickLists() {
@@ -45,7 +46,7 @@ export async function loadLeadTimeline(leadId: string): Promise<TimelineItem[]> 
     supabase.from('lead_status_history').select('id, from_status, to_status, note, changed_at, actor_id').eq('lead_id', leadId),
     supabase.from('calls').select('id, started_at, duration_sec, outcome_note, agent:profiles!calls_agent_id_fkey(full_name), outcome:call_outcomes(name, marks_contacted)').eq('lead_id', leadId),
     supabase.from('lead_notes').select('id, body, created_at, author:profiles!lead_notes_author_id_fkey(full_name)').eq('lead_id', leadId),
-    supabase.from('lead_touches').select('id, occurred_at, source:lead_sources(code, name)').eq('lead_id', leadId),
+    supabase.from('lead_touches').select('id, occurred_at, new_installation, message:payload->>message, source:lead_sources(code, name)').eq('lead_id', leadId),
     supabase.from('surveys').select('id, scheduled_at, status, submitted_at, surveyor:profiles!surveys_surveyor_id_fkey(full_name)').eq('lead_id', leadId),
     supabase.from('quotations').select('id, quote_no, version, status, total, issued_at, created_at').eq('lead_id', leadId),
     supabase.from('whatsapp_conversations').select('id, whatsapp_messages(id, direction, body, occurred_at, template_code)').eq('lead_id', leadId),
@@ -61,7 +62,7 @@ export async function loadLeadTimeline(leadId: string): Promise<TimelineItem[]> 
   }
   for (const t of touches.data ?? []) {
     const src = t.source as unknown as { name: string } | null
-    items.push({ id: `t-${t.id}`, icon: UserPlus, at: t.occurred_at, title: <>Enquiry via <strong>{src?.name}</strong></> })
+    items.push({ id: `t-${t.id}`, icon: UserPlus, at: t.occurred_at, title: <>Enquiry via <strong>{src?.name}</strong>{t.new_installation ? ' — new installation' : ''}</>, body: (t as { message?: string | null }).message ?? undefined })
   }
   for (const c of calls.data ?? []) {
     const oc = c.outcome as unknown as { name: string; marks_contacted: boolean } | null

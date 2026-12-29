@@ -17,6 +17,7 @@ If a rule here conflicts with a screen mock or a convenient shortcut, **this fil
 | BR-L6 | A lead cannot move to `survey_booked` without a survey record existing | Force the status → rejected |
 | BR-L7 | `lost` requires a reason from the controlled list | Save without reason → rejected |
 | BR-L8 | A lost lead can be reopened; the reason and reopen are both kept in history | Reopen → timeline shows both events |
+| BR-L9 | *(CR-002)* An enquiry from the New installations page is tagged on **that enquiry**, so it also shows when the number already has an open lead. A lead then reads restoration, new installation, or both | Enquire for restoration, then from the New installations page → one lead, "both" |
 
 ## Surveys
 
@@ -140,6 +141,13 @@ Thresholds, lists and amounts below are **seeds** for admin-editable tables or `
 | BR-F3 | Installation prices come from the **quotation's own rate card version**, per fitting being worked on. A missing price stops Full service and names the fitting; it is never treated as ₹0 | Rate card without a price for one type → rejected, quote unchanged |
 | BR-F4 | On a **Full service** job a room cannot be collected before its contractor's **dismantling** is recorded as done, nor handed over before its **installation** is. An installation counts only since the fittings last came back. Downtime starts when dismantling was done. Basic and demo jobs are not affected | Collect without dismantling → rejected; rework after installing → handover rejected until installed again |
 | BR-F5 | Contractors and their **payouts are visible to the Super Admin only** | Surveyor or care executive reads contractors → no rows |
+
+### Website articles *(CR-002)*
+
+| ID | Rule | Test |
+|---|---|---|
+| BR-W1 | An article goes on the website only with a summary, text, and the Super Admin's confirmation that **every claim has a source and every named client has agreed**. The confirmation is asked again on every published change | Publish without the tick → rejected |
+| BR-W2 | An article's web address is unique and **fixed after the first publication**. Only a draft that was never published can be deleted; a published one is taken off the website | Change the address of a published article → rejected |
 
 ### Demos
 

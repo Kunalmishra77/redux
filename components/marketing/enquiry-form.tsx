@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { AlertCircle, Building2, Home, Loader2, Store } from 'lucide-react'
+import { AlertCircle, Briefcase, Building2, Home, Loader2, Store } from 'lucide-react'
 import { cn } from 'cn'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,9 @@ import {
   enquiryFromFormData,
   enquirySchema,
   fieldErrors,
+  isProperty,
   type EnquirerKind,
+  type FormSegment,
 } from '@/lib/validators/enquiry'
 import { readAttribution } from '@/components/marketing/attribution'
 import { useB2C } from '@/components/marketing/enquiry-dialog'
@@ -25,22 +27,34 @@ export type EnquiryFormProps = {
   defaultKind?: EnquirerKind
   /** Hide the Home / Hotel / Dealer switch (the dealer page is dealer-only). */
   lockKind?: boolean
+  /** The kinds to offer. Everywhere but the pages written for them: home, hotel, dealer. */
+  kinds?: EnquirerKind[]
+  /** CR-002 D37: the sector page the form is on */
+  segment?: FormSegment
+  /** BR-L9: the /new-installations page */
+  newInstallation?: boolean
+  /** What the organisation is called on this page, e.g. "Hospital name" */
+  organisationLabel?: string
   className?: string
 }
 
 const KINDS: { value: EnquirerKind; label: string; icon: typeof Home }[] = [
   { value: 'home', label: 'Home', icon: Home },
   { value: 'hotel', label: 'Hotel', icon: Building2 },
+  { value: 'business', label: 'Other business', icon: Briefcase },
   { value: 'dealer', label: 'Dealer', icon: Store },
 ]
 
 const control =
   'h-11 w-full rounded-md border border-line bg-white px-3 text-[15px] text-ink shadow-none transition-colors outline-none placeholder:text-faint focus-visible:border-redux-blue focus-visible:ring-3 focus-visible:ring-redux-blue/20 aria-invalid:border-danger aria-invalid:ring-3 aria-invalid:ring-danger/15'
 
-export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = false, className }: EnquiryFormProps) {
+const DEFAULT_KINDS: EnquirerKind[] = ['home', 'hotel', 'dealer']
+const COLUMNS: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' }
+
+export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = false, kinds: offered = DEFAULT_KINDS, segment, newInstallation = false, organisationLabel, className }: EnquiryFormProps) {
   // BR-B3: the Home option exists only while B2C is on
   const b2c = useB2C()
-  const kinds = KINDS.filter((k) => b2c || k.value !== 'home')
+  const kinds = KINDS.filter((k) => offered.includes(k.value) && (b2c || k.value !== 'home'))
   const initialKind: EnquirerKind = defaultKind && (b2c || defaultKind !== 'home') ? defaultKind : 'hotel'
   const id = React.useId()
   const formRef = React.useRef<HTMLFormElement>(null)
@@ -139,7 +153,7 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
       ) : (
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-ink">I&apos;m a</legend>
-          <div className={cn('grid gap-1 rounded-lg bg-surface p-1', kinds.length === 3 ? 'grid-cols-3' : 'grid-cols-2')} role="radiogroup" aria-label="I'm a">
+          <div className={cn('grid gap-1 rounded-lg bg-surface p-1', COLUMNS[kinds.length])} role="radiogroup" aria-label="I'm a">
             {kinds.map(({ value, label, icon: Icon }) => (
               <label
                 key={value}
@@ -235,9 +249,9 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
           </Field>
         )}
 
-        {kind === 'hotel' && (
+        {isProperty(kind) && (
           <>
-            <Field id={id} name="propertyName" label="Property name" error={err('propertyName')}>
+            <Field id={id} name="propertyName" label={organisationLabel ?? (kind === 'hotel' ? 'Property name' : 'Organisation name')} error={err('propertyName')}>
               <input
                 id={`${id}-propertyName`}
                 name="propertyName"
@@ -248,7 +262,7 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
                 aria-required
               />
             </Field>
-            <Field id={id} name="units" label="Number of rooms" optional error={err('units')}>
+            <Field id={id} name="units" label={kind === 'hotel' ? 'Number of rooms' : 'Number of bathrooms'} optional error={err('units')}>
               <input
                 id={`${id}-units`}
                 name="units"
@@ -310,7 +324,7 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
         <Field
           id={id}
           name="message"
-          label={kind === 'dealer' ? 'About your client’s fittings' : 'Recurring faults or fittings to look at'}
+          label={newInstallation ? 'What do you need?' : kind === 'dealer' ? 'About your client’s fittings' : 'Recurring faults or fittings to look at'}
           optional
           error={err('message')}
           className="sm:col-span-2"
@@ -320,7 +334,7 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
             name="message"
             rows={3}
             maxLength={1000}
-            placeholder={kind === 'hotel' ? 'e.g. shower mixers leaking on two floors; the model is discontinued' : 'e.g. a mixer that drips and a peeling chrome finish'}
+            placeholder={newInstallation ? 'e.g. mixers and showers for 12 new bathrooms, needed by March' : isProperty(kind) ? 'e.g. shower mixers leaking on two floors; the model is discontinued' : 'e.g. a mixer that drips and a peeling chrome finish'}
             className={cn(control, 'h-auto min-h-24 py-2.5 leading-relaxed')}
             aria-invalid={!!err('message')}
             aria-describedby={describedBy('message')}
@@ -333,6 +347,8 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
         <label htmlFor={`${id}-website`}>Website</label>
         <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
+      {segment && <input type="hidden" name="segment" value={segment} />}
+      {newInstallation && <input type="hidden" name="interest" value="new_installation" />}
       <input type="hidden" name="noticeVersion" value={noticeVersion ?? ''} />
 
       <div className="space-y-3 rounded-lg bg-surface p-4">
@@ -366,6 +382,8 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
           <>
             <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
           </>
+        ) : newInstallation ? (
+          'Send my enquiry'
         ) : kind === 'dealer' ? (
           'Send dealer enquiry'
         ) : (
@@ -373,7 +391,7 @@ export function EnquiryForm({ cities, noticeVersion, defaultKind, lockKind = fal
         )}
       </Button>
       <p className="text-center text-[13px] text-muted-ink">
-        The assessment is free and carries no obligation. We call back within 2 working hours.
+        {newInstallation ? 'We call back within 2 working hours.' : 'The assessment is free and carries no obligation. We call back within 2 working hours.'}
       </p>
     </form>
   )

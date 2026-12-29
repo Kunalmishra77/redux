@@ -742,4 +742,11 @@ Append one line per working session. This is how the next session (or the next p
             downtime from the dismantling time, handover refused before installation, the surveyor marked the
             installation done and saw no payout, margin 8,000 - 4,800 = 3,200, invoice RDX/2627/00016 paid,
             portal and WhatsApp say "our team". Not checked: the surveyor app on a device.
+2026-12-29  CR-002 PHASE 3 approved. PHASE 4 (E31, D37) BUILT, not released: migration 003700 (enquiry tag
+            new_installation, segment from the sector forms, blog_posts with save/delete functions), pgTAP 32
+            (32). New pages /new-installations, /hospitals, /institutions, /blog; article editor under Admin.
+            Assumed until REDUX answers: Products leaves the main menu and stays in the footer (Q3); the care
+            team handles new-installation enquiries (Q4). Sector copy makes no hygiene, water-saving or
+            client claim and awaits REDUX's review. Known: the WhatsApp confirmation (enquiry_received) says
+            "free assessment" to new-installation enquiries too; a separate text needs Meta's approval.
 ```

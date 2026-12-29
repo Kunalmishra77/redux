@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ShieldCheck, ShieldX } from 'lucide-react'
 import { formatWhen, LEAD_STATUS, Money, Panel, StatusPill, Timeline } from '@/components/patterns'
-import { SourceBadge, SlaTimer } from '@/components/features/leads/bits'
+import { InterestTag, SourceBadge, SlaTimer } from '@/components/features/leads/bits'
 import { LeadWorkPane } from '@/components/features/leads/work-pane'
 import { DecisionControls } from '@/components/features/leads/decision-panel'
 import { ProposeDemoButton } from '@/components/features/demos/propose-demo'
 import { DEMO_STATUS, demoCandidates } from '@/lib/data/demos'
 import { BAND_LABEL, DEMO_LABEL, MODE_LABEL } from '@/lib/constants/assessment'
+import { INTEREST, whoAsks } from '@/lib/constants/leads'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { LEAD_COLUMNS, loadLeadTimeline, loadPickLists, toWorkLead, type LeadRow } from '@/lib/data/leads'
@@ -68,6 +69,7 @@ export default async function LeadDetailPage({ params }: PageProps<'/staff/leads
         <div>
           <h1 className="text-[28px] leading-tight font-semibold text-ink">{lead.property_name ?? lead.name}</h1>
           <p className="mt-1 text-sm text-muted-ink">{lead.name}{lead.enquirer_role ? ` · ${lead.enquirer_role}` : ''} · <span className="num">{lead.phone}</span>{lead.email ? ` · ${lead.email}` : ''}</p>
+          <InterestTag interest={lead.interest} />
           {lead.customer_id && lead.account && (
             <Link href={`/staff/accounts/${lead.customer_id}`} className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-redux-blue hover:underline">Account: {lead.account.name}{lead.account.is_prospect ? ' (prospect)' : ''} →</Link>
           )}
@@ -128,7 +130,8 @@ export default async function LeadDetailPage({ params }: PageProps<'/staff/leads
           )}
           <Panel title="Enquiry">
             <dl className="space-y-3 text-sm">
-              <Row label="Type">{lead.customer_type === 'hotel' ? 'Hotel' : lead.customer_type === 'home' ? 'Home' : lead.customer_type === 'dealer' ? 'Dealer' : '—'}</Row>
+              <Row label="Type">{whoAsks(lead) ?? '—'}</Row>
+              <Row label="Asking for">{INTEREST[lead.interest]}</Row>
               <Row label={lead.customer_type === 'hotel' ? 'Rooms' : 'Bathrooms'}><span className="num">{lead.unit_count ?? '—'}</span></Row>
               <Row label="City">{lead.city?.name ?? '—'}</Row>
               <Row label="Executive">{lead.owner?.full_name ?? 'Unassigned'}</Row>

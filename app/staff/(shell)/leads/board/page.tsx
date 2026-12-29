@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/patterns'
 import { PipelineBoard, type BoardCard } from '@/components/features/leads/board'
 import { nowMs } from '@/lib/services/clock'
 import { decisionState, istDate, type DecisionQuote } from '@/lib/services/decision'
+import { whoAsks } from '@/lib/constants/leads'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { LEAD_COLUMNS, loadPickLists, type LeadRow } from '@/lib/data/leads'
@@ -24,9 +25,9 @@ export default async function BoardPage() {
   const byLead = Map.groupBy((quotes ?? []) as (DecisionQuote & { lead_id: string })[], (q) => q.lead_id)
   const today = istDate(nowMs())
   const cards: BoardCard[] = leads.filter((l) => l.status !== 'lost').map((l) => ({
-    id: l.id, status: l.status, source: l.source?.code ?? '', decision: decisionState(byLead.get(l.id) ?? [], today),
+    id: l.id, status: l.status, interest: l.interest, source: l.source?.code ?? '', decision: decisionState(byLead.get(l.id) ?? [], today),
     title: l.property_name ?? l.name ?? l.phone,
-    line: [l.customer_type === 'hotel' ? `${l.unit_count ?? '?'} rooms` : l.customer_type === 'home' ? 'Home' : 'Dealer', l.city?.name, l.owner?.full_name].filter(Boolean).join(' · '),
+    line: [l.customer_type === 'hotel' ? `${l.unit_count ?? '?'} rooms` : whoAsks(l), l.city?.name, l.owner?.full_name].filter(Boolean).join(' · '),
   }))
   return (
     <>

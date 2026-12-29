@@ -5,6 +5,7 @@ import { Kpi, Money, PageHeader, Panel } from '@/components/patterns'
 import { isReportKind, loadReport, pick, rangeDays, REPORTS, type ReportDef, type ReportKind } from '@/lib/data/lifecycle-reports'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
+import { INTEREST, type Interest } from '@/lib/constants/leads'
 import { SOURCES } from '@/lib/constants/sources'
 import { formatInr } from '@/lib/services/money'
 import { nowMs } from '@/lib/services/clock'
@@ -47,7 +48,7 @@ export default async function ReportsPage({ searchParams }: PageProps<'/staff/ad
   const since = new Date(nowMs() - days * 86_400_000).toISOString()
   const supabase = await createClient()
   const [{ data: leads }, { data: history }, { data: campaigns }, { data: quotes }, { data: invoices }, { data: visitCost }, { data: surveys }] = await Promise.all([
-    supabase.from('leads').select('id, status, source:lead_sources(code), created_at').gte('created_at', since),
+    supabase.from('leads').select('id, status, interest, source:lead_sources(code), created_at').gte('created_at', since),
     supabase.from('lead_status_history').select('lead_id, to_status'),
     supabase.from('campaigns').select('spend_to_date, source:lead_sources(code)'),
     supabase.from('quotations').select('status, total, you_save, created_at').gte('created_at', since).neq('status', 'superseded'),
@@ -55,7 +56,7 @@ export default async function ReportsPage({ searchParams }: PageProps<'/staff/ad
     supabase.from('settings').select('value').eq('key', 'survey_visit_cost_inr').maybeSingle(),
     supabase.from('surveys').select('id, status').gte('scheduled_at', since),
   ])
-  const L = (leads ?? []) as unknown as { id: string; status: string; source: { code: string } | null }[]
+  const L = (leads ?? []) as unknown as { id: string; status: string; interest: Interest; source: { code: string } | null }[]
   // a lead reached a stage if its current status is past it, or it passed through it before being lost
   const reached = new Map<string, number>()
   for (const l of L) reached.set(l.id, RANK[l.status] ?? 0)
@@ -73,6 +74,11 @@ export default async function ReportsPage({ searchParams }: PageProps<'/staff/ad
     const s = spend.get(code) ?? 0
     return { code, n: rows.length, won: w, spend: s }
   }).filter((r) => r.n > 0).sort((a, b) => b.n - a.n)
+  // BR-L9: new-installation enquiries, apart from restoration
+  const byInterest = (Object.keys(INTEREST) as Interest[]).map((k) => {
+    const rows = L.filter((l) => l.interest === k)
+    return { k, n: rows.length, won: rows.filter((l) => l.status === 'won').length }
+  })
   const maxSource = Math.max(1, ...bySource.map((r) => r.n))
 
   const Q = quotes ?? []
@@ -123,6 +129,21 @@ export default async function ReportsPage({ searchParams }: PageProps<'/staff/ad
                   <td className="num py-2 text-right">{r.won}</td>
                   <td className="num py-2 text-right text-muted-ink">{r.spend ? formatInr(String(Math.round(r.spend / r.n)), 'never') : '—'}</td>
                   <td className="num py-2 text-right text-muted-ink">{r.spend && r.won ? formatInr(String(Math.round(r.spend / r.won)), 'never') : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+
+        <Panel title="What they asked for">
+          <table className="w-full text-sm">
+            <thead><tr className="text-left"><th className="eyebrow pb-2 text-muted-ink">Asked for</th><th className="eyebrow pb-2 text-right text-muted-ink">Leads</th><th className="eyebrow pb-2 text-right text-muted-ink">Won</th></tr></thead>
+            <tbody>
+              {byInterest.map((r) => (
+                <tr key={r.k} className="border-t border-line">
+                  <td className="py-2 text-ink">{INTEREST[r.k]}</td>
+                  <td className="num py-2 text-right">{r.n}</td>
+                  <td className="num py-2 text-right">{r.won}</td>
                 </tr>
               ))}
             </tbody>

@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Plus, SearchX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState, formatWhen, LEAD_STATUS, PageHeader, StatusPill } from '@/components/patterns'
-import { SourceBadge, SlaTimer } from '@/components/features/leads/bits'
+import { InterestTag, SourceBadge, SlaTimer } from '@/components/features/leads/bits'
+import { INTEREST_FILTER } from '@/lib/constants/leads'
 import { SOURCES } from '@/lib/constants/sources'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
@@ -18,6 +19,7 @@ export default async function LeadsPage({ searchParams }: PageProps<'/staff/lead
   const sp = await searchParams
   const get = (k: string) => (typeof sp[k] === 'string' && sp[k] ? (sp[k] as string) : undefined)
   const q = get('q'), source = get('source'), status = get('status'), city = get('city'), owner = get('owner')
+  const interest = INTEREST_FILTER[get('interest') ?? ''] ? get('interest') : undefined
   const page = Math.max(1, Number(get('page') ?? 1))
   const supabase = await createClient()
 
@@ -36,6 +38,7 @@ export default async function LeadsPage({ searchParams }: PageProps<'/staff/lead
   }
   if (source) query = query.eq('source_id', sources?.find((s) => s.code === source)?.id ?? '00000000-0000-0000-0000-000000000000')
   if (status) query = query.eq('status', status as LeadRow['status'] as never)
+  if (interest) query = query.in('interest' as never, INTEREST_FILTER[interest]!.values as never) // BR-L9
   if (city) query = query.eq('city_id', city)
   if (owner && user.role === 'super_admin') query = query.eq('assigned_to', owner)
   const { data, count } = await query.order('created_at', { ascending: false }).range((page - 1) * PAGE, page * PAGE - 1)
@@ -43,13 +46,13 @@ export default async function LeadsPage({ searchParams }: PageProps<'/staff/lead
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE))
   const link = (over: Record<string, string | undefined>) => {
     const p = new URLSearchParams()
-    for (const [k, v] of Object.entries({ q, source, status, city, owner, ...over })) if (v) p.set(k, v)
+    for (const [k, v] of Object.entries({ q, source, status, interest, city, owner, ...over })) if (v) p.set(k, v)
     return `?${p}`
   }
 
   return (
     <>
-      <PageHeader title="Leads" description={<><span className="num font-semibold text-ink">{count ?? 0}</span> {q || source || status || city || owner ? 'matching' : 'in total'} · every channel, one list</>}
+      <PageHeader title="Leads" description={<><span className="num font-semibold text-ink">{count ?? 0}</span> {q || source || status || interest || city || owner ? 'matching' : 'in total'} · every channel, one list</>}
         actions={<Button asChild><Link href="/staff/leads/new"><Plus aria-hidden /> New lead</Link></Button>} />
 
       <form className="mb-4 flex flex-wrap items-end gap-2 rounded-lg border border-line bg-white p-3 shadow-card">
@@ -58,10 +61,11 @@ export default async function LeadsPage({ searchParams }: PageProps<'/staff/lead
         </label>
         <Filter name="source" label="Source" value={source} options={(sources ?? []).map((s) => [s.code, SOURCES[s.code]?.label ?? s.name])} />
         <Filter name="status" label="Status" value={status} options={Object.entries(LEAD_STATUS).map(([k, v]) => [k, v.label])} />
+        <Filter name="interest" label="Asking for" value={interest} options={Object.entries(INTEREST_FILTER).map(([k, v]) => [k, v.label])} />
         <Filter name="city" label="City" value={city} options={(cities ?? []).map((c) => [c.id, c.name])} />
         {user.role === 'super_admin' && <Filter name="owner" label="Executive" value={owner} options={(owners ?? []).map((o) => [o.id, o.full_name])} />}
         <Button type="submit" variant="secondary" size="sm">Apply</Button>
-        {(q || source || status || city || owner) && <Link href="/staff/leads" className="px-2 pb-2 text-sm font-medium text-redux-blue hover:underline">Clear</Link>}
+        {(q || source || status || interest || city || owner) && <Link href="/staff/leads" className="px-2 pb-2 text-sm font-medium text-redux-blue hover:underline">Clear</Link>}
       </form>
 
       {leads.length === 0 ? (
@@ -82,6 +86,7 @@ export default async function LeadsPage({ searchParams }: PageProps<'/staff/lead
                     <td className="px-4 py-3">
                       <Link href={`/staff/leads/${l.id}`} className="font-semibold text-ink hover:text-redux-blue">{l.property_name ?? l.name ?? l.phone}</Link>
                       <p className="text-xs text-muted-ink">{l.name}{l.name ? ' · ' : ''}<span className="num">{l.phone}</span></p>
+                      <InterestTag interest={l.interest} />
                     </td>
                     <td className="px-4 py-3"><SourceBadge code={l.source?.code ?? ''} /></td>
                     <td className="px-4 py-3">{st && <StatusPill tone={st.tone}>{st.label}</StatusPill>}</td>
