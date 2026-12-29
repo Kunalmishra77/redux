@@ -730,5 +730,5 @@ Append one line per working session. This is how the next session (or the next p
             restoration prices unchanged, warranty cards and TN25 alert correct. Found and fixed: the
             quotation in the customer portal showed "—" for REDUX's name, address and GSTIN since the
             portal was built (RLS keeps `settings` to staff; loadSupplier now reads its three keys on the
-            server). Not checked: contractor PDF upload in the browser, the surveyor app on a device.
+            server). Contractor PDF upload (3 MB) checked. Not checked: the surveyor app on a device.
 ```
