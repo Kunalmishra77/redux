@@ -35,5 +35,5 @@
 - [x] **2. Job page** — contractor visits panel, payouts and margin for the Super Admin, stage buttons that say what is missing, a Full service tag on the job list.
 - [x] **3. Payouts due** on the contractors page.
 - [x] **4. Words** — customer portal, WhatsApp stage words, website copy and terms.
-- [ ] **5. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.
-  Done 29 Dec 2026: everything except the full browser flow on a new Full service order (adds demo data; ask first).
+- [x] **5. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.
+  Done 29 Dec 2026, including the full browser flow (J-2026-0325).
