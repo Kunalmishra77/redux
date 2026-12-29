@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0   # pinned: a new major renamed a config section and broke CI
       - name: Gate 4 · migrations apply cleanly to a fresh database
         run: supabase start -x studio,imgproxy,logflare,vector,edge-runtime,mailpit,realtime,storage-api
       - name: PL/pgSQL lint

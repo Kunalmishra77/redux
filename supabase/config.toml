@@ -33,7 +33,7 @@ uri = "pg-functions://postgres/public/custom_access_token_hook"
 [studio]
 enabled = false
 
-[inbucket]
+[local_smtp]
 enabled = false
 
 [analytics]
