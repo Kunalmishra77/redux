@@ -6,6 +6,9 @@ import { getB2CEnabled } from '@/lib/data/website'
 import { getBlogPosts } from '@/lib/data/blog'
 import { getCatalog } from '@/lib/data/catalog'
 
+// Built per request: as a build-time file it kept its copy until the next deploy, without new articles
+export const dynamic = 'force-dynamic'
+
 // SEO plan §3: auto-generated, includes case studies. Conversion and legal pages are listed but low priority.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [b2c, { products }, posts] = await Promise.all([getB2CEnabled(), getCatalog(), getBlogPosts()])

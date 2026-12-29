@@ -66,7 +66,7 @@ export function ArticleEditor({ article }: { article: Article | null }) {
             <div className="space-y-1.5"><Label htmlFor="b-excerpt">Summary <span className="num font-normal text-muted-ink">{v.excerpt.length}/300</span></Label>
               <Textarea id="b-excerpt" rows={2} maxLength={300} value={v.excerpt} onChange={set('excerpt')} placeholder="One or two sentences, shown in the list and under the title" /></div>
             <div className="space-y-1.5"><Label htmlFor="b-body">Text</Label>
-              <Textarea id="b-body" rows={22} maxLength={60000} value={v.body} onChange={set('body')} className="leading-relaxed" />
+              <Textarea id="b-body" rows={22} maxLength={60000} value={v.body} onChange={set('body')} className="min-h-96 leading-relaxed" />
               <p className="text-xs text-muted-ink">Leave an empty line between paragraphs. <code>## Heading</code> · <code>- list item</code> · <code>1. numbered</code> · <code>**bold**</code> · <code>*italic*</code> · <code>&gt; quote</code> · <code>[link text](https://…)</code></p></div>
           </div>
         )}

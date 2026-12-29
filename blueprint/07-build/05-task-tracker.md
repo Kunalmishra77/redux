@@ -749,4 +749,12 @@ Append one line per working session. This is how the next session (or the next p
             team handles new-installation enquiries (Q4). Sector copy makes no hygiene, water-saving or
             client claim and awaits REDUX's review. Known: the WhatsApp confirmation (enquiry_received) says
             "free assessment" to new-installation enquiries too; a separate text needs Meta's approval.
+            Demo data (real browser): lead 1B852863 from New installations reads "New installation", lead
+            F3D23BD2 from Hospitals has the hospital segment; both have an owner, a callback time and a message
+            in the demo outbox; the "Asking for" filter and the report count them. Sample article written with a
+            cover, saved as a draft (404 to the public), then published.
+            Found and fixed: publishing refreshed the article but not the /blog list (the refresh missed the
+            (marketing) route group) or the sitemap (a build-time file until the next deploy; now built per
+            request). Proven on a local production build; the demo needs a deploy to get the fix.
+            Local builds need the DNS helper: node scripts/dev/with-dns.mjs next build.
 ```

@@ -10,7 +10,7 @@ import type { Result } from '@/lib/result'
 
 function refresh() {
   revalidatePath('/staff/admin/catalog')
-  revalidatePath('/products', 'layout')
+  revalidatePath('/products')
 }
 
 export type ImportResult = { created: number; updated: number; errors: { row: number; sku: string | null; error: string }[] }

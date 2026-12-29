@@ -15,9 +15,9 @@ const fail = (e: { code?: string; message: string }): { ok: false; code: string;
 })
 
 function refresh() {
-  revalidatePath('/staff/admin/blog', 'layout')
-  revalidatePath('/blog', 'layout')
-  revalidatePath('/sitemap.xml')
+  revalidatePath('/staff/admin/blog')
+  // By address, without a type: with 'layout' it would have to name the route group, /(marketing)/blog
+  revalidatePath('/blog')
 }
 
 export type ArticleInput = {
