@@ -1,0 +1,89 @@
+import type { Metadata } from 'next'
+import { FileText, HardHat } from 'lucide-react'
+import { EmptyState, Money, PageHeader, Panel, StatusPill } from '@/components/patterns'
+import { requireRole } from '@/lib/auth/session'
+import { createClient } from '@/lib/supabase/server'
+import { CityFullService, ContractorActive, ContractorDialog } from './area-controls'
+
+export const metadata: Metadata = { title: 'Full service & contractors' }
+
+// CR-002 phase 2 (D36). Full service can be sold in a city only when it is switched on here AND an
+// active contractor covers it (BR-F2). Contractor payouts are the Super Admin's alone (BR-F5).
+export default async function AreasPage() {
+  await requireRole(['super_admin'])
+  const supabase = await createClient()
+  const [{ data: overview, error }, { data: people }] = await Promise.all([
+    supabase.rpc('area_service_overview'),
+    supabase.from('contractors').select('id, name, phone, trade, is_active, default_payout, document_path, notes, cities:contractor_cities(city_id)').order('name'),
+  ])
+  if (error) throw error
+  const areas = (overview ?? []) as { city_id: string; name: string; full_service_enabled: boolean; active_contractors: number; won_customers: number }[]
+  const cities = areas.map((a) => ({ id: a.city_id, name: a.name }))
+  const cityName = new Map(cities.map((c) => [c.id, c.name]))
+  const contractors = (people ?? []).map(({ cities: links, ...p }) => ({ ...p, cityIds: links.map((l) => l.city_id) }))
+  const paths = contractors.map((c) => c.document_path).filter((p): p is string => !!p)
+  const { data: signed } = paths.length ? await supabase.storage.from('documents').createSignedUrls(paths, 3600) : { data: [] }
+  const urlOf = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]))
+
+  return (
+    <>
+      <PageHeader back={{ href: '/staff/admin', label: 'Admin' }} title="Full service & contractors"
+        description="Basic is restoration only. Full service adds dismantling and installation by a local contractor, in the cities you open here."
+        actions={<ContractorDialog cities={cities} />} />
+      <div className="space-y-6">
+        <Panel title="Cities" bodyClassName="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="border-b border-line bg-surface text-left">
+                <th className="eyebrow px-4 py-3 text-muted-ink">City</th>
+                <th className="eyebrow px-4 py-3 text-right text-muted-ink">Customers won</th>
+                <th className="eyebrow px-4 py-3 text-right text-muted-ink">Active contractors</th>
+                <th className="eyebrow px-4 py-3 text-muted-ink">On quotations</th>
+                <th className="eyebrow px-4 py-3 text-right text-muted-ink">Full service</th>
+              </tr></thead>
+              <tbody>
+                {areas.map((a) => (
+                  <tr key={a.city_id} className="border-b border-line last:border-0">
+                    <td className="px-4 py-3 font-medium text-ink">{a.name}</td>
+                    <td className="num px-4 py-3 text-right">{a.won_customers}</td>
+                    <td className="num px-4 py-3 text-right">{a.active_contractors}</td>
+                    <td className="px-4 py-3">{a.full_service_enabled && a.active_contractors > 0 ? <StatusPill tone="positive">Basic or Full service</StatusPill>
+                      : a.full_service_enabled ? <StatusPill tone="waiting">Basic only — add a contractor</StatusPill> : <StatusPill tone="neutral">Basic only</StatusPill>}</td>
+                    <td className="px-4 py-3 text-right"><CityFullService cityId={a.city_id} name={a.name} enabled={a.full_service_enabled} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+
+        <Panel title="Contractors" bodyClassName="p-0">
+          {contractors.length === 0 ? <EmptyState icon={HardHat} title="No contractors yet" body="Add the plumber or installer who works in a city. Full service opens there once the city is switched on." /> : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead><tr className="border-b border-line bg-surface text-left">
+                  {['Contractor', 'Cities', 'Usual payout per fitting', 'ID / agreement', 'Active', ''].map((h) => <th key={h} className="eyebrow px-4 py-3 text-muted-ink">{h}</th>)}
+                </tr></thead>
+                <tbody>
+                  {contractors.map((c) => {
+                    const url = c.document_path ? urlOf.get(c.document_path) : undefined
+                    return (
+                      <tr key={c.id} className={`border-b border-line last:border-0 ${c.is_active ? '' : 'opacity-60'}`}>
+                        <td className="px-4 py-3"><p className="font-medium text-ink">{c.name}</p><p className="num text-xs text-muted-ink">{c.trade} · {c.phone}</p>{c.notes && <p className="mt-1 max-w-xs text-xs text-muted-ink">{c.notes}</p>}</td>
+                        <td className="px-4 py-3 text-muted-ink">{c.cityIds.map((id) => cityName.get(id) ?? 'Inactive city').sort().join(', ')}</td>
+                        <td className="px-4 py-3">{c.default_payout === null ? <span className="text-faint">—</span> : <Money value={c.default_payout} />}</td>
+                        <td className="px-4 py-3">{url ? <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-redux-blue hover:underline"><FileText className="size-4" aria-hidden /> Open PDF</a> : <span className="text-faint">—</span>}</td>
+                        <td className="px-4 py-3"><ContractorActive id={c.id} name={c.name} active={c.is_active} /></td>
+                        <td className="px-4 py-3 text-right"><ContractorDialog cities={cities} contractor={c} /></td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Panel>
+      </div>
+    </>
+  )
+}

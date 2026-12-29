@@ -18,6 +18,9 @@ const PG_MESSAGES: Record<string, string> = {
 }
 const fail = (code: string | undefined, message?: string) => ({ ok: false as const, code: code ?? 'FAILED', message: message ?? PG_MESSAGES[code ?? ''] ?? 'That didn’t work. Try again.' })
 
+// BR-F2/F3 say which area or which fitting is the problem; the database's sentence is the useful one
+const packageMessage = (message: string) => /\(BR-F[123]\)/.test(message) ? message.replace(/\s*\(BR-F\d\)/, '') : undefined
+
 export async function createQuoteAction(surveyId: string) {
   const supabase = await createClient()
   const { data, error } = await supabase.rpc('create_quote_from_survey', { p_survey: surveyId })
@@ -32,6 +35,15 @@ export async function setDiscountAction(quoteId: string, pct: number, reason?: s
   if (error) return fail(error.code, error.code === '23514' ? 'A discount above the threshold needs a reason for the approver.' : undefined)
   revalidatePath(`/staff/quotes/${quoteId}`)
   return { ok: true, data: { status: String(data) } }
+}
+
+/** BR-F1: Basic or Full service, on a draft. The restoration prices do not change. */
+export async function setPackageAction(quoteId: string, servicePackage: 'basic' | 'full'): Promise<Result<null>> {
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('set_quote_package', { p_quote: quoteId, p_package: servicePackage })
+  if (error) return fail(error.code, packageMessage(error.message))
+  revalidatePath(`/staff/quotes/${quoteId}`)
+  return { ok: true, data: null }
 }
 
 export async function decideDiscountAction(approvalId: string, approve: boolean, note?: string): Promise<Result<null>> {
@@ -51,7 +63,7 @@ export async function decideDiscountAction(approvalId: string, approve: boolean,
 export async function issueQuoteAction(quoteId: string): Promise<Result<null>> {
   const supabase = await createClient()
   const frozen = await supabase.rpc('freeze_quote_for_issue', { p_quote: quoteId })
-  if (frozen.error) return fail(frozen.error.code, frozen.error.message.includes('BR-S12') ? 'The survey behind this quote is waiting for approval.' : undefined)
+  if (frozen.error) return fail(frozen.error.code, frozen.error.message.includes('BR-S12') ? 'The survey behind this quote is waiting for approval.' : packageMessage(frozen.error.message))
   const { data: q } = await supabase.from('quotations').select('quote_no, version, total, valid_until, terms_version, lead_id, customer_id').eq('id', quoteId).single()
   const sha = createHash('sha256').update(JSON.stringify(q)).digest('hex')
   const sent = await supabase.rpc('mark_quote_sent', { p_quote: quoteId, p_pdf_path: `quotes/${quoteId}.pdf`, p_pdf_sha256: sha })
@@ -61,7 +73,7 @@ export async function issueQuoteAction(quoteId: string): Promise<Result<null>> {
   if (q) {
     const admin = createAdminClient()
     const { data: contact } = await admin.from('customer_contacts').select('phone, name').eq('customer_id', q.customer_id).order('is_primary', { ascending: false }).limit(1).maybeSingle()
-    const { count } = await admin.from('quotation_lines').select('id', { count: 'exact', head: true }).eq('quotation_id', quoteId)
+    const { count } = await admin.from('quotation_lines').select('id', { count: 'exact', head: true }).eq('quotation_id', quoteId).eq('kind', 'work')
     if (contact) {
       await admin.from('messages').insert({
         rule_code: 'CN5', template_code: 'quote_shared', channel: 'whatsapp', category: 'utility', to_address: contact.phone,

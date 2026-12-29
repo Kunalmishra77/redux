@@ -131,6 +131,15 @@ Thresholds, lists and amounts below are **seeds** for admin-editable tables or `
 | BR-S11 | Self-assessment **turnaround SLA** (seed: 24 h) runs from submission to report + quotation; breaches alert the team | Submit, wait 24 h unreviewed → alert raised |
 | BR-S12 | *(CR-002)* An on-site survey must be **approved by the Super Admin** before a quotation from it can be issued. Approval covers photos, recommendations and prices: changing a recommendation or price afterwards needs approval again, and approving rebuilds unsent drafts. Switch: `survey_approval_required` | Issue while pending → rejected. Change a price after approval → pending again |
 
+### Service packages *(CR-002)*
+
+| ID | Rule | Test |
+|---|---|---|
+| BR-F1 | A quotation is **Basic** (restoration only) or **Full service** (plus dismantling and installation), never both. The package changes only on a draft; after sending, a change is a **new version**. The restoration prices are the same in either | Change the package of a sent quote → rejected; switch a draft both ways → restoration lines unchanged |
+| BR-F2 | Full service can be sold only in a city that is **switched on and has an active contractor**. Checked when the package is chosen and again when the quote is issued; quotes already sent are not affected | Deactivate the last contractor, issue a Full service draft → rejected |
+| BR-F3 | Installation prices come from the **quotation's own rate card version**, per fitting being worked on. A missing price stops Full service and names the fitting; it is never treated as ₹0 | Rate card without a price for one type → rejected, quote unchanged |
+| BR-F5 | Contractors and their **payouts are visible to the Super Admin only** | Surveyor or care executive reads contractors → no rows |
+
 ### Demos
 
 | ID | Rule | Test |

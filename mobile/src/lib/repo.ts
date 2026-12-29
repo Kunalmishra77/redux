@@ -30,6 +30,7 @@ export type LocalSurvey = {
   submitted_at: string | null
   approval_status: 'pending' | 'approved' | 'sent_back' | null
   approval_note: string | null
+  full_service: number
   synced_at: string | null
   fittings: number
   units: number
@@ -162,6 +163,7 @@ export async function recentIds(column: 'fitting_type_id' | 'brand_id' | 'finish
 
 export type QuoteLine = {
   fitting_id: string
+  fitting_type_id: string
   unit_label: string | null
   type_name: string
   finish_name: string | null
@@ -174,7 +176,7 @@ export type QuoteLine = {
 
 export function quoteLines(surveyId: string) {
   return db.getAllAsync<QuoteLine>(
-    `SELECT f.id AS fitting_id, coalesce(u.label, f.unit_label) AS unit_label, t.name AS type_name, fi.name AS finish_name,
+    `SELECT f.id AS fitting_id, f.fitting_type_id, coalesce(u.label, f.unit_label) AS unit_label, t.name AS type_name, fi.name AS finish_name,
        a.recommended, a.price_recommended, a.price_replace_eurobrass, a.price_market_replacement, a.you_save
      FROM fittings f
      JOIN assessments a ON a.fitting_id = f.id
@@ -184,6 +186,12 @@ export function quoteLines(surveyId: string) {
      WHERE f.survey_id = ? ORDER BY coalesce(u.label, f.unit_label), f.captured_at`,
     surveyId,
   )
+}
+
+/** Dismantling & installation per fitting type, from the active rate card (BR-F3). */
+export async function installationPrices(): Promise<Map<string, string>> {
+  const rows = await db.getAllAsync<{ fitting_type_id: string; price: string }>('SELECT fitting_type_id, price FROM installation_prices')
+  return new Map(rows.map((r) => [r.fitting_type_id, r.price]))
 }
 
 export type SurveySync = { pending: number; failed: number; photosTotal: number; photosSynced: number }

@@ -35,6 +35,32 @@ export async function setRatePriceAction(itemId: string, price: number, kind: 'r
   return { ok: true, data: null }
 }
 
+/**
+ * BR-F3: the dismantling & installation price on a draft rate card, before GST. One fitting type, or
+ * every fitting type on that card at once. The freeze trigger refuses an activated card.
+ */
+export async function setInstallationPriceAction(input: { rateCardId: string; fittingTypeId?: string; price: number; gstRate?: number; hsnSac?: string }): Promise<Result<{ count: number }>> {
+  await requireRole(['super_admin'])
+  if (!Number.isFinite(input.price) || input.price < 0) return { ok: false, code: 'PRICE', message: 'Enter a price of ₹0 or more.' }
+  if (input.gstRate !== undefined && !(input.gstRate >= 0 && input.gstRate <= 28)) return { ok: false, code: 'GST', message: 'GST is between 0% and 28%.' }
+  const supabase = await createClient()
+  let types = input.fittingTypeId ? [input.fittingTypeId] : []
+  if (!types.length) {
+    const { data, error } = await supabase.from('rate_card_items').select('fitting_type_id').eq('rate_card_id', input.rateCardId)
+    if (error) return fail(error)
+    types = [...new Set((data ?? []).map((r) => r.fitting_type_id))]
+  }
+  if (!types.length) return { ok: false, code: 'EMPTY', message: 'This rate card has no fittings yet.' }
+  const { error } = await supabase.from('installation_prices').upsert(types.map((t) => ({
+    rate_card_id: input.rateCardId, fitting_type_id: t, price: input.price,
+    ...(input.gstRate === undefined ? {} : { gst_rate: input.gstRate }),
+    ...(input.hsnSac === undefined ? {} : { hsn_sac: input.hsnSac.trim() || null }),
+  })), { onConflict: 'rate_card_id,fitting_type_id' })
+  if (error) return fail(error)
+  revalidatePath('/staff/admin/rate-card')
+  return { ok: true, data: { count: types.length } }
+}
+
 export async function activateRateCardAction(id: string): Promise<Result<null>> {
   const supabase = await createClient()
   const { error } = await supabase.rpc('activate_rate_card', { p_id: id })

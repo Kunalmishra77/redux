@@ -4,7 +4,7 @@ import { IndianRupee, Lock } from 'lucide-react'
 import { EmptyState, formatWhen, PageHeader, StatusPill } from '@/components/patterns'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
-import { ActivateButton, NewVersionButton, PriceCell } from './rate-card-controls'
+import { ActivateButton, InstallationCell, InstallationForAll, NewVersionButton, PriceCell } from './rate-card-controls'
 
 export const metadata: Metadata = { title: 'Rate card' }
 
@@ -20,13 +20,15 @@ export default async function RateCardPage({ searchParams }: PageProps<'/staff/a
   const list = cards ?? []
   const card = list.find((c) => c.id === v) ?? list.find((c) => c.is_active) ?? list[0]
   if (!card) return <><PageHeader title="Rate card" /><EmptyState icon={IndianRupee} title="No rate card yet" body="Load the first price list to start quoting." /></>
-  const [{ data: items }, { data: market }, { count: quotes }] = await Promise.all([
+  const [{ data: items }, { data: market }, { data: installation }, { count: quotes }] = await Promise.all([
     supabase.from('rate_card_items').select('id, price, gst_rate, hsn_sac, ft:fitting_types(id, name, sort_order), wt:work_types(code, name), fin:finishes(name)').eq('rate_card_id', card.id),
     supabase.from('market_prices').select('id, price, ft:fitting_types(id, name), fin:finishes(name)').eq('rate_card_id', card.id),
+    supabase.from('installation_prices').select('fitting_type_id, price, gst_rate, hsn_sac').eq('rate_card_id', card.id),
     supabase.from('quotations').select('id', { count: 'exact', head: true }).eq('rate_card_id', card.id),
   ])
   const rows = (items ?? []) as unknown as Item[]
   const mk = (market ?? []) as unknown as { id: string; price: number; ft: { id: string; name: string } | null; fin: { name: string } | null }[]
+  const inst = new Map((installation ?? []).map((r) => [r.fitting_type_id, Number(r.price)]))
   const frozen = !!card.activated_at
   const types = [...new Map(rows.map((r) => [r.ft!.id, r.ft!])).values()].sort((a, b) => a.sort_order - b.sort_order)
   const WORK_ORDER = ['restore_finish', 'repair_function', 'replace_eurobrass']
@@ -53,6 +55,8 @@ export default async function RateCardPage({ searchParams }: PageProps<'/staff/a
         </div>
       </div>
 
+      {!frozen && <InstallationForAll key={card.id} rateCardId={card.id} gst={String(Number(installation?.[0]?.gst_rate ?? 18))} sac={installation?.[0]?.hsn_sac ?? ''} />}
+
       <div className="overflow-x-auto rounded-lg border border-line bg-white shadow-card">
         <table className="w-full text-sm">
           <thead><tr className="border-b border-line bg-surface text-left">
@@ -60,6 +64,7 @@ export default async function RateCardPage({ searchParams }: PageProps<'/staff/a
             <th className="eyebrow px-4 py-3 text-muted-ink">Finish</th>
             {works.map((w) => <th key={w.code} className="eyebrow px-4 py-3 text-right text-muted-ink">{w.name}</th>)}
             <th className="eyebrow px-4 py-3 text-right text-muted-ink">Market new</th>
+            <th className="eyebrow px-4 py-3 text-right text-muted-ink">Installation</th>
           </tr></thead>
           <tbody>
             {types.flatMap((t) => {
@@ -76,6 +81,7 @@ export default async function RateCardPage({ searchParams }: PageProps<'/staff/a
                       return <td key={w.code} className="px-4 py-2 text-right">{it ? <PriceCell id={it.id} price={Number(it.price)} kind="rate" frozen={frozen} /> : <span className="text-faint">—</span>}</td>
                     })}
                     <td className="px-4 py-2 text-right text-muted-ink">{m ? <PriceCell id={m.id} price={Number(m.price)} kind="market" frozen={frozen} /> : '—'}</td>
+                    <td className="px-4 py-2 text-right">{i === 0 && <InstallationCell key={`${card.id}-${inst.get(t.id) ?? ''}`} rateCardId={card.id} fittingTypeId={t.id} name={t.name} price={inst.get(t.id) ?? null} frozen={frozen} />}</td>
                   </tr>
                 )
               })
@@ -83,7 +89,7 @@ export default async function RateCardPage({ searchParams }: PageProps<'/staff/a
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-muted-ink">GST {rows[0] ? `${Number(rows[0].gst_rate)}%` : '—'} · SAC {rows[0]?.hsn_sac ?? '—'} on every service line.</p>
+      <p className="mt-3 text-xs text-muted-ink">GST {rows[0] ? `${Number(rows[0].gst_rate)}%` : '—'} · SAC {rows[0]?.hsn_sac ?? '—'} on every restoration line. Installation is per fitting, whatever its finish{installation?.[0] ? <> · GST {Number(installation[0].gst_rate)}% · SAC {installation[0].hsn_sac ?? '—'}</> : null}.</p>
     </>
   )
 }

@@ -269,14 +269,14 @@ isOneToOne: false
                   ]
                 },"cities": {
                   Row: {
-                    "id": string,"is_active": boolean,"lat": number | null,"lng": number | null,"name": string,"state_code": string
+                    "full_service_enabled": boolean,"id": string,"is_active": boolean,"lat": number | null,"lng": number | null,"name": string,"state_code": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: string,"is_active"?: boolean,"lat"?: number | null,"lng"?: number | null,"name": string,"state_code": string
+                    "full_service_enabled"?: boolean,"id"?: string,"is_active"?: boolean,"lat"?: number | null,"lng"?: number | null,"name": string,"state_code": string
                   }
                   Update: {
-                    "id"?: string,"is_active"?: boolean,"lat"?: number | null,"lng"?: number | null,"name"?: string,"state_code"?: string
+                    "full_service_enabled"?: boolean,"id"?: string,"is_active"?: boolean,"lat"?: number | null,"lng"?: number | null,"name"?: string,"state_code"?: string
                   }
                   Relationships: [
                     
@@ -339,7 +339,19 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"credit_notes": {
+                },"contractor_cities": {
+Row: { "contractor_id": string,"city_id": string }
+ComputedFields: never
+Insert: { "contractor_id": string,"city_id": string }
+Update: { "contractor_id"?: string,"city_id"?: string }
+Relationships: [{ foreignKeyName: "contractor_cities_contractor_id_fkey"; columns: ["contractor_id"]; isOneToOne: false; referencedRelation: "contractors"; referencedColumns: ["id"] },{ foreignKeyName: "contractor_cities_city_id_fkey"; columns: ["city_id"]; isOneToOne: false; referencedRelation: "cities"; referencedColumns: ["id"] }]
+},"contractors": {
+Row: { "id": string,"name": string,"phone": string,"trade": string,"is_active": boolean,"default_payout": number | null,"document_path": string | null,"notes": string | null,"created_by": string | null,"created_at": string,"updated_at": string }
+ComputedFields: never
+Insert: { "id"?: string,"name": string,"phone": string,"trade"?: string,"is_active"?: boolean,"default_payout"?: number | null,"document_path"?: string | null,"notes"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string }
+Update: { "id"?: string,"name"?: string,"phone"?: string,"trade"?: string,"is_active"?: boolean,"default_payout"?: number | null,"document_path"?: string | null,"notes"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string }
+Relationships: [{ foreignKeyName: "contractors_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] }]
+},"credit_notes": {
                   Row: {
                     "amount": number,"cgst": number,"created_at": string,"created_by": string | null,"credit_no": string,"id": string,"igst": number,"invoice_id": string,"issue_date": string,"pdf_path": string | null,"reason": string,"series_id": string,"sgst": number,"taxable_value": number
                   }
@@ -1369,7 +1381,13 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"market_prices": {
+                },"installation_prices": {
+Row: { "id": string,"rate_card_id": string,"fitting_type_id": string,"price": number,"gst_rate": number,"hsn_sac": string | null }
+ComputedFields: never
+Insert: { "id"?: string,"rate_card_id": string,"fitting_type_id": string,"price": number,"gst_rate"?: number,"hsn_sac"?: string | null }
+Update: { "id"?: string,"rate_card_id"?: string,"fitting_type_id"?: string,"price"?: number,"gst_rate"?: number,"hsn_sac"?: string | null }
+Relationships: [{ foreignKeyName: "installation_prices_rate_card_id_fkey"; columns: ["rate_card_id"]; isOneToOne: false; referencedRelation: "rate_cards"; referencedColumns: ["id"] },{ foreignKeyName: "installation_prices_fitting_type_id_fkey"; columns: ["fitting_type_id"]; isOneToOne: false; referencedRelation: "fitting_types"; referencedColumns: ["id"] }]
+},"market_prices": {
                   Row: {
                     "finish_id": string | null,"fitting_type_id": string,"id": string,"price": number,"rate_card_id": string
                   }
@@ -1757,14 +1775,14 @@ isOneToOne: false
                   ]
                 },"quotation_lines": {
                   Row: {
-                    "assessment_id": string | null,"cgst": number,"description": string,"finish_id": string | null,"fitting_id": string | null,"gst_rate": number,"hsn_sac": string | null,"id": string,"igst": number,"line_total": number,"market_price": number,"price_replace_eurobrass": number | null,"product_id": string | null,"qty": number,"quotation_id": string,"sgst": number,"sort_order": number,"taxable_value": number,"unit_label": string | null,"unit_price": number,"work_type_id": string | null
+                    "kind": string,"assessment_id": string | null,"cgst": number,"description": string,"finish_id": string | null,"fitting_id": string | null,"gst_rate": number,"hsn_sac": string | null,"id": string,"igst": number,"line_total": number,"market_price": number,"price_replace_eurobrass": number | null,"product_id": string | null,"qty": number,"quotation_id": string,"sgst": number,"sort_order": number,"taxable_value": number,"unit_label": string | null,"unit_price": number,"work_type_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "assessment_id"?: string | null,"cgst"?: number,"description": string,"finish_id"?: string | null,"fitting_id"?: string | null,"gst_rate": number,"hsn_sac"?: string | null,"id"?: string,"igst"?: number,"line_total": number,"market_price"?: number,"price_replace_eurobrass"?: number | null,"product_id"?: string | null,"qty"?: number,"quotation_id": string,"sgst"?: number,"sort_order"?: number,"taxable_value"?: number,"unit_label"?: string | null,"unit_price": number,"work_type_id"?: string | null
+                    "kind"?: string,"assessment_id"?: string | null,"cgst"?: number,"description": string,"finish_id"?: string | null,"fitting_id"?: string | null,"gst_rate": number,"hsn_sac"?: string | null,"id"?: string,"igst"?: number,"line_total": number,"market_price"?: number,"price_replace_eurobrass"?: number | null,"product_id"?: string | null,"qty"?: number,"quotation_id": string,"sgst"?: number,"sort_order"?: number,"taxable_value"?: number,"unit_label"?: string | null,"unit_price": number,"work_type_id"?: string | null
                   }
                   Update: {
-                    "assessment_id"?: string | null,"cgst"?: number,"description"?: string,"finish_id"?: string | null,"fitting_id"?: string | null,"gst_rate"?: number,"hsn_sac"?: string | null,"id"?: string,"igst"?: number,"line_total"?: number,"market_price"?: number,"price_replace_eurobrass"?: number | null,"product_id"?: string | null,"qty"?: number,"quotation_id"?: string,"sgst"?: number,"sort_order"?: number,"taxable_value"?: number,"unit_label"?: string | null,"unit_price"?: number,"work_type_id"?: string | null
+                    "kind"?: string,"assessment_id"?: string | null,"cgst"?: number,"description"?: string,"finish_id"?: string | null,"fitting_id"?: string | null,"gst_rate"?: number,"hsn_sac"?: string | null,"id"?: string,"igst"?: number,"line_total"?: number,"market_price"?: number,"price_replace_eurobrass"?: number | null,"product_id"?: string | null,"qty"?: number,"quotation_id"?: string,"sgst"?: number,"sort_order"?: number,"taxable_value"?: number,"unit_label"?: string | null,"unit_price"?: number,"work_type_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -1811,16 +1829,22 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"quotations": {
+                },"quote_package_requests": {
+Row: { "id": string,"quotation_id": string,"package": string,"requested_by": string,"requested_at": string }
+ComputedFields: never
+Insert: { "id"?: string,"quotation_id": string,"package": string,"requested_by"?: string,"requested_at"?: string }
+Update: { "id"?: string,"quotation_id"?: string,"package"?: string,"requested_by"?: string,"requested_at"?: string }
+Relationships: [{ foreignKeyName: "quote_package_requests_quotation_id_fkey"; columns: ["quotation_id"]; isOneToOne: true; referencedRelation: "quotations"; referencedColumns: ["id"] }]
+},"quotations": {
                   Row: {
-                    "cgst": number,"created_at": string,"created_by": string | null,"customer_id": string,"discount_amount": number,"discount_pct": number,"id": string,"igst": number,"issued_at": string | null,"lead_id": string | null,"market_total": number,"offer_discount_pct": number | null,"offer_id": string | null,"pdf_path": string | null,"pdf_sha256": string | null,"place_of_supply_state_code": string | null,"property_id": string,"quote_no": string,"rate_card_id": string,"referral_discount_pct": number | null,"referral_id": string | null,"sgst": number,"status": Database["public"]['Enums']["quote_status"],"subtotal": number,"supersedes_id": string | null,"supplier_state_code": string | null,"survey_id": string,"taxable_value": number,"terms_text": string | null,"terms_version": string | null,"total": number,"updated_at": string,"valid_until": string | null,"version": number,"warranty_finish_days": number | null,"warranty_mechanical_days": number | null,"you_save": number
+                    "service_package": string,"other_package_total": number | null,"cgst": number,"created_at": string,"created_by": string | null,"customer_id": string,"discount_amount": number,"discount_pct": number,"id": string,"igst": number,"issued_at": string | null,"lead_id": string | null,"market_total": number,"offer_discount_pct": number | null,"offer_id": string | null,"pdf_path": string | null,"pdf_sha256": string | null,"place_of_supply_state_code": string | null,"property_id": string,"quote_no": string,"rate_card_id": string,"referral_discount_pct": number | null,"referral_id": string | null,"sgst": number,"status": Database["public"]['Enums']["quote_status"],"subtotal": number,"supersedes_id": string | null,"supplier_state_code": string | null,"survey_id": string,"taxable_value": number,"terms_text": string | null,"terms_version": string | null,"total": number,"updated_at": string,"valid_until": string | null,"version": number,"warranty_finish_days": number | null,"warranty_mechanical_days": number | null,"you_save": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "cgst"?: number,"created_at"?: string,"created_by"?: string | null,"customer_id": string,"discount_amount"?: number,"discount_pct"?: number,"id"?: string,"igst"?: number,"issued_at"?: string | null,"lead_id"?: string | null,"market_total"?: number,"offer_discount_pct"?: number | null,"offer_id"?: string | null,"pdf_path"?: string | null,"pdf_sha256"?: string | null,"place_of_supply_state_code"?: string | null,"property_id": string,"quote_no": string,"rate_card_id": string,"referral_discount_pct"?: number | null,"referral_id"?: string | null,"sgst"?: number,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"supersedes_id"?: string | null,"supplier_state_code"?: string | null,"survey_id": string,"taxable_value"?: number,"terms_text"?: string | null,"terms_version"?: string | null,"total"?: number,"updated_at"?: string,"valid_until"?: string | null,"version"?: number,"warranty_finish_days"?: number | null,"warranty_mechanical_days"?: number | null,"you_save"?: number
+                    "service_package"?: string,"other_package_total"?: number | null,"cgst"?: number,"created_at"?: string,"created_by"?: string | null,"customer_id": string,"discount_amount"?: number,"discount_pct"?: number,"id"?: string,"igst"?: number,"issued_at"?: string | null,"lead_id"?: string | null,"market_total"?: number,"offer_discount_pct"?: number | null,"offer_id"?: string | null,"pdf_path"?: string | null,"pdf_sha256"?: string | null,"place_of_supply_state_code"?: string | null,"property_id": string,"quote_no": string,"rate_card_id": string,"referral_discount_pct"?: number | null,"referral_id"?: string | null,"sgst"?: number,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"supersedes_id"?: string | null,"supplier_state_code"?: string | null,"survey_id": string,"taxable_value"?: number,"terms_text"?: string | null,"terms_version"?: string | null,"total"?: number,"updated_at"?: string,"valid_until"?: string | null,"version"?: number,"warranty_finish_days"?: number | null,"warranty_mechanical_days"?: number | null,"you_save"?: number
                   }
                   Update: {
-                    "cgst"?: number,"created_at"?: string,"created_by"?: string | null,"customer_id"?: string,"discount_amount"?: number,"discount_pct"?: number,"id"?: string,"igst"?: number,"issued_at"?: string | null,"lead_id"?: string | null,"market_total"?: number,"offer_discount_pct"?: number | null,"offer_id"?: string | null,"pdf_path"?: string | null,"pdf_sha256"?: string | null,"place_of_supply_state_code"?: string | null,"property_id"?: string,"quote_no"?: string,"rate_card_id"?: string,"referral_discount_pct"?: number | null,"referral_id"?: string | null,"sgst"?: number,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"supersedes_id"?: string | null,"supplier_state_code"?: string | null,"survey_id"?: string,"taxable_value"?: number,"terms_text"?: string | null,"terms_version"?: string | null,"total"?: number,"updated_at"?: string,"valid_until"?: string | null,"version"?: number,"warranty_finish_days"?: number | null,"warranty_mechanical_days"?: number | null,"you_save"?: number
+                    "service_package"?: string,"other_package_total"?: number | null,"cgst"?: number,"created_at"?: string,"created_by"?: string | null,"customer_id"?: string,"discount_amount"?: number,"discount_pct"?: number,"id"?: string,"igst"?: number,"issued_at"?: string | null,"lead_id"?: string | null,"market_total"?: number,"offer_discount_pct"?: number | null,"offer_id"?: string | null,"pdf_path"?: string | null,"pdf_sha256"?: string | null,"place_of_supply_state_code"?: string | null,"property_id"?: string,"quote_no"?: string,"rate_card_id"?: string,"referral_discount_pct"?: number | null,"referral_id"?: string | null,"sgst"?: number,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"supersedes_id"?: string | null,"supplier_state_code"?: string | null,"survey_id"?: string,"taxable_value"?: number,"terms_text"?: string | null,"terms_version"?: string | null,"total"?: number,"updated_at"?: string,"valid_until"?: string | null,"version"?: number,"warranty_finish_days"?: number | null,"warranty_mechanical_days"?: number | null,"you_save"?: number
                   }
                   Relationships: [
                     {
@@ -2967,6 +2991,18 @@ isOneToOne: false
 "decide_discount":
 { Args: { "p_approval": string,"p_approve": boolean,"p_note"?: string }; Returns: undefined
                            },
+"area_service_overview":
+{ Args: Record<PropertyKey, never>; Returns: { "active_contractors": number,"city_id": string,"full_service_enabled": boolean,"name": string,"won_customers": number }[] },
+"full_service_city_ids":
+{ Args: Record<PropertyKey, never>; Returns: (string)[] },
+"quote_full_service_gap":
+{ Args: { "p_quote": string }; Returns: string },
+"request_other_package":
+{ Args: { "p_quote": string }; Returns: string },
+"save_contractor":
+{ Args: { "p": Json }; Returns: string },
+"set_quote_package":
+{ Args: { "p_package": string,"p_quote": string }; Returns: undefined },
 "decide_survey":
 { Args: { "p_approve": boolean,"p_note"?: string,"p_survey": string }; Returns: undefined
                            },

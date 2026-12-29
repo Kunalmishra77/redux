@@ -6,7 +6,7 @@ import * as SQLite from 'expo-sqlite'
 
 export const db = SQLite.openDatabaseSync('redux-surveyor.db')
 
-const SCHEMA_VERSION = 2
+const SCHEMA_VERSION = 3
 
 const V1 = `
 PRAGMA journal_mode = WAL;
@@ -146,6 +146,12 @@ ALTER TABLE surveys ADD COLUMN approval_status TEXT;
 ALTER TABLE surveys ADD COLUMN approval_note TEXT;
 `
 
+// CR-002 phase 2 (BR-F2, F3): installation prices, and whether the property's city offers Full service
+const V3 = `
+CREATE TABLE IF NOT EXISTS installation_prices (fitting_type_id TEXT PRIMARY KEY NOT NULL, price TEXT NOT NULL);
+ALTER TABLE surveys ADD COLUMN full_service INTEGER NOT NULL DEFAULT 0;
+`
+
 let ready: Promise<void> | null = null
 
 /** Idempotent, versioned migration. Runs on every launch; an app update keeps the outbox. */
@@ -156,6 +162,7 @@ export function initDb(): Promise<void> {
     if (current < 1) await db.execAsync(V1)
     // columns and version together: a launch interrupted half way must be able to run it again
     if (current < 2) await db.execAsync(`BEGIN;${V2}PRAGMA user_version = 2;COMMIT;`)
+    if (current < 3) await db.execAsync(`BEGIN;${V3}PRAGMA user_version = 3;COMMIT;`)
     if (current < SCHEMA_VERSION) await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`)
   })()
   return ready

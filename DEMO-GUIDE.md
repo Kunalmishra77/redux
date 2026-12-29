@@ -86,6 +86,9 @@ between them live.
 ### Act 4 — The quotation (5 min) · *Ankit on web (or Vikram)*
 1. **Surveys** → the visit just submitted → review fittings, photos, assessments → **Create quotation**.
 2. The quote builder: every line comes from the survey, never re-typed; tax split, market total, **You save**.
+   *Service package:* **Basic** is restoration only. **Full service** adds dismantling and installation, and
+   can be chosen only where **Admin → Full service & contractors** has the city switched on with an active
+   contractor. All cities start switched off, so the panel says why.
 3. *Discount rule:* type **10%** with a reason → it goes to Vikram for approval (above 5%). Switch to
    **Vikram → Admin → Discount approvals** → Approve. (Or skip: keep 0%.)
 4. **Preview** — the A4 quotation exactly as the PDF will look. **Print / save PDF** works.
@@ -93,7 +96,7 @@ between them live.
    **Approve survey**. Until then the quotation can be prepared but not issued.
 6. **Issue & send** — validity and terms are frozen, the document is fingerprinted. The lead moves to
    **Decision pending** on the pipeline, with the days since sending and the days left.
-6. **Outbox**: the "Your quotation is ready" WhatsApp with a **View & approve quotation** button.
+7. **Outbox**: the "Your quotation is ready" WhatsApp with a **View & approve quotation** button.
 
 ### Act 5 — The customer approves (4 min) · *Customer portal (phone size)*
 1. In the outbox, click **View & approve quotation** (or go to `/portal/login`), sign in with the

@@ -8,6 +8,7 @@ import { QUOTE_DOC_COLUMNS, loadSupplier } from '@/lib/data/quotes'
 import { canSeeQuote, requirePortalUser } from '@/lib/data/portal'
 import { createClient } from '@/lib/supabase/server'
 import { ApprovePanel } from './approve-panel'
+import { PackagePanel } from './package-panel'
 import { nowMs } from '@/lib/services/clock'
 
 export const metadata: Metadata = { title: 'Your quotation' }
@@ -19,10 +20,11 @@ export default async function PortalQuote({ params }: PageProps<'/portal/quotes/
   const user = await requirePortalUser(`/portal/quotes/${id}`)
   if (!(await canSeeQuote(id))) notFound()
   const client = await createClient()
-  const [{ data }, supplier, { data: approval }] = await Promise.all([
+  const [{ data }, supplier, { data: approval }, { data: request }] = await Promise.all([
     client.from('quotations').select(QUOTE_DOC_COLUMNS).eq('id', id).single(),
     loadSupplier(),
     client.from('quote_approvals').select('approver_name, otp_verified_at, pdf_sha256, id').eq('quotation_id', id).maybeSingle(),
+    client.from('quote_package_requests').select('id').eq('quotation_id', id).maybeSingle(),
   ])
   if (!data) notFound()
   const q = data as unknown as Omit<QuoteDoc, 'lines'> & { lines: (QuoteDoc['lines'][number] & { sort_order: number })[] }
@@ -41,7 +43,7 @@ export default async function PortalQuote({ params }: PageProps<'/portal/quotes/
           <Figure label="Buying the same new" value={<Money value={q.market_total} paise="never" />} />
           <Figure label="You save" value={<Money value={q.you_save} paise="never" />} lime />
         </div>
-        <p className="mt-3 text-sm text-muted-ink">{q.lines.length} fittings · incl. GST · {approvable ? <>valid until <strong className="text-ink">{formatWhen(q.valid_until!, false)}</strong></> : q.status === 'approved' ? 'approved' : 'no longer valid — ask REDUX for a fresh quotation'}</p>
+        <p className="mt-3 text-sm text-muted-ink">{q.lines.filter((l) => l.kind === 'work').length} fittings · incl. GST · {approvable ? <>valid until <strong className="text-ink">{formatWhen(q.valid_until!, false)}</strong></> : q.status === 'approved' ? 'approved' : 'no longer valid — ask REDUX for a fresh quotation'}</p>
       </section>
 
       {approval ? (
@@ -53,6 +55,8 @@ export default async function PortalQuote({ params }: PageProps<'/portal/quotes/
       ) : approvable ? (
         <ApprovePanel quoteId={id} defaultName={user.name === 'there' ? '' : user.name} phone={user.phone} />
       ) : null}
+
+      {!approval && <PackagePanel quoteId={id} current={q.service_package} total={q.total} otherTotal={approvable ? q.other_package_total : null} requested={!!request} />}
 
       <div className="overflow-x-auto rounded-xl bg-white p-1 shadow-card md:p-2"><QuoteDocument q={q} supplier={supplier} /></div>
     </div>

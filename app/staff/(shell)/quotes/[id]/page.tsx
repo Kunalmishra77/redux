@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Eye, Hammer, Hourglass, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Eye, Hammer, Hourglass, MessageSquareReply, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatWhen, Money, Panel, StatusPill } from '@/components/patterns'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { loadQuote } from '@/lib/data/quotes'
 import { QUOTE_STATUS } from '@/lib/constants/statuses'
-import { DiscountControl, IssueButton, NewVersionButton, OfferControl } from './quote-actions'
+import { FULL_SERVICE_GAP, PACKAGE_LABEL } from '@/lib/services/installation'
+import { DiscountControl, IssueButton, NewVersionButton, OfferControl, PackageControl } from './quote-actions'
 
 export const metadata: Metadata = { title: 'Quotation' }
 
@@ -24,12 +25,14 @@ export default async function QuotePage({ params }: PageProps<'/staff/quotes/[id
   const { data: ref } = await supabase.from('quotations').select('referral_discount_pct, offer_discount_pct, offer:offers(code, title), referral:referrals!quotations_referral_id_fkey(referrer:customers!referrals_referrer_customer_id_fkey(name))').eq('id', id).maybeSingle()
   const offer = ref?.offer_discount_pct ? { pct: Number(ref.offer_discount_pct), ...(ref.offer as unknown as { code: string; title: string }) } : null
   const referral = ref?.referral_discount_pct ? { pct: Number(ref.referral_discount_pct), by: (ref.referral as unknown as { referrer: { name: string } | null } | null)?.referrer?.name ?? null } : null
-  const [{ data: threshold }, { data: approval }, { data: job }, { data: discount }, { data: versions }] = await Promise.all([
+  const [{ data: threshold }, { data: approval }, { data: job }, { data: discount }, { data: versions }, { data: gap }, { data: request }] = await Promise.all([
     supabase.from('settings').select('value').eq('key', 'discount_threshold_pct').maybeSingle(),
     supabase.from('quote_approvals').select('approver_name, approver_phone, otp_verified_at, delivery_channel, gateway_message_id, attempt_count, ip_address, pdf_sha256').eq('quotation_id', id).maybeSingle(),
     supabase.from('jobs').select('id, job_no').eq('quotation_id', id).maybeSingle(),
     supabase.from('discount_approvals').select('requested_pct, reason, decision, decision_note').eq('quotation_id', id).order('requested_at', { ascending: false }).limit(1).maybeSingle(),
     supabase.from('quotations').select('id, version, status').eq('quote_no', q.quote_no).order('version'),
+    supabase.rpc('quote_full_service_gap', { p_quote: id }),
+    supabase.from('quote_package_requests').select('package, requested_at').eq('quotation_id', id).maybeSingle(),
   ])
   const st = QUOTE_STATUS[q.status]!
   const canEdit = user.role !== 'cc_exec'
@@ -50,6 +53,7 @@ export default async function QuotePage({ params }: PageProps<'/staff/quotes/[id
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <StatusPill tone="neutral">{PACKAGE_LABEL[q.service_package]}</StatusPill>
           <StatusPill tone={st.tone}>{st.label}</StatusPill>
           <Button variant="outline" asChild><Link href={`/staff/quotes/${id}/preview`}><Eye aria-hidden /> Preview</Link></Button>
           {canEdit && q.status === 'draft' && <IssueButton quoteId={id} />}
@@ -70,6 +74,13 @@ export default async function QuotePage({ params }: PageProps<'/staff/quotes/[id
         </div>
       )}
 
+      {request && ['sent', 'expired'].includes(q.status) && (
+        <div className="mb-5 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning-bg px-4 py-3 text-sm text-warning">
+          <MessageSquareReply className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <p><strong>The customer asked for {request.package === 'full' ? 'Full service' : 'Basic'}</strong> on {formatWhen(request.requested_at)}. Make a new version, change its package and send it; the restoration prices stay the same.</p>
+        </div>
+      )}
+
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="relative overflow-x-auto rounded-lg border border-line bg-white shadow-card">
           <table className="w-full text-sm">
@@ -83,7 +94,7 @@ export default async function QuotePage({ params }: PageProps<'/staff/quotes/[id
                   <td className="px-4 py-3 text-ink">{l.description}<span className="block text-xs text-faint">SAC {l.hsn_sac ?? '—'} · GST {Number(l.gst_rate)}%</span></td>
                   <td className="px-4 py-3 text-right font-semibold"><Money value={l.line_total} paise="never" /></td>
                   <td className="px-4 py-3 text-right text-muted-ink"><Money value={l.price_replace_eurobrass} paise="never" /></td>
-                  <td className="px-4 py-3 text-right text-muted-ink"><Money value={l.market_price} paise="never" /></td>
+                  <td className="px-4 py-3 text-right text-muted-ink"><Money value={l.kind === 'work' ? l.market_price : null} paise="never" /></td>
                 </tr>
               ))}
             </tbody>
@@ -91,6 +102,12 @@ export default async function QuotePage({ params }: PageProps<'/staff/quotes/[id
         </div>
 
         <div className="space-y-5">
+          <Panel title="Service package">
+            {canEdit && q.status === 'draft'
+              ? <PackageControl quoteId={id} current={q.service_package} total={q.total} otherTotal={q.other_package_total} blocked={gap ? FULL_SERVICE_GAP[gap] ?? 'Full service is not available for this quotation.' : null} />
+              : <div className="text-sm"><p className="font-semibold text-ink">{PACKAGE_LABEL[q.service_package]}</p>
+                {q.other_package_total !== null && <p className="mt-1 text-muted-ink">{PACKAGE_LABEL[q.service_package === 'full' ? 'basic' : 'full']} would be <Money value={q.other_package_total} paise="never" /></p>}</div>}
+          </Panel>
           <Panel title="Totals">
             <dl className="space-y-1.5 text-sm">
               <Line label="Subtotal" value={q.subtotal} />

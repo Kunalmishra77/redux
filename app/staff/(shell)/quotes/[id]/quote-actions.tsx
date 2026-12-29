@@ -6,8 +6,10 @@ import { toast } from 'sonner'
 import { CopyPlus, Loader2, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { issueQuoteAction, newVersionAction, setDiscountAction } from '@/lib/actions/quotes'
+import { issueQuoteAction, newVersionAction, setDiscountAction, setPackageAction } from '@/lib/actions/quotes'
 import { applyOfferAction } from '@/lib/actions/outreach'
+import { PACKAGE_LABEL, type ServicePackage } from '@/lib/services/installation'
+import { formatInr } from '@/lib/services/money'
 
 export function IssueButton({ quoteId }: { quoteId: string }) {
   const router = useRouter()
@@ -77,5 +79,36 @@ export function OfferControl({ quoteId }: { quoteId: string }) {
         else { toast.success('Offer applied'); setCode(''); router.refresh() }
       })}>{pending && <Loader2 className="animate-spin" />} Apply</Button>
     </div>
+  )
+}
+
+// CR-002 (BR-F1, BR-F2): the package of a draft, with what each would total. Full service is off, with
+// the reason, where the area cannot offer it.
+export function PackageControl({ quoteId, current, total, otherTotal, blocked }: { quoteId: string; current: ServicePackage; total: string; otherTotal: string | null; blocked: string | null }) {
+  const router = useRouter()
+  const [pending, start] = useTransition()
+  const options: ServicePackage[] = ['basic', 'full']
+  return (
+    <fieldset disabled={pending}>
+      <legend className="sr-only">Service package</legend>
+      <div className="space-y-2">
+        {options.map((p) => {
+          const amount = p === current ? total : otherTotal
+          const off = p === 'full' && current !== 'full' && !!blocked
+          return (
+            <label key={p} className={`flex items-start gap-3 rounded-md border p-3 text-sm ${p === current ? 'border-redux-blue bg-pale' : 'border-line'} ${off ? 'opacity-60' : 'cursor-pointer'}`}>
+              <input type="radio" name="package" className="mt-1 accent-redux-blue" checked={p === current} disabled={off} onChange={() => start(async () => {
+                const r = await setPackageAction(quoteId, p)
+                if (r.ok) { toast.success(`Quotation is now ${PACKAGE_LABEL[p]}`); router.refresh() } else toast.error(r.message)
+              })} />
+              <span className="flex-1"><span className="font-semibold text-ink">{PACKAGE_LABEL[p]}</span>
+                <span className="block text-xs text-muted-ink">{p === 'basic' ? 'Restoration only; the customer removes and refits the fittings.' : 'Restoration, dismantling and installation.'}</span></span>
+              {amount !== null && <span className="num font-semibold text-ink">{formatInr(String(amount), 'never')}</span>}
+            </label>
+          )
+        })}
+      </div>
+      {blocked && <p className={`mt-2 text-xs ${current === 'full' ? 'text-danger' : 'text-muted-ink'}`}>{blocked}</p>}
+    </fieldset>
   )
 }

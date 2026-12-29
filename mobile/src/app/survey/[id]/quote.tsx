@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router'
 import { useMemo } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { installationTotal } from '@/lib/services/installation'
 import { toPaise } from '@/lib/services/money'
 import { calculateYouSave } from '@/lib/services/pricing'
 import { AppHeader } from '~/components/AppHeader'
@@ -9,7 +10,7 @@ import { EmptyState } from '~/components/ui'
 import { useLocalQuery } from '~/lib/events'
 import { inr } from '~/lib/format'
 import { TREATMENT_CUSTOMER } from '~/lib/labels'
-import { getSurvey, quoteLines, type QuoteLine } from '~/lib/repo'
+import { getSurvey, installationPrices, quoteLines, type QuoteLine } from '~/lib/repo'
 import { colors, radius, space } from '~/lib/theme'
 
 function sum(values: (string | null)[]): string {
@@ -29,6 +30,7 @@ export default function QuotePreview() {
   const insets = useSafeAreaInsets()
   const { data: s } = useLocalQuery(() => getSurvey(id), [id])
   const { data: lines } = useLocalQuery(() => quoteLines(id), [id])
+  const { data: prices } = useLocalQuery(() => installationPrices(), [])
 
   const totals = useMemo(() => {
     const l = lines ?? []
@@ -36,6 +38,12 @@ export default function QuotePreview() {
     const mkt = sum(l.map((x) => x.price_market_replacement))
     return { rec, mkt, save: calculateYouSave(mkt, rec) } // BR-A4: hidden when not positive
   }, [lines])
+
+  // BR-F2: only where the area offers Full service, and only when every fitting has a price
+  const installation = useMemo(
+    () => (s?.full_service && lines && prices ? installationTotal(lines.map((l) => ({ fittingTypeId: l.fitting_type_id, recommended: l.recommended })), prices) : null),
+    [s?.full_service, lines, prices],
+  )
 
   const groups = useMemo(() => {
     const m = new Map<string, QuoteLine[]>()
@@ -53,7 +61,7 @@ export default function QuotePreview() {
       {lines && lines.length === 0 ? (
         <EmptyState icon="pricetags-outline" title="Nothing to price yet" body="Record fittings with a recommendation and they appear here." />
       ) : (
-        <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 200 + insets.bottom }}>
+        <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: (installation ? 260 : 200) + insets.bottom }}>
           <View style={styles.legend}>
             <Text style={[styles.legendCell, { flex: 1.3 }]}>Fitting</Text>
             <Text style={styles.legendCell}>Our option</Text>
@@ -94,6 +102,15 @@ export default function QuotePreview() {
             <Text style={styles.totLabel}>Restoring with REDUX</Text>
             <Text style={styles.totValue}>{inr(totals.rec)}</Text>
           </View>
+          {installation ? (
+            <View style={styles.totRow}>
+              <View style={{ flex: 1, paddingRight: 8 }}>
+                <Text style={styles.totLabel}>With Full service</Text>
+                <Text style={styles.totHint}>We also remove and install the fittings</Text>
+              </View>
+              <Text style={styles.totValue}>{inr(sum([totals.rec, installation]))}</Text>
+            </View>
+          ) : null}
           <View style={styles.totRow}>
             <Text style={styles.totLabel}>Replacing from the market</Text>
             <Text style={[styles.totValue, { color: colors.pale }]}>{inr(totals.mkt)}</Text>
@@ -134,6 +151,7 @@ const styles = StyleSheet.create({
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: colors.blue, padding: space.lg, gap: 6 },
   totRow: { flexDirection: 'row', justifyContent: 'space-between' },
   totLabel: { color: colors.pale, fontSize: 15 },
+  totHint: { color: colors.pale, fontSize: 12.5 },
   totValue: { color: colors.white, fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'] },
   saveBox: {
     marginTop: space.sm,

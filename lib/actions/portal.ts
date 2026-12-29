@@ -62,6 +62,19 @@ export async function verifyApprovalOtpAction(quoteId: string, otpId: string, co
   return { ok: true, data: { jobId: r.job_id! } }
 }
 
+/**
+ * CR-002 (BR-F1): the customer would rather have the other package. A sent quote never changes, so
+ * this tells the team, who answer with a new version. Ownership is checked in the function.
+ */
+export async function requestOtherPackageAction(quoteId: string): Promise<Result<null>> {
+  await requirePortalUser()
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('request_other_package', { p_quote: quoteId })
+  if (error) return { ok: false, code: error.code ?? 'FAILED', message: error.code === '22023' ? 'This quotation can’t be changed any more. Ask REDUX for a fresh one.' : 'We couldn’t send that. Try again.' }
+  revalidatePath(`/portal/quotes/${quoteId}`)
+  return { ok: true, data: null }
+}
+
 export async function raiseServiceRequestAction(input: { customer_id: string; property_id?: string; job_unit_id?: string; warranty_id?: string; subject: string; body?: string }): Promise<Result<{ requestNo: string }>> {
   await requirePortalUser()
   if (input.subject.trim().length < 3) return { ok: false, code: 'SUBJECT', message: 'Tell us briefly what’s wrong.' }
@@ -123,10 +136,10 @@ export async function requestRepeatAction(jobId: string, note: string): Promise<
   if (!user.phone) return { ok: false, code: 'PHONE', message: 'Sign in with your mobile number to make a request.' }
   const supabase = await createClient()
   const { data: job } = await supabase.from('jobs')
-    .select('id, job_no, property_id, customer_id, property:properties(name, city_id), quote:quotations(lines:quotation_lines(unit_label, description))')
+    .select('id, job_no, property_id, customer_id, property:properties(name, city_id), quote:quotations(lines:quotation_lines(kind, unit_label, description))')
     .eq('id', jobId).maybeSingle()
   if (!job) return { ok: false, code: 'NOT_FOUND', message: 'That job isn’t on your account.' }
-  const j = job as unknown as { job_no: string; property_id: string; customer_id: string; property: { name: string; city_id: string | null } | null; quote: { lines: { unit_label: string | null; description: string }[] } | null }
+  const j = job as unknown as { job_no: string; property_id: string; customer_id: string; property: { name: string; city_id: string | null } | null; quote: { lines: { kind: string; unit_label: string | null; description: string }[] } | null }
   const { data: account } = await supabase.from('customers').select('type, size_units').eq('id', j.customer_id).single()
   const admin = createAdminClient()
   const { error } = await admin.rpc('ingest_lead', {
@@ -135,7 +148,7 @@ export async function requestRepeatAction(jobId: string, note: string): Promise<
       customer_type: account?.type ?? 'other', property_name: j.property?.name, unit_count: account?.size_units ?? undefined,
       raw_payload: {
         form: 'repeat_request', repeat_of_job: j.job_no, property_id: j.property_id, note: note.trim().slice(0, 1000) || null,
-        fittings: (j.quote?.lines ?? []).map((l) => `${l.unit_label ?? ''} ${l.description}`.trim()).slice(0, 60),
+        fittings: (j.quote?.lines ?? []).filter((l) => l.kind === 'work').map((l) => `${l.unit_label ?? ''} ${l.description}`.trim()).slice(0, 60),
       },
     },
   })

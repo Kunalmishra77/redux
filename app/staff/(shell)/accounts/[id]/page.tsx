@@ -118,7 +118,7 @@ async function overview({ id, supabase }: Ctx, acc: Acc) {
     supabase.from('customer_contacts').select('id, name, phone, email, role_title, is_admin, is_primary, user_id, is_active').eq('customer_id', id).order('is_primary', { ascending: false }),
     supabase.from('properties').select('id, name, address, city:cities(name)').eq('customer_id', id),
     supabase.from('leads').select('id, status, created_at, raw_payload, source:lead_sources(name)').eq('customer_id', id).order('created_at'),
-    supabase.from('quotation_lines').select('line_total, wt:work_types(name), q:quotations!inner(customer_id, status)').eq('q.customer_id', id).eq('q.status', 'approved'),
+    supabase.from('quotation_lines').select('kind, line_total, wt:work_types(name), q:quotations!inner(customer_id, status)').eq('q.customer_id', id).eq('q.status', 'approved'),
     supabase.from('v_account_summary').select('discount_total, approved_value, first_source, first_enquiry_at, open_service_requests').eq('customer_id', id).maybeSingle(),
     supabase.from('demos').select('id, demo_no, status, scheduled_for, type:demo_types(name)').eq('customer_id', id).order('created_at', { ascending: false }),
     demoCandidates(id),
@@ -131,8 +131,8 @@ async function overview({ id, supabase }: Ctx, acc: Acc) {
   // the demo the policy offers this account's latest open enquiry (CR §3.4)
   const openLead = (leads.data ?? []).toReversed().find((l) => !['won', 'lost'].includes(l.status))
   const services = new Map<string, { n: number; v: number }>()
-  for (const l of (mix.data ?? []) as unknown as { line_total: number; wt: { name: string } | null }[]) {
-    const k = l.wt?.name ?? 'Other'
+  for (const l of (mix.data ?? []) as unknown as { kind: string; line_total: number; wt: { name: string } | null }[]) {
+    const k = l.kind === 'installation' ? 'Dismantling & installation' : l.wt?.name ?? 'Other'
     const s = services.get(k) ?? { n: 0, v: 0 }
     services.set(k, { n: s.n + 1, v: s.v + Number(l.line_total) })
   }

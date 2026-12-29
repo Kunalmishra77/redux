@@ -15,7 +15,7 @@ export async function loadRestoredFittings(limit?: number): Promise<RestoredFitt
   const quoteIds = (jobs ?? []).map((j) => j.quotation_id)
   if (!quoteIds.length) return []
   const { data: lines } = await supabase.from('quotation_lines')
-    .select('fitting_id, unit_label, description, work:work_types(name)').in('quotation_id', quoteIds).order('sort_order')
+    .select('fitting_id, unit_label, description, work:work_types(name)').in('quotation_id', quoteIds).eq('kind', 'work').order('sort_order')
   const ids = [...new Set((lines ?? []).map((l) => l.fitting_id).filter(Boolean))] as string[]
   const pick = limit ? ids.slice(0, limit) : ids
   if (!pick.length) return []

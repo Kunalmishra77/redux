@@ -393,3 +393,7 @@ Tier, assessment, demo, referral, repeat, campaign and product reports; exports.
 
 ## E28 · Decision pending & survey approval · CR-002 phase 1 · **D34, D35**
 Pipeline label with quote age and expiry; Super Admin approval before a quotation is issued (BR-S12).
+
+## E29 · Service packages, areas & contractors · CR-002 phase 2 · **D36 (first half)**
+Basic or Full service per quotation, installation prices on the rate card, cities opened one by one,
+contractor records (BR-F1, F2, F3, F5). Assignments, job gates and payouts are phase 3.

@@ -20,7 +20,7 @@ async function fittingsFor(surveyIds: string[], quoteId: string | null, withAfte
   const [{ data: fittings }, { data: lines }] = await Promise.all([
     (onlyIds ? admin.from('fittings').select('id, unit_label, ft:fitting_types(name), brand:brands(name), finish:finishes(name), conds:fitting_conditions(flag:condition_flags(name)), photos:fitting_photos(slot, storage_path)').in('id', onlyIds)
       : admin.from('fittings').select('id, unit_label, ft:fitting_types(name), brand:brands(name), finish:finishes(name), conds:fitting_conditions(flag:condition_flags(name)), photos:fitting_photos(slot, storage_path)').in('survey_id', surveyIds)).order('unit_label'),
-    quoteId ? admin.from('quotation_lines').select('fitting_id, description, line_total, price_replace_eurobrass, market_price').eq('quotation_id', quoteId) : Promise.resolve({ data: [] }),
+    quoteId ? admin.from('quotation_lines').select('fitting_id, description, line_total, price_replace_eurobrass, market_price').eq('quotation_id', quoteId).eq('kind', 'work') : Promise.resolve({ data: [] }),
   ])
   const rows = (fittings ?? []) as unknown as { id: string; unit_label: string | null; ft: { name: string } | null; brand: { name: string } | null; finish: { name: string } | null
     conds: { flag: { name: string } | null }[]; photos: { slot: string; storage_path: string }[] }[]

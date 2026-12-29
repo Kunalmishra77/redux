@@ -378,6 +378,9 @@ blueprint that silently stops matching the code is worse than no blueprint.
 | 2026-12-29 | **CR-002 M1 supersedes D-g**: dismantling and installation becomes an optional add-on (Full service) from CR-002 phase 3; until then the customer's team still dismantles | Client meeting; user's choice of an optional add-on | CR-002 §2 |
 | 2026-12-29 | "Decision pending" is the existing `quoted` stage renamed, not a new stage; the reports funnel says "Quote sent" | A lead becomes `quoted` only when its quote is sent; the funnel counts everyone who reached it | E28, CR-002 §3 |
 | 2026-12-29 | Survey approval gates **issuing** a quote, not preparing it; a changed recommendation or price needs approval again and approving rebuilds unsent drafts | What is issued is exactly what was approved | BR-S12, migration 003400 |
+| 2026-12-29 | The meeting's ₹2,000 / ₹4,000 are treated as **per fitting** (₹2,000 = the installation difference) until REDUX answers Q1; no amount is in code | User's choice; rates confirmed before prices go live | CR-002 §4.3, BR-F3 |
+| 2026-12-29 | Every city stays **switched off for Full service** until CR-002 phase 3 is approved | Phase 3 adds the assignments and job rules; before it, an approved Full service quote would become an ordinary job with nobody assigned to install | BR-F2, migration 003500 |
+| 2026-12-29 | The other package's total is stored on the quotation and fixed at issue | Customers cannot read the rate card, and a sent quote never changes | BR-F1, migration 003500 |
 
 ### Open review items (27 Sep 2026) — each fixed in the migration for its section
 

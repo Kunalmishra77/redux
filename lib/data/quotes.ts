@@ -5,9 +5,9 @@ import type { QuoteDoc, Supplier } from '@/components/features/quotes/quote-docu
 
 export const QUOTE_DOC_COLUMNS = `id, quote_no, version, status, issued_at, valid_until, subtotal, discount_pct, discount_amount, taxable_value,
   cgst, sgst, igst, total, market_total, you_save, terms_text, warranty_mechanical_days, warranty_finish_days,
-  place_of_supply_state_code, survey_id, lead_id, customer_id, supersedes_id, created_at,
+  place_of_supply_state_code, survey_id, lead_id, customer_id, supersedes_id, created_at, service_package, other_package_total,
   customer:customers(name, gstin, billing_address), property:properties(name, address),
-  lines:quotation_lines(id, unit_label, description, qty, unit_price, line_total, price_replace_eurobrass, market_price, gst_rate, hsn_sac, sort_order)`
+  lines:quotation_lines(id, kind, unit_label, description, qty, unit_price, line_total, price_replace_eurobrass, market_price, gst_rate, hsn_sac, sort_order)`
 
 export async function loadQuote(id: string) {
   const supabase = await createClient()
