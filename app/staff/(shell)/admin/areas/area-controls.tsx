@@ -57,7 +57,7 @@ export function ContractorDialog({ cities, contractor: c }: { cities: City[]; co
               <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="k-name">Name</Label><Input id="k-name" name="name" required minLength={2} defaultValue={c?.name} /></div>
               <div className="space-y-1.5"><Label htmlFor="k-phone">Mobile</Label><Input id="k-phone" name="phone" inputMode="tel" required defaultValue={c?.phone ?? '+91'} /></div>
               <div className="space-y-1.5"><Label htmlFor="k-trade">Trade</Label><Input id="k-trade" name="trade" defaultValue={c?.trade ?? 'Plumber'} /></div>
-              <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="k-payout">Usual payout per fitting (₹, optional)</Label><Input id="k-payout" name="default_payout" type="number" min={0} step="0.01" className="num" defaultValue={c?.default_payout ?? ''} /></div>
+              <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="k-payout">Usual payout per fitting, per visit (₹, optional)</Label><Input id="k-payout" name="default_payout" type="number" min={0} step="0.01" className="num" defaultValue={c?.default_payout ?? ''} /></div>
             </div>
             <fieldset>
               <legend className="mb-2 text-sm font-medium">Cities they cover</legend>

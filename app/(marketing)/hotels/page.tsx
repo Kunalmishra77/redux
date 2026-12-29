@@ -154,12 +154,12 @@ export default async function HotelsPage() {
             tone="blue"
             eyebrow="Downtime and work planning"
             title="Agreed before work begins."
-            intro="Your own maintenance team dismantles the fittings and refits them on dates agreed before work begins; REDUX collects, restores and returns them. Any civil work — walls or tiles — is handled by your onboarded panel, agreed with REDUX in advance."
+            intro="REDUX collects, restores and returns the fittings on dates agreed before work begins. Your own maintenance team dismantles and refits them, or our team does it as a Full service, available in selected areas. Any civil work — walls or tiles — is handled by your onboarded panel, agreed with REDUX in advance."
           />
           <div className="grid gap-4">
             {[
               { icon: CalendarRange, t: 'Batches around your dates', b: 'Rooms are taken out of service together, around the dates your team approves.' },
-              { icon: Wrench, t: 'Collection, factory restoration, return', b: 'Your team dismantles on agreed dates; we collect, restore and return the fittings pressure-tested and ready to refit.' },
+              { icon: Wrench, t: 'Collection, factory restoration, return', b: 'The fittings are dismantled on agreed dates, by your team or ours; we collect, restore and return them pressure-tested.' },
               { icon: ShieldCheck, t: 'Tested before it comes back', b: 'Every fitting is pressure-tested for leaks, operated and inspected for finish at the workshop before it is returned.' },
             ].map(({ icon, t, b }) => (
               <div key={t} className="flex gap-4 rounded-xl bg-white/[0.06] p-5 ring-1 ring-white/15">

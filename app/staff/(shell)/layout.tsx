@@ -15,6 +15,7 @@ const ENTITY_HREF: Record<string, (id: string) => string> = {
   discount_approvals: () => '/staff/admin/discounts',
   service_requests: () => '/staff/service-requests',
   stock_items: () => '/staff/admin/stock',
+  jobs: (id) => `/staff/jobs/${id}`,
   job_units: () => '/staff/jobs',
   integration_accounts: () => '/staff/admin/integrations',
   webhook_events: () => '/staff/admin/integrations',

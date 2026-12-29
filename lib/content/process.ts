@@ -13,7 +13,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     actions: 'Inspect for deep cracks, severe corrosion, structural damage or missing components. Determine whether replacement child parts will be required.' },
   { n: '02', image: '/site/process/process-02-receipt.jpg', title: 'Dismantling & workshop receipt',
     objective: 'Receive the fixture safely from the client at our facility.',
-    actions: 'The customer dismantles the fixture from the plumbing system and hands it over; we transport it to the workshop. Upon receipt at our workshop, we log the item, verify components against the initial assessment, and issue a job tracking ticket.' },
+    actions: 'The fixture is dismantled from the plumbing system by the customer, or by our team in selected areas; we transport it to the workshop. Upon receipt at our workshop, we log the item, verify components against the initial assessment, and issue a job tracking ticket.' },
   { n: '03', image: '/site/process/process-03-child-parts.jpg', title: 'Workshop dismantling into child parts',
     objective: 'Break down the faucet completely to treat every individual component effectively.',
     actions: 'Carefully disassemble handles, spouts, cartridges, stems, nuts and washers into individual “child parts” to prevent chemical trapping and ensure thorough surface treatment.' },

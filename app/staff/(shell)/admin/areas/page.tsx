@@ -1,23 +1,32 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { FileText, HardHat } from 'lucide-react'
-import { EmptyState, Money, PageHeader, Panel, StatusPill } from '@/components/patterns'
+import { EmptyState, formatWhen, Money, PageHeader, Panel, StatusPill } from '@/components/patterns'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
+import { PayoutDialog } from '@/components/features/jobs/visit-controls'
+import { nowMs } from '@/lib/services/clock'
+import { VISIT_KIND, type VisitKind } from '@/lib/services/installation'
 import { CityFullService, ContractorActive, ContractorDialog } from './area-controls'
 
 export const metadata: Metadata = { title: 'Full service & contractors' }
+
+type Due = { agreed: string | number; visit: { id: string; kind: VisitKind; done_at: string; contractor: { name: string }; job: { id: string; job_no: string } } }
 
 // CR-002 phase 2 (D36). Full service can be sold in a city only when it is switched on here AND an
 // active contractor covers it (BR-F2). Contractor payouts are the Super Admin's alone (BR-F5).
 export default async function AreasPage() {
   await requireRole(['super_admin'])
   const supabase = await createClient()
-  const [{ data: overview, error }, { data: people }] = await Promise.all([
+  const [{ data: overview, error }, { data: people }, { data: unpaid }] = await Promise.all([
     supabase.rpc('area_service_overview'),
     supabase.from('contractors').select('id, name, phone, trade, is_active, default_payout, document_path, notes, cities:contractor_cities(city_id)').order('name'),
+    supabase.from('contractor_payouts').select('agreed, visit:contractor_assignments!inner(id, kind, status, done_at, contractor:contractors(name), job:jobs(id, job_no))').is('paid_on', null).eq('visit.status', 'done'),
   ])
   if (error) throw error
   const areas = (overview ?? []) as { city_id: string; name: string; full_service_enabled: boolean; active_contractors: number; won_customers: number }[]
+  const due = ((unpaid ?? []) as unknown as Due[]).sort((a, b) => a.visit.done_at.localeCompare(b.visit.done_at))
+  const today = new Date(nowMs()).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
   const cities = areas.map((a) => ({ id: a.city_id, name: a.name }))
   const cityName = new Map(cities.map((c) => [c.id, c.name]))
   const contractors = (people ?? []).map(({ cities: links, ...p }) => ({ ...p, cityIds: links.map((l) => l.city_id) }))
@@ -62,7 +71,7 @@ export default async function AreasPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-line bg-surface text-left">
-                  {['Contractor', 'Cities', 'Usual payout per fitting', 'ID / agreement', 'Active', ''].map((h) => <th key={h} className="eyebrow px-4 py-3 text-muted-ink">{h}</th>)}
+                  {['Contractor', 'Cities', 'Usual payout per fitting, per visit', 'ID / agreement', 'Active', ''].map((h) => <th key={h} className="eyebrow px-4 py-3 text-muted-ink">{h}</th>)}
                 </tr></thead>
                 <tbody>
                   {contractors.map((c) => {
@@ -81,6 +90,21 @@ export default async function AreasPage() {
                 </tbody>
               </table>
             </div>
+          )}
+        </Panel>
+
+        <Panel title="Payouts due" bodyClassName="p-0">
+          {due.length === 0 ? <p className="px-5 py-4 text-sm text-muted-ink">Nothing is owed. A visit appears here once it is recorded as done and has not been paid.</p> : (
+            <ul>
+              {due.map((d) => (
+                <li key={d.visit.id} className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3 text-sm last:border-0">
+                  <div className="mr-auto"><p className="font-medium text-ink">{d.visit.contractor.name} · {VISIT_KIND[d.visit.kind]}</p>
+                    <p className="text-xs text-muted-ink"><Link href={`/staff/jobs/${d.visit.job.id}`} className="num font-medium text-redux-blue hover:underline">{d.visit.job.job_no}</Link> · done {formatWhen(d.visit.done_at, false)}</p></div>
+                  <Money value={d.agreed} className="font-semibold text-ink" />
+                  <PayoutDialog jobId={d.visit.job.id} id={d.visit.id} contractor={d.visit.contractor.name} agreed={String(d.agreed)} paidOn={null} reference={null} today={today} />
+                </li>
+              ))}
+            </ul>
           )}
         </Panel>
       </div>

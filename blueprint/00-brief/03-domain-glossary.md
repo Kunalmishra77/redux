@@ -88,6 +88,7 @@ Permission detail: `../02-product/01-roles-permissions.md`.
 | **Basic** | *(CR-002)* A quotation for restoration only. The customer's team removes and refits the fittings | `quotations.service_package = 'basic'` |
 | **Full service** | *(CR-002)* Restoration plus dismantling and installation by a REDUX contractor, only in cities opened for it | `quotations.service_package = 'full'` |
 | **Contractor** | *(CR-002)* The local plumber or installer who dismantles and installs for REDUX. Not staff: no login | `contractors` |
+| **Contractor visit** | *(CR-002)* One planned trip by a contractor to dismantle or to install in one or more rooms of a Full service job, with an agreed payout | `contractor_assignments`, `contractor_payouts` |
 | **Referral** | One account introducing another. Separate from the lead's source | `referrals` |
 | **Reward** | What a referrer earns — credit or an **extra fit** (a free fitting) — kept in a ledger | `rewards` |
 | **Offer** | A time-boxed commercial benefit used in outreach | `offers` |

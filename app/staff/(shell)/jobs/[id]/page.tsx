@@ -5,11 +5,14 @@ import { ArrowLeft, ArrowRight, Ban, ClipboardCheck, FileText, LayoutGrid, Shiel
 import { Button } from '@/components/ui/button'
 import { formatWhen, JOB_STAGES, Money, Panel, StageTracker, StatusPill, Timeline, type TimelineItem } from '@/components/patterns'
 import { RoomBoard } from '@/components/features/jobs/room-board'
+import { ContractorVisits } from '@/components/features/jobs/contractor-visits'
 import { UnitActions } from '@/components/features/jobs/unit-actions'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { BLOCK_REASONS, JOB_STATUS, UNIT_STATUS } from '@/lib/constants/statuses'
 import { loadJob, unitNoun } from '@/lib/data/jobs'
+import { loadVisits } from '@/lib/data/visits'
+import { nowMs } from '@/lib/services/clock'
 
 export const metadata: Metadata = { title: 'Job' }
 
@@ -38,6 +41,8 @@ export default async function JobPage({ params }: PageProps<'/staff/jobs/[id]'>)
   const noun = unitNoun(job.customer?.type)
   const isAdmin = user.role === 'super_admin'
   const canHandover = isAdmin || (user.role === 'surveyor' && job.quote?.survey?.surveyor_id === user.id)
+  const visits = job.quote?.service_package === 'full' ? await loadVisits(job, job.property?.city_id ?? null, isAdmin) : null
+  const today = new Date(nowMs()).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
   const st = JOB_STATUS[job.status]!
   const back = rooms.filter((r) => r.status === 'back_in_service').length
   // the job's window: its own dates, else the span of its batches
@@ -73,12 +78,13 @@ export default async function JobPage({ params }: PageProps<'/staff/jobs/[id]'>)
           <p className="mt-1 text-sm text-muted-ink">{job.customer?.name}{place}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {visits && <StatusPill tone="neutral">Full service</StatusPill>}
           <StatusPill tone={st.tone}>{st.label}</StatusPill>
           <Button variant="outline" asChild><Link href={`/staff/jobs/${id}/board`}><LayoutGrid aria-hidden /> {noun} board</Link></Button>
           {job.quotation_id
             ? <Button variant="outline" asChild><Link href={`/staff/quotes/${job.quotation_id}`}><FileText aria-hidden /> {job.quote?.quote_no} v{job.quote?.version}</Link></Button>
             : demo && <Button variant="outline" asChild><Link href={`/staff/demos/${demo.id}`}><FileText aria-hidden /> Demo {demo.demo_no}</Link></Button>}
-          {canHandover && rooms.some((r) => r.current_stage === 'refit_test' && r.status !== 'blocked') && <Button asChild><Link href={`/staff/jobs/${id}/handover`}><ClipboardCheck aria-hidden /> Handover</Link></Button>}
+          {canHandover && rooms.some((r) => r.current_stage === 'refit_test' && r.status !== 'blocked' && !visits?.needs.get(r.id)?.waiting_for) && <Button asChild><Link href={`/staff/jobs/${id}/handover`}><ClipboardCheck aria-hidden /> Handover</Link></Button>}
         </div>
       </div>
 
@@ -107,6 +113,7 @@ export default async function JobPage({ params }: PageProps<'/staff/jobs/[id]'>)
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-6">
+          {visits && <ContractorVisits jobId={id} noun={noun} rooms={rooms} data={visits} today={today} canRecord={canHandover} />}
           {groups.map((g) => (
             <Panel key={g.key} title={g.name} action={g.dates && <span className="text-xs text-muted-ink">{g.dates}</span>} bodyClassName="p-0">
               <table className="w-full text-sm">
@@ -123,7 +130,7 @@ export default async function JobPage({ params }: PageProps<'/staff/jobs/[id]'>)
                         <td className="hidden px-4 py-3 text-xs text-muted-ink md:table-cell">
                           {r.back_in_service_at ? `Back ${formatWhen(r.back_in_service_at)}` : r.downtime_from ? `Out since ${formatWhen(r.downtime_from)}` : r.planned_downtime_hours ? `${Number(r.planned_downtime_hours)}h planned` : ''}
                         </td>
-                        <td className="px-4 py-3"><UnitActions jobId={id} unitId={r.id} label={r.label} stage={r.current_stage as never} status={r.status} isAdmin={isAdmin} canHandover={canHandover} /></td>
+                        <td className="px-4 py-3"><UnitActions jobId={id} unitId={r.id} label={r.label} stage={r.current_stage as never} status={r.status} isAdmin={isAdmin} canHandover={canHandover} waitingFor={visits?.needs.get(r.id)?.waiting_for ?? null} /></td>
                       </tr>
                     )
                   })}

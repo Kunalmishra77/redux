@@ -339,7 +339,19 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"contractor_cities": {
+                },"contractor_assignments": {
+Row: { "id": string,"job_id": string,"contractor_id": string,"kind": string,"planned_date": string,"status": string,"note": string | null,"done_at": string | null,"done_by": string | null,"cancel_reason": string | null,"created_by": string | null,"created_at": string,"updated_at": string }
+ComputedFields: never
+Insert: { "id"?: string,"job_id": string,"contractor_id": string,"kind": string,"planned_date": string,"status"?: string,"note"?: string | null,"done_at"?: string | null,"done_by"?: string | null,"cancel_reason"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string }
+Update: { "id"?: string,"job_id"?: string,"contractor_id"?: string,"kind"?: string,"planned_date"?: string,"status"?: string,"note"?: string | null,"done_at"?: string | null,"done_by"?: string | null,"cancel_reason"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string }
+Relationships: [{ foreignKeyName: "contractor_assignments_job_id_fkey"; columns: ["job_id"]; isOneToOne: false; referencedRelation: "jobs"; referencedColumns: ["id"] },{ foreignKeyName: "contractor_assignments_contractor_id_fkey"; columns: ["contractor_id"]; isOneToOne: false; referencedRelation: "contractors"; referencedColumns: ["id"] }]
+},"contractor_assignment_units": {
+Row: { "assignment_id": string,"job_unit_id": string }
+ComputedFields: never
+Insert: { "assignment_id": string,"job_unit_id": string }
+Update: { "assignment_id"?: string,"job_unit_id"?: string }
+Relationships: [{ foreignKeyName: "contractor_assignment_units_assignment_id_fkey"; columns: ["assignment_id"]; isOneToOne: false; referencedRelation: "contractor_assignments"; referencedColumns: ["id"] },{ foreignKeyName: "contractor_assignment_units_job_unit_id_fkey"; columns: ["job_unit_id"]; isOneToOne: false; referencedRelation: "job_units"; referencedColumns: ["id"] }]
+},"contractor_cities": {
                   Row: {
                     "city_id": string,"contractor_id": string
                   }
@@ -365,7 +377,13 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"contractors": {
+                },"contractor_payouts": {
+Row: { "assignment_id": string,"agreed": number,"paid_on": string | null,"reference": string | null,"updated_at": string }
+ComputedFields: never
+Insert: { "assignment_id": string,"agreed": number,"paid_on"?: string | null,"reference"?: string | null,"updated_at"?: string }
+Update: { "assignment_id"?: string,"agreed"?: number,"paid_on"?: string | null,"reference"?: string | null,"updated_at"?: string }
+Relationships: [{ foreignKeyName: "contractor_payouts_assignment_id_fkey"; columns: ["assignment_id"]; isOneToOne: true; referencedRelation: "contractor_assignments"; referencedColumns: ["id"] }]
+},"contractors": {
                   Row: {
                     "created_at": string,"created_by": string | null,"default_payout": number | null,"document_path": string | null,"id": string,"is_active": boolean,"name": string,"notes": string | null,"phone": string,"trade": string,"updated_at": string
                   }
@@ -3064,6 +3082,20 @@ isOneToOne: false
 "decide_discount":
 { Args: { "p_approval": string,"p_approve": boolean,"p_note"?: string }; Returns: undefined
                            },
+"cancel_assignment":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined },
+"complete_assignment":
+{ Args: { "p_at"?: string,"p_id": string }; Returns: undefined },
+"job_contractor_visits":
+{ Args: { "p_job": string }; Returns: { "cancel_reason": string,"contractor": string,"done_at": string,"id": string,"kind": string,"note": string,"phone": string,"planned_date": string,"status": string,"unit_ids": (string)[] }[] },
+"job_installation_margin":
+{ Args: { "p_job": string }; Returns: { "agreed": number,"charged": number,"margin": number,"paid": number }[] },
+"job_visit_needs":
+{ Args: { "p_job": string }; Returns: { "job_unit_id": string,"plan_dismantle": boolean,"plan_install": boolean,"waiting_for": string }[] },
+"save_assignment":
+{ Args: { "p": Json }; Returns: string },
+"save_payout":
+{ Args: { "p_agreed": number,"p_id": string,"p_paid_on"?: string,"p_reference"?: string }; Returns: undefined },
 "decide_survey":
 { Args: { "p_approve": boolean,"p_note"?: string,"p_survey": string }; Returns: undefined
                            },

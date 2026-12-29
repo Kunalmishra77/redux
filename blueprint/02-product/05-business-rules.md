@@ -138,6 +138,7 @@ Thresholds, lists and amounts below are **seeds** for admin-editable tables or `
 | BR-F1 | A quotation is **Basic** (restoration only) or **Full service** (plus dismantling and installation), never both. The package changes only on a draft; after sending, a change is a **new version**. The restoration prices are the same in either | Change the package of a sent quote → rejected; switch a draft both ways → restoration lines unchanged |
 | BR-F2 | Full service can be sold only in a city that is **switched on and has an active contractor**. Checked when the package is chosen and again when the quote is issued; quotes already sent are not affected | Deactivate the last contractor, issue a Full service draft → rejected |
 | BR-F3 | Installation prices come from the **quotation's own rate card version**, per fitting being worked on. A missing price stops Full service and names the fitting; it is never treated as ₹0 | Rate card without a price for one type → rejected, quote unchanged |
+| BR-F4 | On a **Full service** job a room cannot be collected before its contractor's **dismantling** is recorded as done, nor handed over before its **installation** is. An installation counts only since the fittings last came back. Downtime starts when dismantling was done. Basic and demo jobs are not affected | Collect without dismantling → rejected; rework after installing → handover rejected until installed again |
 | BR-F5 | Contractors and their **payouts are visible to the Super Admin only** | Surveyor or care executive reads contractors → no rows |
 
 ### Demos

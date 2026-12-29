@@ -31,3 +31,14 @@ export function installationTotal(fittings: { fittingTypeId: string; recommended
   }
   return `${paise / 100n}.${(paise % 100n).toString().padStart(2, '0')}`
 }
+
+// CR-002 phase 3 — contractor visits (BR-F4)
+export type VisitKind = 'dismantle' | 'install'
+export const VISIT_KIND: Record<VisitKind, string> = { dismantle: 'Dismantling', install: 'Installation' }
+
+/** A contractor's usual payout is per fitting, per visit. Null when none is on record: nothing is guessed. */
+export function suggestedPayout(perFitting: string | null, fittings: number): string | null {
+  if (perFitting === null || fittings <= 0) return null
+  const paise = toPaise(perFitting) * BigInt(fittings)
+  return `${paise / 100n}.${(paise % 100n).toString().padStart(2, '0')}`
+}

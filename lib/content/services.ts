@@ -69,7 +69,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
       },
       {
         title: 'Done at the factory',
-        body: 'Finish restoration happens at the Eurobrass facility, not on site. Your team dismantles the fittings on agreed dates; we restore them and return them ready to refit.',
+        body: 'Finish restoration happens at the Eurobrass facility, not on site. The fittings are dismantled on agreed dates, by your team or, in selected areas, by ours; we restore them and return them ready to refit.',
       },
     ],
     checks: [

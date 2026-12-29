@@ -11,13 +11,21 @@ import { loadJob, unitNoun } from '@/lib/data/jobs'
 export const metadata: Metadata = { title: 'Job progress' }
 
 const EXPLAIN: Record<string, string> = {
-  dates_confirmed: 'Dates are agreed. Our team will remove the fittings on the first day.',
-  removal_pickup: 'Fittings removed and on their way to the Eurobrass factory.',
+  dates_confirmed: 'Your team removes the fittings on the agreed date, and we collect them.',
+  removal_pickup: 'Dismantled by your team and on their way to the Eurobrass factory.',
   at_eurobrass: 'At the Eurobrass factory — stripping, re-plating and new cartridges.',
   quality_check: 'Every fitting is checked for finish and flow before it comes back.',
-  refit_test: 'Back on your walls and pressure-tested.',
+  refit_test: 'Restored, pressure-tested and back with you, ready for your team to refit.',
   handover: 'Signed off with you. Room back in service.',
   warranty_active: 'Done — your warranty cards are active.',
+}
+
+// Full service: REDUX's contractor removes and installs (CR-002 §4.5)
+const EXPLAIN_FULL: Record<string, string> = {
+  ...EXPLAIN,
+  dates_confirmed: 'Our team removes the fittings on the agreed date.',
+  removal_pickup: 'Dismantled by our team and on their way to the Eurobrass factory.',
+  refit_test: 'Restored, pressure-tested and back with you. Our team installs them next.',
 }
 
 // D3s — the same seven stages and the same room board the REDUX team sees.
@@ -41,7 +49,7 @@ export default async function PortalJob({ params }: PageProps<'/portal/jobs/[id]
       <section className="rounded-xl border border-line bg-white p-5 shadow-card">
         <StageTracker current={job.current_stage} />
         <p className="mt-5 text-base font-semibold text-ink">Step {at + 1} of 7 · {JOB_STAGES[at]?.label}</p>
-        <p className="text-sm text-muted-ink">{EXPLAIN[job.current_stage]}</p>
+        <p className="text-sm text-muted-ink">{(job.quote?.service_package === 'full' ? EXPLAIN_FULL : EXPLAIN)[job.current_stage]}</p>
       </section>
       {batches.length > 0 && (
         <section className="grid gap-3 sm:grid-cols-2">

@@ -115,6 +115,9 @@ between them live.
 4. **Handover** → the three checks (no leaks, operates smoothly, finish as promised) → sign off →
    **warranty cards** are generated from the quotation's terms.
 5. For a richer job, open **J-2026-0090 · The Grand Orchid** (seeded): blocked room, delay alert, timeline.
+6. *Full service job:* **Contractor visits** on the job → **Plan a visit** (dismantling, rooms, contractor, date,
+   payout) → **Mark done** → only now can the room be collected. After "Returned for refit", plan and record
+   the **installation** the same way; handover waits for it. Payouts and margin show for Vikram only.
 
 ### Act 7 — Money (4 min) · *Vikram → Invoices, then the customer*
 1. **Invoices**: the finished job waits under "Finished jobs waiting for an invoice" → **Raise invoice**

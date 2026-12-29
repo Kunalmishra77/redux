@@ -30,7 +30,7 @@ export default function TermsPage() {
       crumb="Terms"
       title="Terms of Service"
       intro="The terms on which REDUX assesses, quotes for and restores bathroom fittings."
-      updated="September 2026"
+      updated="December 2026"
       toc={TOC}
     >
       <h2 id="about">About these terms</h2>
@@ -65,6 +65,11 @@ export default function TermsPage() {
       <h2 id="work">Carrying out the work</h2>
       <ul>
         <li>Work dates, room availability, access and downtime are agreed with you before work begins.</li>
+        <li>
+          Your quotation states its service package. Under Basic, you arrange removing the fittings and installing them
+          back. Under Full service, available in selected areas, REDUX arranges both through its contractors, at the
+          charge shown in the quotation.
+        </li>
         <li>
           Any civil work — walls or tiles — is carried out by your own maintenance panel, as agreed with REDUX in advance.
           Delays caused while a unit waits on such work are not counted against REDUX&apos;s schedule.

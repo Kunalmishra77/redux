@@ -381,6 +381,9 @@ blueprint that silently stops matching the code is worse than no blueprint.
 | 2026-12-29 | The meeting's ₹2,000 / ₹4,000 are treated as **per fitting** (₹2,000 = the installation difference) until REDUX answers Q1; no amount is in code | User's choice; rates confirmed before prices go live | CR-002 §4.3, BR-F3 |
 | 2026-12-29 | Every city stays **switched off for Full service** until CR-002 phase 3 is approved | Phase 3 adds the assignments and job rules; before it, an approved Full service quote would become an ordinary job with nobody assigned to install | BR-F2, migration 003500 |
 | 2026-12-29 | The other package's total is stored on the quotation and fixed at issue | Customers cannot read the rate card, and a sent quote never changes | BR-F1, migration 003500 |
+| 2026-12-29 | BR-F4 is a trigger on `job_units`, and payouts are a table of their own | The stage and handover functions stay as they are for Basic and demo jobs; BR-F5 becomes a row policy | migration 003600 |
+| 2026-12-29 | A contractor's usual payout is **per fitting, per visit** (dismantling and installation are paid separately); it only pre-fills the agreed amount | The design said "per fitting" and did not say whether it covers both visits | CR-002 §4.4 |
+| 2026-12-29 | Only the Super Admin plans, changes and cancels visits; the job's surveyor can record one as done | Planning sets a payout (BR-F5); the surveyor is the one on site | BR-F4, F5 |
 
 ### Open review items (27 Sep 2026) — each fixed in the migration for its section
 

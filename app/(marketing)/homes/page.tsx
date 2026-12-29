@@ -64,7 +64,7 @@ export default async function HomesPage() {
             steps={[
               { title: 'Free assessment at home', body: 'We look at each fitting, photograph it from four angles and note what can be restored.' },
               { title: 'A written scope', body: 'Three prices per fitting — restore, replace with Eurobrass, or replace at market. You choose, fitting by fitting.' },
-              { title: 'Restored and returned', body: 'Your plumber dismantles the fittings on a date that suits you; we collect them, restore them at the workshop and return them pressure-tested and ready to refit.' },
+              { title: 'Restored and returned', body: 'Your plumber dismantles and refits the fittings, or our team does it for you in selected areas. We collect them on a date that suits you, restore them at the workshop and return them pressure-tested.' },
             ]}
           />
         </div>

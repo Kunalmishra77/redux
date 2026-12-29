@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { JOB_STAGES } from '@/components/patterns'
+import { VISIT_KIND, type VisitKind } from '@/lib/services/installation'
 import { BLOCK_REASONS } from '@/lib/constants/statuses'
 import { blockUnitAction, moveStageAction, unblockUnitAction } from '@/lib/actions/jobs'
 import type { Result } from '@/lib/result'
@@ -19,9 +20,10 @@ import type { Result } from '@/lib/result'
 type Stage = (typeof JOB_STAGES)[number]['key']
 
 // B23 per-room controls. Stages go forward one at a time; back needs a reason (BR-J1). Handover and
-// warranty come only from the handover checks (D11-07).
-export function UnitActions({ jobId, unitId, label, stage, status, isAdmin, canHandover }: {
-  jobId: string; unitId: string; label: string; stage: Stage; status: string; isAdmin: boolean; canHandover: boolean
+// warranty come only from the handover checks (D11-07). On a Full service job a room can be waiting for
+// the contractor (BR-F4); the step it blocks is then named instead of offered.
+export function UnitActions({ jobId, unitId, label, stage, status, isAdmin, canHandover, waitingFor = null }: {
+  jobId: string; unitId: string; label: string; stage: Stage; status: string; isAdmin: boolean; canHandover: boolean; waitingFor?: VisitKind | null
 }) {
   const router = useRouter()
   const [pending, start] = useTransition()
@@ -42,6 +44,8 @@ export function UnitActions({ jobId, unitId, label, stage, status, isAdmin, canH
     <div className="flex items-center justify-end gap-1.5">
       {status === 'blocked' ? (
         (isAdmin || canHandover) && <Button size="xs" variant="outline" disabled={pending} onClick={() => run(() => unblockUnitAction(jobId, unitId), `Room ${label} unblocked — the clock runs again`)}><Unlock aria-hidden /> Unblock</Button>
+      ) : waitingFor ? (
+        <span className="text-xs text-warning">{VISIT_KIND[waitingFor]} not done yet</span>
       ) : stage === 'refit_test' ? (
         canHandover && <Button size="xs" asChild><Link href={`/staff/jobs/${jobId}/handover?unit=${unitId}`}><ClipboardCheck aria-hidden /> Handover</Link></Button>
       ) : (

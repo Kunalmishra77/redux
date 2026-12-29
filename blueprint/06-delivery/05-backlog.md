@@ -397,3 +397,8 @@ Pipeline label with quote age and expiry; Super Admin approval before a quotatio
 ## E29 · Service packages, areas & contractors · CR-002 phase 2 · **D36 (first half)**
 Basic or Full service per quotation, installation prices on the rate card, cities opened one by one,
 contractor records (BR-F1, F2, F3, F5). Assignments, job gates and payouts are phase 3.
+
+
+## E30 · Contractor visits & payouts · CR-002 phase 3 · **D36 (second half)**
+Dismantling and installation visits per room, job rules (BR-F4), payouts and margin for the Super Admin
+(BR-F5), overdue alert (TN26), customer and website wording by package.
