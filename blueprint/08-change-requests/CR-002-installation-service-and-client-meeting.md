@@ -1,6 +1,6 @@
 # CR-002 — Full service (dismantle + install) and client meeting changes
 
-**Status:** Approved 29 Dec 2026. Phase 1 in progress.
+**Status:** Approved 29 Dec 2026. Phase 1 live on staging and the demo, awaiting approval to start phase 2.
 **Raised:** 29 Dec 2026, from the client strategy meeting notes
 **Scope:** new work beyond D1–D33. Built phase by phase; each phase is shown on staging and approved
 before the next starts, as in CR-001.

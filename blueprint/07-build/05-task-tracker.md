@@ -710,4 +710,12 @@ Append one line per working session. This is how the next session (or the next p
             until the quote is sent, pipeline "Decision pending" with quote age, surveyor app shows
             approved / sent back with the note (local schema v2, outbox kept). Test 08 no longer counts
             the demo data's own expired quotes.
+2026-12-29  CR-002 PHASE 1 RELEASED to staging and the demo; waiting for the user's approval before
+            phase 2. pgTAP 30/30 files on staging, CI green, golden path complete in a real browser
+            (98112 04655: issue refused, survey approved, issued ... paid, 15 WhatsApps, won). CI: Supabase
+            CLI 3 renamed [inbucket] to [local_smtp] and ships a broken function in `extensions`; CLI
+            pinned to 3.8.0, lint scoped to `public` (all our functions). Fixed on the way: the payment
+            receipt closed itself because the refresh removed the Pay button. The first run reused the
+            October B2B test customer (98112 04640, Riverstone Suites), which is now won and paid; the
+            script now refuses a used number. Not checked: the surveyor app on a device.
 ```
