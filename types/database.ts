@@ -339,19 +339,71 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"contractor_assignment_units": {
+                  Row: {
+                    "assignment_id": string,"job_unit_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assignment_id": string,"job_unit_id": string
+                  }
+                  Update: {
+                    "assignment_id"?: string,"job_unit_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contractor_assignment_units_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "contractor_assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contractor_assignment_units_job_unit_id_fkey"
+      columns: ["job_unit_id"]
+isOneToOne: false
+      referencedRelation: "job_units"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contractor_assignment_units_job_unit_id_fkey"
+      columns: ["job_unit_id"]
+isOneToOne: false
+      referencedRelation: "v_delayed_units"
+      referencedColumns: ["job_unit_id"]
+    }
+                  ]
                 },"contractor_assignments": {
-Row: { "id": string,"job_id": string,"contractor_id": string,"kind": string,"planned_date": string,"status": string,"note": string | null,"done_at": string | null,"done_by": string | null,"cancel_reason": string | null,"created_by": string | null,"created_at": string,"updated_at": string }
-ComputedFields: never
-Insert: { "id"?: string,"job_id": string,"contractor_id": string,"kind": string,"planned_date": string,"status"?: string,"note"?: string | null,"done_at"?: string | null,"done_by"?: string | null,"cancel_reason"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string }
-Update: { "id"?: string,"job_id"?: string,"contractor_id"?: string,"kind"?: string,"planned_date"?: string,"status"?: string,"note"?: string | null,"done_at"?: string | null,"done_by"?: string | null,"cancel_reason"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string }
-Relationships: [{ foreignKeyName: "contractor_assignments_job_id_fkey"; columns: ["job_id"]; isOneToOne: false; referencedRelation: "jobs"; referencedColumns: ["id"] },{ foreignKeyName: "contractor_assignments_contractor_id_fkey"; columns: ["contractor_id"]; isOneToOne: false; referencedRelation: "contractors"; referencedColumns: ["id"] }]
-},"contractor_assignment_units": {
-Row: { "assignment_id": string,"job_unit_id": string }
-ComputedFields: never
-Insert: { "assignment_id": string,"job_unit_id": string }
-Update: { "assignment_id"?: string,"job_unit_id"?: string }
-Relationships: [{ foreignKeyName: "contractor_assignment_units_assignment_id_fkey"; columns: ["assignment_id"]; isOneToOne: false; referencedRelation: "contractor_assignments"; referencedColumns: ["id"] },{ foreignKeyName: "contractor_assignment_units_job_unit_id_fkey"; columns: ["job_unit_id"]; isOneToOne: false; referencedRelation: "job_units"; referencedColumns: ["id"] }]
-},"contractor_cities": {
+                  Row: {
+                    "cancel_reason": string | null,"contractor_id": string,"created_at": string,"created_by": string | null,"done_at": string | null,"done_by": string | null,"id": string,"job_id": string,"kind": string,"note": string | null,"planned_date": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_reason"?: string | null,"contractor_id": string,"created_at"?: string,"created_by"?: string | null,"done_at"?: string | null,"done_by"?: string | null,"id"?: string,"job_id": string,"kind": string,"note"?: string | null,"planned_date": string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "cancel_reason"?: string | null,"contractor_id"?: string,"created_at"?: string,"created_by"?: string | null,"done_at"?: string | null,"done_by"?: string | null,"id"?: string,"job_id"?: string,"kind"?: string,"note"?: string | null,"planned_date"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contractor_assignments_contractor_id_fkey"
+      columns: ["contractor_id"]
+isOneToOne: false
+      referencedRelation: "contractors"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contractor_assignments_job_id_fkey"
+      columns: ["job_id"]
+isOneToOne: false
+      referencedRelation: "jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contractor_assignments_job_id_fkey"
+      columns: ["job_id"]
+isOneToOne: false
+      referencedRelation: "v_invoices_due"
+      referencedColumns: ["job_id"]
+    }
+                  ]
+                },"contractor_cities": {
                   Row: {
                     "city_id": string,"contractor_id": string
                   }
@@ -378,12 +430,26 @@ isOneToOne: false
     }
                   ]
                 },"contractor_payouts": {
-Row: { "assignment_id": string,"agreed": number,"paid_on": string | null,"reference": string | null,"updated_at": string }
-ComputedFields: never
-Insert: { "assignment_id": string,"agreed": number,"paid_on"?: string | null,"reference"?: string | null,"updated_at"?: string }
-Update: { "assignment_id"?: string,"agreed"?: number,"paid_on"?: string | null,"reference"?: string | null,"updated_at"?: string }
-Relationships: [{ foreignKeyName: "contractor_payouts_assignment_id_fkey"; columns: ["assignment_id"]; isOneToOne: true; referencedRelation: "contractor_assignments"; referencedColumns: ["id"] }]
-},"contractors": {
+                  Row: {
+                    "agreed": number,"assignment_id": string,"paid_on": string | null,"reference": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "agreed": number,"assignment_id": string,"paid_on"?: string | null,"reference"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "agreed"?: number,"assignment_id"?: string,"paid_on"?: string | null,"reference"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contractor_payouts_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: true
+      referencedRelation: "contractor_assignments"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"contractors": {
                   Row: {
                     "created_at": string,"created_by": string | null,"default_payout": number | null,"document_path": string | null,"id": string,"is_active": boolean,"name": string,"notes": string | null,"phone": string,"trade": string,"updated_at": string
                   }
@@ -3043,6 +3109,9 @@ isOneToOne: false
 "can_work_account":
 { Args: { "p_customer": string }; Returns: boolean
                            },
+"cancel_assignment":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
+                           },
 "cancel_invoice":
 { Args: { "p_invoice": string,"p_reason": string }; Returns: string
                            },
@@ -3051,6 +3120,9 @@ isOneToOne: false
                            },
 "close_demo":
 { Args: { "p_demo": string,"p_note": string,"p_outcome": string }; Returns: undefined
+                           },
+"complete_assignment":
+{ Args: { "p_at"?: string,"p_id": string }; Returns: undefined
                            },
 "create_dsr_request":
 { Args: { "p_customer": string,"p_details": string,"p_phone": string,"p_type": Database["public"]['Enums']["dsr_type"] }; Returns: string
@@ -3082,20 +3154,6 @@ isOneToOne: false
 "decide_discount":
 { Args: { "p_approval": string,"p_approve": boolean,"p_note"?: string }; Returns: undefined
                            },
-"cancel_assignment":
-{ Args: { "p_id": string,"p_reason": string }; Returns: undefined },
-"complete_assignment":
-{ Args: { "p_at"?: string,"p_id": string }; Returns: undefined },
-"job_contractor_visits":
-{ Args: { "p_job": string }; Returns: { "cancel_reason": string,"contractor": string,"done_at": string,"id": string,"kind": string,"note": string,"phone": string,"planned_date": string,"status": string,"unit_ids": (string)[] }[] },
-"job_installation_margin":
-{ Args: { "p_job": string }; Returns: { "agreed": number,"charged": number,"margin": number,"paid": number }[] },
-"job_visit_needs":
-{ Args: { "p_job": string }; Returns: { "job_unit_id": string,"plan_dismantle": boolean,"plan_install": boolean,"waiting_for": string }[] },
-"save_assignment":
-{ Args: { "p": Json }; Returns: string },
-"save_payout":
-{ Args: { "p_agreed": number,"p_id": string,"p_paid_on"?: string,"p_reference"?: string }; Returns: undefined },
 "decide_survey":
 { Args: { "p_approve": boolean,"p_note"?: string,"p_survey": string }; Returns: undefined
                            },
@@ -3162,6 +3220,9 @@ isOneToOne: false
 "is_account_admin":
 { Args: { "p_customer": string }; Returns: boolean
                            },
+"is_full_service_job":
+{ Args: { "p_job": string }; Returns: boolean
+                           },
 "is_my_survey_lead":
 { Args: { "p_lead_id": string }; Returns: boolean
                            },
@@ -3173,6 +3234,21 @@ isOneToOne: false
                            },
 "issue_invoice":
 { Args: { "p_invoice": string }; Returns: string
+                           },
+"job_contractor_visits":
+{ Args: { "p_job": string }; Returns: {
+              "cancel_reason": string,"contractor": string,"done_at": string,"id": string,"kind": string,"note": string,"phone": string,"planned_date": string,"status": string,"unit_ids": (string)[]
+            }[]
+                           },
+"job_installation_margin":
+{ Args: { "p_job": string }; Returns: {
+              "agreed": number,"charged": number,"margin": number,"paid": number
+            }[]
+                           },
+"job_visit_needs":
+{ Args: { "p_job": string }; Returns: {
+              "job_unit_id": string,"plan_dismantle": boolean,"plan_install": boolean,"waiting_for": string
+            }[]
                            },
 "launch_campaign":
 { Args: { "p_campaign": string }; Returns: Json
@@ -3358,8 +3434,14 @@ isOneToOne: false
 "rollup_job":
 { Args: { "p_job": string }; Returns: undefined
                            },
+"save_assignment":
+{ Args: { "p": Json }; Returns: string
+                           },
 "save_contractor":
 { Args: { "p": Json }; Returns: string
+                           },
+"save_payout":
+{ Args: { "p_agreed": number,"p_id": string,"p_paid_on"?: string,"p_reference"?: string }; Returns: undefined
                            },
 "schedule_demo":
 { Args: { "p_date": string,"p_demo": string }; Returns: string
@@ -3399,6 +3481,8 @@ isOneToOne: false
                            },
 "stage_words":
 { Args: { "p": Database["public"]['Enums']["job_stage"] }; Returns: string
+                           } |
+{ Args: { "p": Database["public"]['Enums']["job_stage"],"p_package": string }; Returns: string
                            },
 "start_self_assessment":
 { Args: { "p_lead": string,"p_mode"?: string }; Returns: string
@@ -3432,6 +3516,9 @@ isOneToOne: false
                            },
 "unit_noun":
 { Args: { "p_customer": string }; Returns: string
+                           },
+"unit_visit_done":
+{ Args: { "p_kind": string,"p_unit": string }; Returns: boolean
                            },
 "update_account_requirements":
 { Args: { "p": Json,"p_customer": string }; Returns: undefined

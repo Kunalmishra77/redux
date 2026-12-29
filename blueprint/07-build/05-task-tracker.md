@@ -734,4 +734,10 @@ Append one line per working session. This is how the next session (or the next p
             quotation in the customer portal showed "—" for REDUX's name, address and GSTIN since the
             portal was built (RLS keeps `settings` to staff; loadSupplier now reads its three keys on the
             server). Contractor PDF upload (3 MB) checked. Not checked: the surveyor app on a device.
+2026-12-29  CR-002 PHASE 3 (E30, D36 second half) RELEASED to staging and the demo; not yet approved.
+            Migration 003600, types regenerated, every pgTAP file passes on staging. On the demo every staff
+            menu page opens; the visits panel, "Payouts due" and the new website and terms copy show.
+            NOT yet run in a browser: planning a visit, marking it done, the refused collection and handover,
+            payouts and margin, and the portal wording (needs a new Full service test order). The demo
+            contractor's payout is still 1,200; it now means per fitting PER VISIT, so 600 matches the old total.
 ```

@@ -36,3 +36,4 @@
 - [x] **3. Payouts due** on the contractors page.
 - [x] **4. Words** — customer portal, WhatsApp stage words, website copy and terms.
 - [ ] **5. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.
+  Done 29 Dec 2026: everything except the full browser flow on a new Full service order (adds demo data; ask first).
