@@ -721,4 +721,14 @@ Append one line per working session. This is how the next session (or the next p
             receipt closed itself because the refresh removed the Pay button. The first run reused the
             October B2B test customer (98112 04640, Riverstone Suites), which is now won and paid; the
             script now refuses a used number. Not checked: the surveyor app on a device.
+2026-12-29  CR-002 PHASE 2 (E29, D36 first half) RELEASED to staging and the demo; waiting for the user's
+            approval before phase 3. Migration 003500, types regenerated, every pgTAP file passes on staging.
+            Demo data, added through the admin screens: rate card v2 active (installation 2,000 per
+            fitting, GST 18%, SAC 998719), "Test Contractor (demo)", Full service on for Delhi only.
+            Real-browser flow (98112 04650, Q-2026-0433): Basic 12,885.60 sent, customer asked for Full
+            service, v2 Full service 22,325.60 approved, job, handover, invoice RDX/2627/00015 paid;
+            restoration prices unchanged, warranty cards and TN25 alert correct. Found and fixed: the
+            quotation in the customer portal showed "—" for REDUX's name, address and GSTIN since the
+            portal was built (RLS keeps `settings` to staff; loadSupplier now reads its three keys on the
+            server). Not checked: contractor PDF upload in the browser, the surveyor app on a device.
 ```

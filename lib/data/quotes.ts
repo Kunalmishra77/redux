@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import type { QuoteDoc, Supplier } from '@/components/features/quotes/quote-document'
 
@@ -18,10 +19,11 @@ export async function loadQuote(id: string) {
   return q
 }
 
-/** Supplier identity for documents — REDUX's GST registration (A11) from settings. */
+/** Supplier identity for documents — REDUX's GST registration (A11) from settings. Customers read these
+ *  documents too but RLS keeps `settings` to staff, so the server reads exactly these three keys, which
+ *  are printed on every quotation and invoice anyway. */
 export async function loadSupplier(): Promise<Supplier> {
-  const supabase = await createClient()
-  const { data } = await supabase.from('settings').select('key, value').in('key', ['supplier_legal_name', 'supplier_gstin', 'supplier_address'])
+  const { data } = await createAdminClient().from('settings').select('key, value').in('key', ['supplier_legal_name', 'supplier_gstin', 'supplier_address'])
   const v = (k: string) => (data?.find((r) => r.key === k)?.value as string | null) ?? '—'
   return { name: v('supplier_legal_name'), gstin: v('supplier_gstin'), address: v('supplier_address') }
 }

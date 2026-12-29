@@ -35,4 +35,4 @@
 - [x] **2. Admin** — installation column and "set for every fitting" on the rate card; `/staff/admin/areas` for cities and contractors.
 - [x] **3. Quotes** — package control on a draft, package shown on the quote, document and portal, customer request, line readers filtered to `kind = 'work'`.
 - [x] **4. Surveyor app** — Full service total on the on-site estimate where the area is open (local schema v3); shared calculation in `lib/services/installation.ts` with unit tests.
-- [ ] **5. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.
+- [x] **5. Release** — docs, full checks, push, CI, staging migration (ask), types, demo, browser check.

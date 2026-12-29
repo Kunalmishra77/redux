@@ -39,7 +39,7 @@ export default async function PortalQuote({ params }: PageProps<'/portal/quotes/
         <p className="eyebrow text-redux-blue">Quotation {q.quote_no} · v{q.version}</p>
         <h1 className="mt-1 text-2xl font-semibold text-ink">{q.property?.name}</h1>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <Figure label="REDUX restoration" value={<Money value={q.total} paise="never" />} strong />
+          <Figure label={q.service_package === 'full' ? 'REDUX full service' : 'REDUX restoration'} value={<Money value={q.total} paise="never" />} strong />
           <Figure label="Buying the same new" value={<Money value={q.market_total} paise="never" />} />
           <Figure label="You save" value={<Money value={q.you_save} paise="never" />} lime />
         </div>
