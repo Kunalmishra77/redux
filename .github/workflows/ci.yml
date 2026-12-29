@@ -58,7 +58,12 @@ jobs:
       - name: Gate 4 · migrations apply cleanly to a fresh database
         run: supabase start -x studio,imgproxy,logflare,vector,edge-runtime,mailpit,realtime,storage-api
       - name: PL/pgSQL lint
-        run: supabase db lint --local --level error --fail-on error
+        # On failure the output also goes into an annotation, so the reason shows on the run page
+        run: |
+          supabase db lint --local --level error --fail-on error > lint.txt 2>&1 && { cat lint.txt; exit 0; }
+          cat lint.txt
+          echo "::error title=PL/pgSQL lint::$(head -c 6000 lint.txt | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+          exit 1
       - name: Gate 5 · RLS on every table + permission tests (pgTAP)
         run: supabase test db
       - if: always()
