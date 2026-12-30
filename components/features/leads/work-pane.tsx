@@ -169,7 +169,7 @@ function BookSurvey({ lead, cities, onDone }: { lead: WorkLead; cities: { id: st
   }
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="bk-date">Date</Label>
@@ -212,7 +212,7 @@ function BookSurvey({ lead, cities, onDone }: { lead: WorkLead; cities: { id: st
             <SelectTrigger id="bk-surveyor" className="h-10 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
               {surveyors.map((s) => (
-                <SelectItem key={s.id} value={s.id}>{s.name}{s.partner ? ' · Authorised partner' : ''} · {s.sameCity ? 'same city' : 'other city'} · {s.load} that day</SelectItem>
+                <SelectItem key={s.id} value={s.id}>{s.name} · {s.partner ? 'Authorised partner' : s.sameCity ? 'same city' : 'other city'} · {s.load} that day</SelectItem>
               ))}
             </SelectContent>
           </Select>
