@@ -32,15 +32,17 @@ export async function logCallAction(input: { leadId: string; outcome: string; no
 }
 
 // D4-04/05: who is free for this slot (same city first, then least busy)
-export async function availableSurveyorsAction(scheduledAt: string, propertyId?: string) {
+export async function availableSurveyorsAction(scheduledAt: string, cityId?: string) {
   const supabase = await createClient()
-  const [{ data }, { data: partners }] = await Promise.all([
-    supabase.rpc('available_surveyors', { p_property_id: propertyId ?? null as unknown as string, p_start: scheduledAt }),
-    supabase.rpc('partner_surveyor_ids'),
+  const [{ data }, { data: partners }, { data: locals }] = await Promise.all([
+    supabase.rpc('available_surveyors', { p_property_id: null as unknown as string, p_start: scheduledAt }),
+    cityId ? supabase.rpc('partner_surveyor_ids', { p_city: cityId }) : { data: [] },
+    cityId ? supabase.from('profiles').select('id').eq('city_id', cityId) : { data: [] },
   ])
-  const partnerIds = new Set<string>(partners ?? [])
+  // the property may not be on record yet, so the city chosen on the screen decides
+  const partnerIds = new Set<string>(partners ?? []), localIds = new Set((locals ?? []).map((p) => p.id))
   // BR-F6: the area's Authorised Service Partner is offered first in their own city
-  return rankSurveyors(((data ?? []) as { surveyor_id: string; full_name: string; same_city: boolean; surveys_that_day: number }[]).map((s) => ({ id: s.surveyor_id, name: s.full_name, sameCity: s.same_city, load: s.surveys_that_day, partner: partnerIds.has(s.surveyor_id) })))
+  return rankSurveyors(((data ?? []) as { surveyor_id: string; full_name: string; surveys_that_day: number }[]).map((s) => ({ id: s.surveyor_id, name: s.full_name, sameCity: partnerIds.has(s.surveyor_id) || localIds.has(s.surveyor_id), load: s.surveys_that_day, partner: partnerIds.has(s.surveyor_id) })))
 }
 
 // D4-04: book the free survey without leaving the lead (BR-S8 prospect, BR-S2, BR-L6)

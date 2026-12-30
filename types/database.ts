@@ -3544,7 +3544,7 @@ isOneToOne: false
             }[]
                            },
 "partner_surveyor_ids":
-{ Args: never; Returns: (string)[]
+{ Args: { "p_city": string }; Returns: (string)[]
                            },
 "save_buyback":
 { Args: { "p": Json }; Returns: string

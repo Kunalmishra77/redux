@@ -1,7 +1,7 @@
 -- CR-002 phase 6 · BR-F6: an area's dealer as Authorised Service Partner.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(21);
 
 -- ── fixtures (written as the system; the flows under test run as each role) ─
 insert into auth.users (id, email) values
@@ -128,7 +128,7 @@ select throws_like($$ select public.authorise_partner(pg_temp.q('k2'), pg_temp.t
 select throws_like($$ select public.authorise_partner(pg_temp.q('k'), pg_temp.today() + 1) $$, '%day the agreement%', 'not from a future day');
 select throws_like($$ select public.authorise_partner(pg_temp.q('k'), pg_temp.today(), '00000000-0000-0000-0000-0000000000c1') $$, '%active surveyor%', 'the login must be a surveyor');
 select throws_like($$ update public.contractors set partner_since = pg_temp.today() where id = pg_temp.q('k') $$, '%partner form%', 'a plain update cannot make a partner');
-select is(public.partner_surveyor_ids() @> '{00000000-0000-0000-0000-0000000000b2}', false, 'nobody is a partner yet');
+select is(public.partner_surveyor_ids('10000000-0000-0000-0000-0000000000d1') @> '{00000000-0000-0000-0000-0000000000b2}', false, 'nobody is a partner yet');
 select pg_temp.as_user('c1', 'cc_exec');
 select throws_ok($$ select public.authorise_partner(pg_temp.q('k'), pg_temp.today()) $$, '42501', null, 'an executive does not authorise partners');
 select throws_ok($$ select * from public.partner_overview() $$, '42501', null, 'nor see what they earn');
@@ -137,10 +137,11 @@ select lives_ok($$ select public.authorise_partner(pg_temp.q('k'), pg_temp.today
 update public.contractors set default_payout = 500 where id = pg_temp.q('k2');
 select throws_like($$ select public.authorise_partner(pg_temp.q('k2'), pg_temp.today(), '00000000-0000-0000-0000-0000000000b2') $$, '%another partner%', 'one login, one partner');
 select pg_temp.as_user('c1', 'cc_exec');
-select ok(public.partner_surveyor_ids() @> '{00000000-0000-0000-0000-0000000000b2}', 'whoever books a survey can see which surveyor is a partner');
+select ok(public.partner_surveyor_ids('10000000-0000-0000-0000-0000000000d1') @> '{00000000-0000-0000-0000-0000000000b2}', 'whoever books a survey can see which surveyor is a partner');
+select is(public.partner_surveyor_ids('10000000-0000-0000-0000-0000000000d2'), '{}'::uuid[], 'BR-F6: only in the cities the partner covers');
 select is((select count(*)::int from public.contractors), 0, 'BR-F5: but not the partner''s record');
 select pg_temp.as_user('f1', 'customer');
-select is(public.partner_surveyor_ids(), '{}'::uuid[], 'a customer sees nothing');
+select is(public.partner_surveyor_ids('10000000-0000-0000-0000-0000000000d1'), '{}'::uuid[], 'a customer sees nothing');
 select pg_temp.as_user('a1', 'super_admin');
 insert into t values ('v', pg_temp.visit('dismantle', 'k', '{u204,u205}', 0, '1200'));
 select is((select array[surveys_done, visits_done] from public.partner_overview() where contractor_id = pg_temp.q('k')), array[0, 0], 'a planned visit is not counted');

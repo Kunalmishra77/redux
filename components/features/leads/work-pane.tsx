@@ -151,7 +151,7 @@ function BookSurvey({ lead, cities, onDone }: { lead: WorkLead; cities: { id: st
 
   function findSurveyors(d = date, s = slot) {
     start(async () => {
-      const list = await availableSurveyorsAction(istIso(d, s))
+      const list = await availableSurveyorsAction(istIso(d, s), cityId || undefined)
       setSurveyors(list)
       setSurveyor(list[0]?.id ?? '')
     })
@@ -177,7 +177,7 @@ function BookSurvey({ lead, cities, onDone }: { lead: WorkLead; cities: { id: st
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="bk-city">City</Label>
-          <Select value={cityId} onValueChange={setCityId}>
+          <Select value={cityId} onValueChange={(v) => { setCityId(v); setSurveyors(null) }}>
             <SelectTrigger id="bk-city" className="h-10 w-full"><SelectValue placeholder="City" /></SelectTrigger>
             <SelectContent>{cities.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>
           </Select>

@@ -72,15 +72,17 @@ end $$;
 revoke execute on function public.end_partner(uuid) from public, anon;
 grant execute on function public.end_partner(uuid) to authenticated;
 
--- Whoever books a survey needs to know which surveyors are partners. Ids only (BR-F5).
-create or replace function public.partner_surveyor_ids()
+-- Whoever books a survey needs to know which surveyors are the city's partners. Ids only (BR-F5).
+create or replace function public.partner_surveyor_ids(p_city uuid)
 returns uuid[] language sql stable security definer set search_path = '' as $$
   select case when (select public.is_staff())
-    then coalesce((select array_agg(partner_user_id) from public.contractors where is_active and partner_user_id is not null), '{}')
+    then coalesce((select array_agg(k.partner_user_id) from public.contractors k
+      join public.contractor_cities c on c.contractor_id = k.id and c.city_id = p_city
+      where k.is_active and k.partner_user_id is not null), '{}')
     else '{}' end;
 $$;
-revoke execute on function public.partner_surveyor_ids() from public, anon;
-grant execute on function public.partner_surveyor_ids() to authenticated;
+revoke execute on function public.partner_surveyor_ids(uuid) from public, anon;
+grant execute on function public.partner_surveyor_ids(uuid) to authenticated;
 
 -- What each partner has done since they were authorised, and what REDUX owes them
 create or replace function public.partner_overview()
