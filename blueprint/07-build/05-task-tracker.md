@@ -768,4 +768,6 @@ Append one line per working session. This is how the next session (or the next p
             collected, paid, with quotation and invoice totals unchanged (J-2026-0093). Found and fixed on the way: the
             lead screen never sent the city, so every surveyor showed as "other city"; the partner form's login list was empty.
             Demo data added: Gupta Sanitary (demo dealer), Ramesh Gupta login, Sunita Verma (test) +919000000475.
+2026-12-30  CR-002 PHASES 5 and 6 approved: every CR-002 phase is approved and on the demo. Open: CA on buyback and payout tax;
+            REDUX on partner payout or commission, customers per partner, whether partners survey; production accounts.
 ```
