@@ -63,7 +63,7 @@ export default async function PortalJob({ params }: PageProps<'/portal/jobs/[id]
               <li key={i.line_id} className="flex justify-between gap-3"><span className="text-ink">{i.unit_label ? `${noun} ${i.unit_label} · ` : ''}{i.description}</span><span className="num whitespace-nowrap text-muted-ink">{i.collected_qty ?? i.qty} × <Money value={i.unit_value} /></span></li>
             ))}
           </ul>
-          <p className="mt-3 flex justify-between border-t border-line pt-3 font-semibold text-ink"><span>We pay you</span><Money value={buybackTotal(buyback.items)} /></p>
+          <p className="mt-3 flex justify-between border-t border-line pt-3 font-semibold text-ink"><span>{buyback.settled_on ? 'We paid you' : 'We pay you'}</span><Money value={buybackTotal(buyback.items)} /></p>
           {buyback.note && <p className="mt-2 text-sm text-muted-ink">{buyback.note}</p>}
           <p className="mt-2 text-xs text-muted-ink">For the fittings we are replacing. This is separate from your quotation and invoice.</p>
           {buyback.status === 'offered' ? <BuybackButtons jobId={id} id={buyback.id} total={buybackTotal(buyback.items)} /> : (

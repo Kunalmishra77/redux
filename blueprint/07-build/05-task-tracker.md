@@ -763,4 +763,9 @@ Append one line per working session. This is how the next session (or the next p
             REDUX's voice notes and built: migrations 003800 and 003900, pgTAP 33 (38) and 34 (20). To confirm with
             REDUX: per-fitting payout or commission, how many customers justify a partner.
             Do NOT run pnpm demo:refresh: demo_anchor_date is 6 Oct, so it would move every row 85 days ahead.
+2026-12-30  PHASES 5 and 6 RELEASED to staging and the demo. Checked in the browser: dealer refused without an agreement, then
+            authorised, then first in the booking list for Delhi and booked; buyback offered, accepted in the portal,
+            collected, paid, with quotation and invoice totals unchanged (J-2026-0093). Found and fixed on the way: the
+            lead screen never sent the city, so every surveyor showed as "other city"; the partner form's login list was empty.
+            Demo data added: Gupta Sanitary (demo dealer), Ramesh Gupta login, Sunita Verma (test) +919000000475.
 ```

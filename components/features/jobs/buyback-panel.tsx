@@ -27,7 +27,7 @@ export function BuybackPanel({ jobId, noun, lines, offers, salvage, today, isAdm
                 <span className="num text-muted-ink">{i.collected_qty !== null && i.collected_qty !== i.qty ? `${i.collected_qty} of ${i.qty}` : i.qty} × <Money value={i.unit_value} /></span>
               </li>
             ))}
-            <li className="flex justify-between bg-surface px-4 py-2.5 font-semibold text-ink"><span>{b.collected_on ? 'To pay the customer' : 'Value offered'}</span><Money value={total} /></li>
+            <li className="flex justify-between bg-surface px-4 py-2.5 font-semibold text-ink"><span>{b.settled_on ? 'Paid to the customer' : b.collected_on ? 'To pay the customer' : 'Value offered'}</span><Money value={total} /></li>
           </ul>
           <div className="space-y-1 text-xs text-muted-ink">
             {b.answered_at && <p>{b.status === 'declined' ? 'Declined' : 'Accepted'} {formatWhen(b.answered_at)} · {b.answer_source === 'portal' ? 'by the customer in the portal' : 'recorded by REDUX'}{b.answer_note ? ` — ${b.answer_note}` : ''}</p>}

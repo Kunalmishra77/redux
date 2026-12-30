@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { createClient } from '@/lib/supabase/server'
-import type { Buyback, BuybackStatus } from '@/lib/services/buyback'
+import { oldFittingName, type Buyback, type BuybackStatus } from '@/lib/services/buyback'
 
 /** Every buyback offer of a job, newest first. RLS: Super Admin, executives and the customer (BR-BB1). */
 export async function loadBuybacks(jobId: string): Promise<Buyback[]> {
@@ -14,7 +14,7 @@ export async function loadBuybacks(jobId: string): Promise<Buyback[]> {
     ...b, status: b.status as BuybackStatus, answer_source: b.answer_source as Buyback['answer_source'],
     items: items.map((i) => {
       const line = i.line as unknown as { unit_label: string | null; description: string } | null
-      return { line_id: i.quotation_line_id, unit_label: line?.unit_label ?? null, description: line?.description ?? 'Old fitting', qty: Number(i.qty), unit_value: String(i.unit_value), collected_qty: i.collected_qty === null ? null : Number(i.collected_qty) }
+      return { line_id: i.quotation_line_id, unit_label: line?.unit_label ?? null, description: oldFittingName(line?.description ?? 'Old fitting'), qty: Number(i.qty), unit_value: String(i.unit_value), collected_qty: i.collected_qty === null ? null : Number(i.collected_qty) }
     }).sort((x, y) => (x.unit_label ?? '').localeCompare(y.unit_label ?? '', 'en', { numeric: true })),
   }))
 }
@@ -27,7 +27,7 @@ export async function loadReplacedLines(quotationId: string): Promise<ReplacedLi
   const { data, error } = await supabase.from('quotation_lines').select('id, unit_label, description, qty, work:work_types!inner(code)')
     .eq('quotation_id', quotationId).eq('kind', 'work').eq('work.code', 'replace_eurobrass').order('sort_order')
   if (error) throw error
-  return (data ?? []).map((l) => ({ id: l.id, unit_label: l.unit_label, description: l.description, qty: Number(l.qty) }))
+  return (data ?? []).map((l) => ({ id: l.id, unit_label: l.unit_label, description: oldFittingName(l.description), qty: Number(l.qty) }))
 }
 
 export async function loadSalvageItems(): Promise<{ id: string; name: string }[]> {
@@ -41,5 +41,5 @@ export async function loadBuybackToCollect(jobId: string) {
   const supabase = await createClient()
   const { data, error } = await supabase.rpc('buyback_to_collect', { p_job: jobId })
   if (error) throw error
-  return data ?? []
+  return ((data ?? []) as { unit_label: string; description: string; qty: number }[]).map((i) => ({ ...i, description: oldFittingName(i.description) }))
 }

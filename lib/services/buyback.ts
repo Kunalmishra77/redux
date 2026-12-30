@@ -10,6 +10,9 @@ export type Buyback = {
   collected_on: string | null; settled_on: string | null; settlement_reference: string | null; cancel_reason: string | null; created_at: string; items: BuybackItem[]
 }
 
+/** The old fitting is "Health faucet", not the quotation's "Health faucet — Replace with Eurobrass". */
+export const oldFittingName = (description: string): string => description.split(' — ')[0]!.trim() || description
+
 /** What REDUX pays: the collected quantity once there is one, otherwise the quantity offered. Mirrors buyback_total(). */
 export function buybackTotal(items: Pick<BuybackItem, 'qty' | 'unit_value' | 'collected_qty'>[]): string {
   let paise = 0n

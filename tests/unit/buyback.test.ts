@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buybackTotal, currentBuyback, type Buyback } from '@/lib/services/buyback'
+import { buybackTotal, currentBuyback, oldFittingName, type Buyback } from '@/lib/services/buyback'
 import { rankSurveyors, suggestPartner } from '@/lib/services/installation'
 
 const item = (qty: number, unit_value: string, collected_qty: number | null = null) => ({ qty, unit_value, collected_qty })
@@ -9,6 +9,11 @@ describe('BR-BB1: buyback total', () => {
   it('adds quantity times value', () => expect(buybackTotal([item(2, '350.50'), item(1, '99')])).toBe('800.00'))
   it('pays for what was collected, not what was offered', () => expect(buybackTotal([item(3, '200', 2), item(1, '500', 0)])).toBe('400.00'))
   it('is zero for no items', () => expect(buybackTotal([])).toBe('0.00'))
+})
+
+describe('old fitting name', () => {
+  it('drops the work type', () => expect(oldFittingName('Health faucet — Replace with Eurobrass')).toBe('Health faucet'))
+  it('keeps a plain name', () => expect(oldFittingName('Basin mixer')).toBe('Basin mixer'))
 })
 
 describe('BR-BB1: the offer that counts', () => {
