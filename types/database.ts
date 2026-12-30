@@ -169,6 +169,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"buyback_items": {
+                  Row: {
+                    "buyback_id": string,"collected_qty": number | null,"qty": number,"quotation_line_id": string,"unit_value": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buyback_id": string,"collected_qty"?: number | null,"qty": number,"quotation_line_id": string,"unit_value": number
+                  }
+                  Update: {
+                    "buyback_id"?: string,"collected_qty"?: number | null,"qty"?: number,"quotation_line_id"?: string,"unit_value"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "buyback_items_buyback_id_fkey"
+      columns: ["buyback_id"]
+isOneToOne: false
+      referencedRelation: "buybacks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "buyback_items_quotation_line_id_fkey"
+      columns: ["quotation_line_id"]
+isOneToOne: false
+      referencedRelation: "quotation_lines"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"buybacks": {
+                  Row: {
+                    "answer_note": string | null,"answer_source": string | null,"answered_at": string | null,"answered_by": string | null,"cancel_reason": string | null,"collected_on": string | null,"created_at": string,"created_by": string | null,"id": string,"job_id": string,"note": string | null,"settled_on": string | null,"settlement_reference": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer_note"?: string | null,"answer_source"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"cancel_reason"?: string | null,"collected_on"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"job_id": string,"note"?: string | null,"settled_on"?: string | null,"settlement_reference"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "answer_note"?: string | null,"answer_source"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"cancel_reason"?: string | null,"collected_on"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"job_id"?: string,"note"?: string | null,"settled_on"?: string | null,"settlement_reference"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "buybacks_job_id_fkey"
+      columns: ["job_id"]
+isOneToOne: false
+      referencedRelation: "jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "buybacks_job_id_fkey"
+      columns: ["job_id"]
+isOneToOne: false
+      referencedRelation: "v_invoices_due"
+      referencedColumns: ["job_id"]
+    }
+                  ]
                 },"cadence_runs": {
                   Row: {
                     "cadence_id": string,"lead_id": string,"started_at": string
@@ -365,52 +417,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"buyback_items": {
-                  Row: {
-                    "buyback_id": string,"collected_qty": number | null,"qty": number,"quotation_line_id": string,"unit_value": number
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "buyback_id": string,"collected_qty"?: number | null,"qty": number,"quotation_line_id": string,"unit_value": number
-                  }
-                  Update: {
-                    "buyback_id"?: string,"collected_qty"?: number | null,"qty"?: number,"quotation_line_id"?: string,"unit_value"?: number
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "buyback_items_buyback_id_fkey"
-      columns: ["buyback_id"]
-isOneToOne: false
-      referencedRelation: "buybacks"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "buyback_items_quotation_line_id_fkey"
-      columns: ["quotation_line_id"]
-isOneToOne: false
-      referencedRelation: "quotation_lines"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"buybacks": {
-                  Row: {
-                    "answer_note": string | null,"answer_source": string | null,"answered_at": string | null,"answered_by": string | null,"cancel_reason": string | null,"collected_on": string | null,"created_at": string,"created_by": string | null,"id": string,"job_id": string,"note": string | null,"settled_on": string | null,"settlement_reference": string | null,"status": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "answer_note"?: string | null,"answer_source"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"cancel_reason"?: string | null,"collected_on"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"job_id": string,"note"?: string | null,"settled_on"?: string | null,"settlement_reference"?: string | null,"status"?: string,"updated_at"?: string
-                  }
-                  Update: {
-                    "answer_note"?: string | null,"answer_source"?: string | null,"answered_at"?: string | null,"answered_by"?: string | null,"cancel_reason"?: string | null,"collected_on"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"job_id"?: string,"note"?: string | null,"settled_on"?: string | null,"settlement_reference"?: string | null,"status"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "buybacks_job_id_fkey"
-      columns: ["job_id"]
-isOneToOne: false
-      referencedRelation: "jobs"
-      referencedColumns: ["id"]
-    }
-                  ]
                 },"contractor_assignment_units": {
                   Row: {
                     "assignment_id": string,"job_unit_id": string
@@ -536,6 +542,12 @@ isOneToOne: true
                     {
       foreignKeyName: "contractors_created_by_fkey"
       columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "contractors_partner_user_id_fkey"
+      columns: ["partner_user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -3144,6 +3156,9 @@ isOneToOne: false
 "allocate_document_no":
 { Args: { "p_code": string,"p_date": string }; Returns: Json
                            },
+"answer_buyback":
+{ Args: { "p_accept": boolean,"p_expected_total": number,"p_id": string,"p_note"?: string }; Returns: undefined
+                           },
 "apply_offer":
 { Args: { "p_code": string,"p_quote": string }; Returns: Json
                            },
@@ -3157,6 +3172,9 @@ isOneToOne: false
                            },
 "assign_self_assessment_reviewer":
 { Args: { "p_reviewer": string,"p_survey": string }; Returns: undefined
+                           },
+"authorise_partner":
+{ Args: { "p_contractor": string,"p_since": string,"p_user"?: string }; Returns: undefined
                            },
 "authorize":
 { Args: { "requested": string }; Returns: boolean
@@ -3172,6 +3190,14 @@ isOneToOne: false
 "book_survey":
 { Args: { "p": Json }; Returns: Json
                            },
+"buyback_to_collect":
+{ Args: { "p_job": string }; Returns: {
+              "description": string,"qty": number,"unit_label": string
+            }[]
+                           },
+"buyback_total":
+{ Args: { "p_id": string }; Returns: number
+                           },
 "can_edit_quote":
 { Args: { "p_quote": string }; Returns: boolean
                            },
@@ -3184,6 +3210,9 @@ isOneToOne: false
 "cancel_assignment":
 { Args: { "p_id": string,"p_reason": string }; Returns: undefined
                            },
+"cancel_buyback":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
+                           },
 "cancel_invoice":
 { Args: { "p_invoice": string,"p_reason": string }; Returns: string
                            },
@@ -3192,6 +3221,9 @@ isOneToOne: false
                            },
 "close_demo":
 { Args: { "p_demo": string,"p_note": string,"p_outcome": string }; Returns: undefined
+                           },
+"collect_buyback":
+{ Args: { "p_id": string,"p_items": Json,"p_on": string,"p_stock_item"?: string }; Returns: undefined
                            },
 "complete_assignment":
 { Args: { "p_at"?: string,"p_id": string }; Returns: undefined
@@ -3234,6 +3266,9 @@ isOneToOne: false
                            },
 "distance_m":
 { Args: { "lat1": number,"lat2": number,"lng1": number,"lng2": number }; Returns: number
+                           },
+"end_partner":
+{ Args: { "p_contractor": string }; Returns: undefined
                            },
 "enqueue_capi":
 { Args: { "p_event": string,"p_lead": string,"p_value"?: number }; Returns: undefined
@@ -3393,6 +3428,14 @@ isOneToOne: false
 "override_lead_tier":
 { Args: { "p_lead": string,"p_reason": string,"p_tier": string }; Returns: Json
                            },
+"partner_overview":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "contractor_id": string,"due": number,"earned": number,"fittings_done": number,"surveys_done": number,"visits_done": number
+            }[]
+                           },
+"partner_surveyor_ids":
+{ Args: { "p_city": string }; Returns: (string)[]
+                           },
 "portal_url":
 { Args: { "p_path": string }; Returns: string
                            },
@@ -3518,39 +3561,8 @@ isOneToOne: false
 "save_blog_post":
 { Args: { "p": Json }; Returns: string
                            },
-"answer_buyback":
-{ Args: { "p_accept": boolean,"p_expected_total": number,"p_id": string,"p_note"?: string }; Returns: undefined
-                           },
-"authorise_partner":
-{ Args: { "p_contractor": string,"p_since": string,"p_user"?: string }; Returns: undefined
-                           },
-"buyback_to_collect":
-{ Args: { "p_job": string }; Returns: {
-              "description": string,"qty": number,"unit_label": string
-            }[]
-                           },
-"cancel_buyback":
-{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
-                           },
-"collect_buyback":
-{ Args: { "p_id": string,"p_items": Json,"p_on": string,"p_stock_item"?: string }; Returns: undefined
-                           },
-"end_partner":
-{ Args: { "p_contractor": string }; Returns: undefined
-                           },
-"partner_overview":
-{ Args: never; Returns: {
-              "contractor_id": string,"due": number,"earned": number,"fittings_done": number,"surveys_done": number,"visits_done": number
-            }[]
-                           },
-"partner_surveyor_ids":
-{ Args: { "p_city": string }; Returns: (string)[]
-                           },
 "save_buyback":
 { Args: { "p": Json }; Returns: string
-                           },
-"settle_buyback":
-{ Args: { "p_id": string,"p_on": string,"p_reference": string }; Returns: undefined
                            },
 "save_contractor":
 { Args: { "p": Json }; Returns: string
@@ -3590,6 +3602,9 @@ isOneToOne: false
                            },
 "set_quote_package":
 { Args: { "p_package": string,"p_quote": string }; Returns: undefined
+                           },
+"settle_buyback":
+{ Args: { "p_id": string,"p_on": string,"p_reference": string }; Returns: undefined
                            },
 "staff_can_see_customer":
 { Args: { "p_customer_id": string }; Returns: boolean

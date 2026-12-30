@@ -19,13 +19,14 @@ type PartnerStat = { contractor_id: string; surveys_done: number; visits_done: n
 export default async function AreasPage() {
   await requireRole(['super_admin'])
   const supabase = await createClient()
-  const [{ data: overview, error }, { data: people }, { data: unpaid }, { data: stats, error: statsError }, { data: setting }, { data: surveyors }] = await Promise.all([
+  const [{ data: overview, error }, { data: people }, { data: unpaid }, { data: stats, error: statsError }, { data: setting }, { data: roles }, { data: staff }] = await Promise.all([
     supabase.rpc('area_service_overview'),
     supabase.from('contractors').select('id, name, phone, trade, is_active, default_payout, document_path, notes, partner_since, partner_user_id, cities:contractor_cities(city_id)').order('name'),
     supabase.from('contractor_payouts').select('agreed, visit:contractor_assignments!inner(id, kind, status, done_at, contractor:contractors(name), job:jobs(id, job_no))').is('paid_on', null).eq('visit.status', 'done'),
     supabase.rpc('partner_overview'),
     supabase.from('settings').select('value').eq('key', 'partner_suggest_after').maybeSingle(),
-    supabase.from('user_roles').select('user_id, profile:profiles!inner(full_name, is_active)').eq('role', 'surveyor').eq('profile.is_active', true),
+    supabase.from('user_roles').select('user_id').eq('role', 'surveyor'),
+    supabase.from('profiles').select('id, full_name').eq('is_active', true).order('full_name'),
   ])
   if (error) throw error
   if (statsError) throw statsError
@@ -40,7 +41,9 @@ export default async function AreasPage() {
   const partnersIn = (cityId: string) => partners.filter((c) => c.is_active && c.cityIds.includes(cityId))
   const statOf = new Map(((stats ?? []) as unknown as PartnerStat[]).map((s) => [s.contractor_id, s]))
   const suggestAfter = Number(setting?.value ?? 0)
-  const logins = (surveyors ?? []).map((s) => ({ id: s.user_id, name: (s.profile as unknown as { full_name: string }).full_name })).sort((a, b) => a.name.localeCompare(b.name))
+  // user_roles and profiles both key on auth.users, so they are joined here rather than embedded
+  const surveyorIds = new Set((roles ?? []).map((r) => r.user_id))
+  const logins = (staff ?? []).filter((p) => surveyorIds.has(p.id)).map((p) => ({ id: p.id, name: p.full_name }))
   const loginName = new Map(logins.map((l) => [l.id, l.name]))
   const paths = contractors.map((c) => c.document_path).filter((p): p is string => !!p)
   const { data: signed } = paths.length ? await supabase.storage.from('documents').createSignedUrls(paths, 3600) : { data: [] }
