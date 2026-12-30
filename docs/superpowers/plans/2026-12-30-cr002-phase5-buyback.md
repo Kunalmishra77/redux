@@ -80,9 +80,9 @@
 
 ### Task 5: Release
 
-- [ ] Lint, types, Vitest, pgTAP, production build, push, CI green.
-- [ ] **Ask** before the staging migration and the demo deploy.
-- [ ] Browser run: offer, accept in the portal, collect, settle; quotation and invoice totals unchanged.
+- [x] Lint, types, Vitest, pgTAP, production build, push, CI green.
+- [x] **Ask** before the staging migration and the demo deploy.
+- [x] Browser run: offer, accept in the portal, collect, settle; quotation and invoice totals unchanged.
 
 ## After the CA answers (not in this plan)
 
