@@ -6,11 +6,13 @@ import { Button } from '@/components/ui/button'
 import { formatWhen, JOB_STAGES, Money, Panel, StageTracker, StatusPill, Timeline, type TimelineItem } from '@/components/patterns'
 import { RoomBoard } from '@/components/features/jobs/room-board'
 import { ContractorVisits } from '@/components/features/jobs/contractor-visits'
+import { BuybackPanel, BuybackToCollect } from '@/components/features/jobs/buyback-panel'
 import { UnitActions } from '@/components/features/jobs/unit-actions'
 import { requireRole } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { BLOCK_REASONS, JOB_STATUS, UNIT_STATUS } from '@/lib/constants/statuses'
 import { loadJob, unitNoun } from '@/lib/data/jobs'
+import { loadBuybacks, loadBuybackToCollect, loadReplacedLines, loadSalvageItems } from '@/lib/data/buyback'
 import { loadVisits } from '@/lib/data/visits'
 import { nowMs } from '@/lib/services/clock'
 
@@ -42,6 +44,10 @@ export default async function JobPage({ params }: PageProps<'/staff/jobs/[id]'>)
   const isAdmin = user.role === 'super_admin'
   const canHandover = isAdmin || (user.role === 'surveyor' && job.quote?.survey?.surveyor_id === user.id)
   const visits = job.quote?.service_package === 'full' ? await loadVisits(job, job.property?.city_id ?? null, isAdmin) : null
+  // D38: only a job that replaces fittings has something to buy back; a surveyor sees no amounts (BR-BB1)
+  const replaced = job.quotation_id && user.role !== 'surveyor' ? await loadReplacedLines(job.quotation_id) : []
+  const [buybacks, salvage] = replaced.length ? await Promise.all([loadBuybacks(id), isAdmin ? loadSalvageItems() : []]) : [[], []]
+  const toCollect = user.role === 'surveyor' ? await loadBuybackToCollect(id) : []
   const today = new Date(nowMs()).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
   const st = JOB_STATUS[job.status]!
   const back = rooms.filter((r) => r.status === 'back_in_service').length
@@ -114,6 +120,8 @@ export default async function JobPage({ params }: PageProps<'/staff/jobs/[id]'>)
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-6">
           {visits && <ContractorVisits jobId={id} noun={noun} rooms={rooms} data={visits} today={today} canRecord={canHandover} />}
+          {replaced.length > 0 && <BuybackPanel jobId={id} noun={noun} lines={replaced} offers={buybacks} salvage={salvage} today={today} isAdmin={isAdmin} />}
+          <BuybackToCollect noun={noun} items={toCollect} />
           {groups.map((g) => (
             <Panel key={g.key} title={g.name} action={g.dates && <span className="text-xs text-muted-ink">{g.dates}</span>} bodyClassName="p-0">
               <table className="w-full text-sm">

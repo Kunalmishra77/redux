@@ -9,7 +9,7 @@ import { MovementButton } from './movement-dialog'
 
 export const metadata: Metadata = { title: 'Stock' }
 
-const CATEGORY: Record<string, string> = { cartridge: 'Cartridges', spare: 'Spares', finish: 'Finishing', replacement: 'Eurobrass replacements' }
+const CATEGORY: Record<string, string> = { cartridge: 'Cartridges', spare: 'Spares', finish: 'Finishing', replacement: 'Eurobrass replacements', salvage: 'Bought back (salvage)' }
 
 // B31 — quantity is the ledger's, never a form field (BR-ST1/ST2). Low stock alerts once per crossing (BR-ST3).
 export default async function StockPage() {

@@ -36,13 +36,14 @@ async function loadMoney(jobId: string, cityId: string | null, ids: string[]) {
   const [{ data: payouts }, { data: margin, error }, { data: people }] = await Promise.all([
     supabase.from('contractor_payouts').select('assignment_id, agreed, paid_on, reference').in('assignment_id', ids),
     supabase.rpc('job_installation_margin', { p_job: jobId }),
-    cityId ? supabase.from('contractors').select('id, name, default_payout, cities:contractor_cities!inner(city_id)').eq('is_active', true).eq('cities.city_id', cityId).order('name') : Promise.resolve({ data: [] }),
+    cityId ? supabase.from('contractors').select('id, name, default_payout, partner_since, cities:contractor_cities!inner(city_id)').eq('is_active', true).eq('cities.city_id', cityId).order('name') : Promise.resolve({ data: [] }),
   ])
   if (error) throw error
   const m = (margin as unknown as { charged: string; agreed: string; paid: string; margin: string }[])[0]!
   return {
     payouts: new Map<string, Payout>((payouts ?? []).map((p) => [p.assignment_id, { agreed: String(p.agreed), paid_on: p.paid_on, reference: p.reference }])),
     margin: { charged: String(m.charged), agreed: String(m.agreed), paid: String(m.paid), margin: String(m.margin) },
-    contractors: (people ?? []).map((c) => ({ id: c.id, name: c.name, defaultPayout: c.default_payout === null ? null : String(c.default_payout) })),
+    // the area's Authorised Service Partner first (BR-F6)
+    contractors: (people ?? []).sort((a, b) => Number(!a.partner_since) - Number(!b.partner_since)).map((c) => ({ id: c.id, name: c.partner_since ? `${c.name} · Authorised partner` : c.name, defaultPayout: c.default_payout === null ? null : String(c.default_payout) })),
   }
 }

@@ -1,6 +1,6 @@
 # CR-002 Phase 5 — Buyback of old fittings: Implementation Plan
 
-> **For agentic workers:** Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** When a customer replaces fittings, REDUX can offer to buy the old ones, record the customer's answer, and track collection and payment without touching the quotation or invoice.
 
@@ -50,33 +50,33 @@
 - `save_buyback(jsonb) returns uuid`, `answer_buyback(p_id uuid, p_accept boolean, p_expected_total numeric, p_note text) returns void`, `collect_buyback(p_id uuid, p_items jsonb, p_on date) returns void`, `settle_buyback(p_id uuid, p_on date, p_reference text) returns void`, `cancel_buyback(p_id uuid, p_reason text) returns void`, `job_buyback(p_job uuid)`.
 - Stock category `salvage`; rule `TN27` (customer answered a buyback offer, in-app, admin).
 
-- [ ] Write the failing pgTAP tests, one per rule: a restore line is refused; quotation and invoice totals are identical before and after a full buyback (BR-BB1); `p_expected_total` that differs is refused; an accepted offer cannot be edited; collection before acceptance or before `removal_pickup` is refused; `collected_qty` above `qty` is refused; settling before collection is refused; a second live buyback is refused; another customer sees no row; a surveyor sees no value; a cc_exec cannot write; collecting twice makes one stock movement.
-- [ ] Write the migration: RLS on both tables with written policies, audit triggers, functions locked to `authenticated`, errors citing BR-BB1.
-- [ ] `node --env-file=.env.local scripts/migration-dry-run.mjs supabase/migrations/20261230003800_buyback.sql --tests` — every file passes, rolled back.
-- [ ] Commit.
+- [x] Write the failing pgTAP tests, one per rule: a restore line is refused; quotation and invoice totals are identical before and after a full buyback (BR-BB1); `p_expected_total` that differs is refused; an accepted offer cannot be edited; collection before acceptance or before `removal_pickup` is refused; `collected_qty` above `qty` is refused; settling before collection is refused; a second live buyback is refused; another customer sees no row; a surveyor sees no value; a cc_exec cannot write; collecting twice makes one stock movement.
+- [x] Write the migration: RLS on both tables with written policies, audit triggers, functions locked to `authenticated`, errors citing BR-BB1.
+- [x] `node --env-file=.env.local scripts/migration-dry-run.mjs supabase/migrations/20261230003800_buyback.sql --tests` — every file passes, rolled back.
+- [x] Commit.
 
 ### Task 2: Job page (staff)
 
 **Files:** Create `lib/actions/buyback.ts`, `components/features/buyback-panel.tsx`; modify `app/staff/(shell)/jobs/[id]/page.tsx`.
 
-- [ ] Panel "Buyback of old fittings", shown only when the job has replace lines: make an offer, record an answer, collect, settle, cancel.
-- [ ] Empty state: "No offer made. The customer keeps the old fittings."
-- [ ] Optional on collection: receive into a `salvage` stock item, naming the job.
-- [ ] Commit.
+- [x] Panel "Buyback of old fittings", shown only when the job has replace lines: make an offer, record an answer, collect, settle, cancel.
+- [x] Empty state: "No offer made. The customer keeps the old fittings."
+- [x] Optional on collection: receive into a `salvage` stock item, naming the job.
+- [x] Commit.
 
 ### Task 3: Customer portal
 
 **Files:** Modify `app/portal/(app)/jobs/[id]/page.tsx`; create `components/portal/buyback-offer.tsx`.
 
-- [ ] Card with fittings, quantity and value, **Accept offer** / **Keep my fittings**, and the line "This is separate from your quotation and invoice."
-- [ ] After the answer: what was agreed, collected on, paid on with the reference.
-- [ ] Commit.
+- [x] Card with fittings, quantity and value, **Accept offer** / **Keep my fittings**, and the line "This is separate from your quotation and invoice."
+- [x] After the answer: what was agreed, collected on, paid on with the reference.
+- [x] Commit.
 
 ### Task 4: Overview, stock and documents
 
 **Files:** Modify `app/staff/(shell)/admin/stock/page.tsx` (category "Salvage"), the job list (buyback payments due, Super Admin only), `blueprint/02-product/05-business-rules.md` (BR-BB1), the glossary, `DEMO-GUIDE.md`.
 
-- [ ] Commit.
+- [x] Commit.
 
 ### Task 5: Release
 

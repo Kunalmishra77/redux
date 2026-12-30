@@ -10,7 +10,7 @@ customer would receive appears in the **Demo outbox** (`/demo/outbox`), with its
 
 | When | Do this |
 |---|---|
-| Morning of the demo | In the repo: `pnpm demo:refresh` — moves every demo date to today (SLA timers, today's survey visits, follow-ups, quote validity). Safe to run any time; it does nothing if already current. |
+| Morning of the demo | **Do not run `pnpm demo:refresh`** on the current demo: its anchor date is 6 Oct 2026, so it would move every record 85 days ahead, including the newest ones. Open the pages once so they are warm. |
 | 15 min before | Open the tabs below once each (the first load after a quiet spell takes a few seconds — do it before the client is watching). |
 | Phone (for the surveyor app) | Android phone with **Expo Go** installed, on **mobile data** (home Wi-Fi ISPs may block Supabase), or set Private DNS to `dns.google`. On the laptop: `cd mobile && npx expo start`, scan the QR in Expo Go, sign in as Ankit. |
 | Pick a fresh phone number | For a live enquiry or registration, use a mobile number that has **never** been used in the demo (each number can hold only one open lead). Already used: up to 98112 04642. Use 98112 04650, 98112 04651, 98112 04652 … |
@@ -242,6 +242,19 @@ live demo on 12 Oct 2026.
   taken, timeline, work & money, reports, demos, referrals.
 - **Reports** → 1 year: Tiers & sources, Assessments (self-assessment turnaround), Demos, People,
   Accounts & repeat (Silver Hotels group), Referrals, Campaigns, Products — every table has **CSV**.
+
+### Act J — The area's dealer becomes a partner (4 min) · *Vikram → Admin → Service areas & partners*
+1. **Cities**: a city with enough customers and no partner says "Time to appoint a partner".
+2. **Add a contractor** (the local dealer): city, usual payout, signed agreement as a PDF.
+3. **Authorise**: start date and, if the dealer also surveys, their surveyor login.
+4. Book a survey in that city (any new lead): the dealer is first in the list, "Authorised partner".
+5. Back on the page: their surveys, visits, fittings, earnings and what is still to pay.
+
+### Act K — Buying the old fittings (4 min) · *Vikram → a job with replaced fittings, then the portal*
+1. On the job, **Buyback of old fittings → Make an offer**: value per fitting.
+2. Customer portal → the same job → **Accept offer** or **Keep my fittings**.
+3. Vikram: **Record collection**, then **Record payment** with the reference.
+4. The quotation and invoice stay exactly as they were. Tax treatment is waiting for the CA.
 
 ---
 

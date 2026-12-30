@@ -9,7 +9,7 @@ import { JOB_STATUS } from '@/lib/constants/statuses'
 export const metadata: Metadata = { title: 'Jobs' }
 
 type Row = { id: string; job_no: string; status: string; current_stage: string; is_pilot: boolean; kind: string; planned_start: string | null; planned_end: string | null
-  customer: { name: string } | null; property: { name: string } | null; units: { status: string }[]; quote: { service_package: string } | null }
+  customer: { name: string } | null; property: { name: string } | null; units: { status: string }[]; quote: { service_package: string } | null; buybacks: { status: string }[] }
 
 // B22 — every job with its stage; the least advanced room sets the job's stage.
 export default async function JobsPage({ searchParams }: PageProps<'/staff/jobs'>) {
@@ -17,7 +17,7 @@ export default async function JobsPage({ searchParams }: PageProps<'/staff/jobs'
   const { status } = await searchParams
   const supabase = await createClient()
   let query = supabase.from('jobs')
-    .select('id, job_no, status, current_stage, is_pilot, kind, planned_start, planned_end, quote:quotations(service_package), customer:customers(name), property:properties(name), units:job_units(status)')
+    .select('id, job_no, status, current_stage, is_pilot, kind, planned_start, planned_end, quote:quotations(service_package), customer:customers(name), property:properties(name), units:job_units(status), buybacks(status)')
     .order('created_at', { ascending: false })
   if (typeof status === 'string' && status in JOB_STATUS) query = query.eq('status', status as 'planned')
   const { data } = await query
@@ -50,6 +50,8 @@ export default async function JobsPage({ searchParams }: PageProps<'/staff/jobs'
                   <div className="flex items-center gap-3 text-sm">
                     <span className="text-muted-ink"><span className="num font-semibold text-ink">{back}</span>/{j.units.length} rooms back</span>
                     {blocked > 0 && <StatusPill tone="failed">{blocked} blocked</StatusPill>}
+                    {/* D38: what REDUX still owes the customer for old fittings */}
+                    {j.buybacks.some((b) => b.status === 'collected') && <StatusPill tone="waiting">Buyback to pay</StatusPill>}
                     <StatusPill tone={st.tone}>{st.label}</StatusPill>
                   </div>
                 </div>

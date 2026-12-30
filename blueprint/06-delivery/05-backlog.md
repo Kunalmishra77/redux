@@ -407,3 +407,11 @@ Dismantling and installation visits per room, job rules (BR-F4), payouts and mar
 New installations page (footer only) with its own tag on the enquiry (BR-L9), pages and forms for hospitals
 and institutions that set the segment, "Asking for" in the CRM and reports, blog with a Super Admin editor
 (BR-W1, W2), Products out of the main menu.
+
+## E32 · Buyback of old fittings · CR-002 phase 5 · **D38**
+Offer on the job for fittings being replaced (BR-BB1), customer's answer in the portal or by phone, collection
+into salvage stock, payment recorded, amounts due on the jobs list. No tax until the CA answers.
+
+## E33 · Authorised Service Partner · CR-002 phase 6 · **D39**
+A dealer or contractor authorised for their area (BR-F6), suggested when a city has enough customers, first in
+the booking list with a surveyor login, with their work and earnings on the areas screen.

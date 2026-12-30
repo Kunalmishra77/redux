@@ -1,6 +1,6 @@
 # CR-002 — Full service (dismantle + install) and client meeting changes
 
-**Status:** Approved 29 Dec 2026. Phase 1 approved. Phase 2 approved. Phase 3 approved. Phase 4 approved 30 Dec 2026. Phase 5 plan drafted, awaiting review; not built.
+**Status:** Approved 29 Dec 2026. Phase 1 approved. Phase 2 approved. Phase 3 approved. Phase 4 approved 30 Dec 2026. Phase 5 plan approved 30 Dec 2026 and built; Phase 6 (D39, authorised partner) added and built the same day.
 **Raised:** 29 Dec 2026, from the client strategy meeting notes
 **Scope:** new work beyond D1–D33. Built phase by phase; each phase is shown on staging and approved
 before the next starts, as in CR-001.
@@ -181,6 +181,19 @@ The stage keys do not change. For **Full service** jobs only:
 - Collected fittings can be received into stock under a new `salvage` category, as normal
   append-only stock movements naming the job.
 
+### 4.9 Authorised Service Partner (D39)
+Asked for by REDUX on 30 Dec 2026 (two voice notes): where an area has a lot of work and many existing
+customers, REDUX need not send its own surveyor every time. It finds a dealer there and makes them its
+**authorised** service partner, who then removes and refits the fittings.
+- A partner is a contractor (4.4) with a signed agreement, a usual payout and a start date. Visits, payouts
+  and margin work exactly as they do for any contractor.
+- With a surveyor login the partner also surveys, and is offered first for bookings in their own city.
+  REDUX still approves every on-site survey before a quote goes out (BR-S12).
+- The areas screen suggests appointing one once a city has `partner_suggest_after` won customers (5).
+- The Super Admin sees each partner's surveys, visits, fittings, earnings and dues.
+- **To confirm with REDUX:** whether a partner earns per fitting (built) or a commission on the order; how
+  many customers justify one; whether every partner should survey.
+
 ### 4.8 Rules to add to the business rules document
 
 | ID | Rule |
@@ -192,6 +205,7 @@ The stage keys do not change. For **Full service** jobs only:
 | BR-F4 | A Full service unit cannot be collected before dismantling is done, nor handed over before installation is done |
 | BR-F5 | Contractor payouts are visible to the Super Admin only |
 | BR-BB1 | Buyback never changes a quotation or invoice total |
+| BR-F6 | Only an active contractor with a signed agreement and a usual payout can be an Authorised Service Partner |
 
 Every new table has RLS with a written policy and pgTAP tests; every rule above has a test.
 Glossary additions: **Basic**, **Full service**, **Contractor** (REDUX's, distinct from the hotel's),
@@ -208,6 +222,7 @@ Glossary additions: **Basic**, **Full service**, **Contractor** (REDUX's, distin
 | **3** | E30 | Assignments, job rules, payouts, stage words, site copy and terms (D36, second half) | 2 |
 | **4** | E31 | New Installations, sector pages, blog (D37) | — |
 | **5** | E32 | Buyback (D38) | 3; CA advice |
+| **6** | E33 | Authorised Service Partner (D39) | 3 |
 
 Full service stays switched off in every city until Phase 3 is approved, so it cannot be sold before
 it can be delivered. Phase 4 is independent and can move earlier.

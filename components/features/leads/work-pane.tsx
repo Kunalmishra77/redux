@@ -143,7 +143,7 @@ function BookSurvey({ lead, cities, onDone }: { lead: WorkLead; cities: { id: st
   const [tomorrow] = useState(() => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(Date.now() + 86_400_000)))
   const [date, setDate] = useState(tomorrow)
   const [slot, setSlot] = useState('11:00')
-  const [surveyors, setSurveyors] = useState<{ id: string; name: string; sameCity: boolean; load: number }[] | null>(null)
+  const [surveyors, setSurveyors] = useState<{ id: string; name: string; sameCity: boolean; load: number; partner: boolean }[] | null>(null)
   const [surveyor, setSurveyor] = useState('')
   const [address, setAddress] = useState(lead.propertyName ? `${lead.propertyName}${lead.cityName ? `, ${lead.cityName}` : ''}` : '')
   const [cityId, setCityId] = useState(lead.cityId ?? '')
@@ -212,7 +212,7 @@ function BookSurvey({ lead, cities, onDone }: { lead: WorkLead; cities: { id: st
             <SelectTrigger id="bk-surveyor" className="h-10 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
               {surveyors.map((s) => (
-                <SelectItem key={s.id} value={s.id}>{s.name} · {s.sameCity ? 'same city' : 'other city'} · {s.load} that day</SelectItem>
+                <SelectItem key={s.id} value={s.id}>{s.name}{s.partner ? ' · Authorised partner' : ''} · {s.sameCity ? 'same city' : 'other city'} · {s.load} that day</SelectItem>
               ))}
             </SelectContent>
           </Select>

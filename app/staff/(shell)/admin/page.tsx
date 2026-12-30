@@ -38,7 +38,7 @@ export default async function AdminHub() {
       { href: '/staff/admin/reports', title: 'Reports', body: 'Funnel, sources, teams, revenue', icon: BarChart3 },
       { href: '/staff/admin/users', title: 'Users & roles', body: 'Care executives, surveyors, admins', icon: Users },
       { href: '/staff/admin/assignment', title: 'Cities & assignment', body: 'Who gets new leads, city by city', icon: MapPinned },
-      { href: '/staff/admin/areas', title: 'Full service & contractors', body: 'Cities with dismantling and installation, and who does it', icon: Wrench },
+      { href: '/staff/admin/areas', title: 'Service areas & partners', body: 'Full service cities, contractors and authorised partners', icon: Wrench },
       { href: '/staff/admin/catalog', title: 'Catalog', body: 'Products on the website and in self-assessments; import from a spreadsheet', icon: Package },
       { href: '/staff/admin/blog', title: 'Blog', body: 'Articles on the website: write, publish, take down', icon: Newspaper },
       { href: '/staff/admin/scoring', title: 'Lead scoring', body: 'A/B/C rules, service area, who gets which assessment', icon: Gauge },

@@ -11,6 +11,7 @@ import type { Result } from '@/lib/result'
 // database from both (BR-F2).
 
 const failed = (code: string | undefined) => ({ ok: false as const, code: code ?? 'FAILED', message: code === '42501' ? 'Only the Super Admin can do that.' : 'That didn’t work. Try again.' })
+const partnerFailed = (e: { code?: string; message: string }) => e.message.includes('(BR-F6)') ? { ok: false as const, code: e.code ?? 'FAILED', message: `${e.message.replace(/\s*\(BR-F6\)/, '')}.` } : failed(e.code)
 const refresh = () => revalidatePath('/staff/admin/areas')
 
 export async function setCityFullServiceAction(cityId: string, enabled: boolean): Promise<Result<null>> {
@@ -27,6 +28,26 @@ export async function setContractorActiveAction(id: string, active: boolean): Pr
   const supabase = await createClient()
   const { data, error } = await supabase.from('contractors').update({ is_active: active }).eq('id', id).select('id')
   if (error || !data?.length) return failed(error?.code)
+  refresh()
+  return { ok: true, data: null }
+}
+
+/** BR-F6: the contractor needs a signed agreement and a usual payout; the database checks both. */
+export async function authorisePartnerAction(id: string, v: { since: string; userId: string }): Promise<Result<null>> {
+  await requireRole(['super_admin'])
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.since)) return { ok: false, code: 'DATE', message: 'Choose the day the agreement started.' }
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('authorise_partner', { p_contractor: id, p_since: v.since, p_user: v.userId || undefined })
+  if (error) return partnerFailed(error)
+  refresh()
+  return { ok: true, data: null }
+}
+
+export async function endPartnerAction(id: string): Promise<Result<null>> {
+  await requireRole(['super_admin'])
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('end_partner', { p_contractor: id })
+  if (error) return partnerFailed(error)
   refresh()
   return { ok: true, data: null }
 }

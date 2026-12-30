@@ -92,7 +92,7 @@ export function VisitDialog({ jobId, noun, rooms, contractors, today, visit }: {
                     <option value="">Choose…</option>
                     {contractors.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
-                  {contractors.length === 0 && <p className="text-xs text-danger">No active contractor covers this city. Add one under Admin → Full service &amp; contractors.</p>}
+                  {contractors.length === 0 && <p className="text-xs text-danger">No active contractor covers this city. Add one under Admin → Service areas &amp; partners.</p>}
                 </div>
               )}
               <div className="space-y-1.5"><Label htmlFor="v-date">Planned date</Label><Input id="v-date" type="date" required min={visit ? undefined : today} value={date} onChange={(e) => setDate(e.target.value)} /></div>

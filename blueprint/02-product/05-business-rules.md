@@ -141,6 +141,8 @@ Thresholds, lists and amounts below are **seeds** for admin-editable tables or `
 | BR-F3 | Installation prices come from the **quotation's own rate card version**, per fitting being worked on. A missing price stops Full service and names the fitting; it is never treated as ₹0 | Rate card without a price for one type → rejected, quote unchanged |
 | BR-F4 | On a **Full service** job a room cannot be collected before its contractor's **dismantling** is recorded as done, nor handed over before its **installation** is. An installation counts only since the fittings last came back. Downtime starts when dismantling was done. Basic and demo jobs are not affected | Collect without dismantling → rejected; rework after installing → handover rejected until installed again |
 | BR-F5 | Contractors and their **payouts are visible to the Super Admin only** | Surveyor or care executive reads contractors → no rows |
+| BR-F6 | An **Authorised Service Partner** is an active contractor with a signed agreement and a usual payout, authorised by the Super Admin. A linked surveyor login puts them first for bookings in their own city; their surveys are approved like any other (BR-S12). Ending it leaves visits and payouts as they are | Authorise without an agreement → rejected |
+| BR-BB1 | REDUX may **buy back only fittings being replaced**, as a separate purchase that never changes a quotation or invoice. The customer answers the exact amount shown; REDUX pays for what was collected. No tax is worked out until the CA has advised | Full buyback → quotation and invoice totals unchanged; changed offer accepted at the old amount → rejected |
 
 ### Website articles *(CR-002)*
 

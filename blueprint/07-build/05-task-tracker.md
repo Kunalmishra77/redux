@@ -759,4 +759,8 @@ Append one line per working session. This is how the next session (or the next p
             Local builds need the DNS helper: node scripts/dev/with-dns.mjs next build.
 2026-12-30  CR-002 PHASE 4 approved. PHASE 5 (E32, D38 buyback) plan drafted, not built: docs/superpowers/plans/
             2026-12-30-cr002-phase5-buyback.md; questions for the CA in CR-002-ca-questions.md (not sent).
+2026-12-30  CR-002 PHASE 5 (E32, D38 buyback) approved and built; PHASE 6 (E33, D39 Authorised Service Partner) added from
+            REDUX's voice notes and built: migrations 003800 and 003900, pgTAP 33 (38) and 34 (20). To confirm with
+            REDUX: per-fitting payout or commission, how many customers justify a partner.
+            Do NOT run pnpm demo:refresh: demo_anchor_date is 6 Oct, so it would move every row 85 days ahead.
 ```

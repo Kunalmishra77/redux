@@ -2,11 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
-import { formatWhen, JOB_STAGES, StageTracker } from '@/components/patterns'
+import { formatWhen, JOB_STAGES, Money, StageTracker } from '@/components/patterns'
 import { RoomBoard } from '@/components/features/jobs/room-board'
 import { createClient } from '@/lib/supabase/server'
 import { requirePortalUser } from '@/lib/data/portal'
+import { loadBuybacks } from '@/lib/data/buyback'
 import { loadJob, unitNoun } from '@/lib/data/jobs'
+import { buybackTotal, currentBuyback } from '@/lib/services/buyback'
+import { BuybackButtons } from './buyback-offer'
 
 export const metadata: Metadata = { title: 'Job progress' }
 
@@ -38,6 +41,7 @@ export default async function PortalJob({ params }: PageProps<'/portal/jobs/[id]
   const noun = unitNoun(job.customer?.type)
   const supabase = await createClient()
   const { data: events } = await supabase.from('job_stage_events').select('id, to_stage, job_unit_id, occurred_at, is_backward').eq('job_id', id).order('occurred_at', { ascending: false }).limit(12)
+  const buyback = currentBuyback((await loadBuybacks(id)).filter((b) => b.status !== 'cancelled'))
   const at = JOB_STAGES.findIndex((s) => s.key === job.current_stage)
   return (
     <div className="space-y-6">
@@ -51,6 +55,25 @@ export default async function PortalJob({ params }: PageProps<'/portal/jobs/[id]
         <p className="mt-5 text-base font-semibold text-ink">Step {at + 1} of 7 · {JOB_STAGES[at]?.label}</p>
         <p className="text-sm text-muted-ink">{(job.quote?.service_package === 'full' ? EXPLAIN_FULL : EXPLAIN)[job.current_stage]}</p>
       </section>
+      {buyback && (
+        <section className="rounded-xl border border-line bg-white p-5 shadow-card">
+          <h2 className="font-semibold text-ink">{buyback.status === 'offered' ? 'We can buy your old fittings' : 'Your old fittings'}</h2>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {buyback.items.map((i) => (
+              <li key={i.line_id} className="flex justify-between gap-3"><span className="text-ink">{i.unit_label ? `${noun} ${i.unit_label} · ` : ''}{i.description}</span><span className="num whitespace-nowrap text-muted-ink">{i.collected_qty ?? i.qty} × <Money value={i.unit_value} /></span></li>
+            ))}
+          </ul>
+          <p className="mt-3 flex justify-between border-t border-line pt-3 font-semibold text-ink"><span>We pay you</span><Money value={buybackTotal(buyback.items)} /></p>
+          {buyback.note && <p className="mt-2 text-sm text-muted-ink">{buyback.note}</p>}
+          <p className="mt-2 text-xs text-muted-ink">For the fittings we are replacing. This is separate from your quotation and invoice.</p>
+          {buyback.status === 'offered' ? <BuybackButtons jobId={id} id={buyback.id} total={buybackTotal(buyback.items)} /> : (
+            <p className="mt-3 text-sm font-medium text-redux-blue">{buyback.status === 'declined' ? 'You are keeping the old fittings.'
+              : buyback.status === 'accepted' ? 'You accepted. REDUX will collect them once they are removed.'
+              : buyback.status === 'collected' ? `Collected on ${formatWhen(buyback.collected_on!, false)}. Payment follows.`
+              : `Paid on ${formatWhen(buyback.settled_on!, false)} · ${buyback.settlement_reference}`}</p>
+          )}
+        </section>
+      )}
       {batches.length > 0 && (
         <section className="grid gap-3 sm:grid-cols-2">
           {batches.map((b) => (

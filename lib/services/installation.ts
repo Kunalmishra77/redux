@@ -42,3 +42,13 @@ export function suggestedPayout(perFitting: string | null, fittings: number): st
   const paise = toPaise(perFitting) * BigInt(fittings)
   return `${paise / 100n}.${(paise % 100n).toString().padStart(2, '0')}`
 }
+
+// CR-002 phase 6 (D39) — the area's dealer as REDUX's Authorised Service Partner (BR-F6)
+/** An area with enough won customers and no partner is worth one: REDUX's own people need not travel for every visit. */
+export const suggestPartner = (wonCustomers: number, partners: number, after: number): boolean => after > 0 && partners === 0 && wonCustomers >= after
+
+/** Who to offer first for a survey: the partner of that city, then the city's own surveyors, then the rest. */
+export function rankSurveyors<T extends { partner: boolean; sameCity: boolean }>(list: T[]): T[] {
+  const rank = (s: T) => (s.sameCity ? (s.partner ? 0 : 1) : 2)
+  return [...list].sort((a, b) => rank(a) - rank(b))
+}

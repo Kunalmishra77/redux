@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getSessionUser } from '@/lib/auth/session'
 import { ingestLead } from '@/lib/leads/ingest'
 import { bookSurvey } from '@/lib/surveys/book'
+import { rankSurveyors } from '@/lib/services/installation'
 import type { Result } from '@/lib/result'
 
 // Server Actions orchestrate (auth, validate, call the database function, refresh); the rules live
@@ -33,8 +34,13 @@ export async function logCallAction(input: { leadId: string; outcome: string; no
 // D4-04/05: who is free for this slot (same city first, then least busy)
 export async function availableSurveyorsAction(scheduledAt: string, propertyId?: string) {
   const supabase = await createClient()
-  const { data } = await supabase.rpc('available_surveyors', { p_property_id: propertyId ?? null as unknown as string, p_start: scheduledAt })
-  return (data ?? []).map((s: { surveyor_id: string; full_name: string; same_city: boolean; surveys_that_day: number }) => ({ id: s.surveyor_id, name: s.full_name, sameCity: s.same_city, load: s.surveys_that_day }))
+  const [{ data }, { data: partners }] = await Promise.all([
+    supabase.rpc('available_surveyors', { p_property_id: propertyId ?? null as unknown as string, p_start: scheduledAt }),
+    supabase.rpc('partner_surveyor_ids'),
+  ])
+  const partnerIds = new Set<string>(partners ?? [])
+  // BR-F6: the area's Authorised Service Partner is offered first in their own city
+  return rankSurveyors(((data ?? []) as { surveyor_id: string; full_name: string; same_city: boolean; surveys_that_day: number }[]).map((s) => ({ id: s.surveyor_id, name: s.full_name, sameCity: s.same_city, load: s.surveys_that_day, partner: partnerIds.has(s.surveyor_id) })))
 }
 
 // D4-04: book the free survey without leaving the lead (BR-S8 prospect, BR-S2, BR-L6)
