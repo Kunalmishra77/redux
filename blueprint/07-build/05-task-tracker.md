@@ -757,4 +757,6 @@ Append one line per working session. This is how the next session (or the next p
             (marketing) route group) or the sitemap (a build-time file until the next deploy; now built per
             request). Deployed (a19b92f); on the demo the list and sitemap follow at once.
             Local builds need the DNS helper: node scripts/dev/with-dns.mjs next build.
+2026-12-30  CR-002 PHASE 4 approved. PHASE 5 (E32, D38 buyback) plan drafted, not built: docs/superpowers/plans/
+            2026-12-30-cr002-phase5-buyback.md; questions for the CA in CR-002-ca-questions.md (not sent).
 ```
